@@ -170,7 +170,7 @@ msgstr "Bağlantılar"
 
 #: includes/class-nhg-page.php:40 includes/class-nhg-page.php:151 includes/class-nhg-page.php:956
 msgid "Dashboard"
-msgstr "Pano"
+msgstr "Yönetim paneli"
 
 #: includes/class-nhg-page.php:41
 msgid "Server and 404"
@@ -254,11 +254,11 @@ msgstr "Bağlantıları kaydet"
 
 #: includes/class-nhg-page.php:130
 msgid "A timed report, in a txt file and in the database."
-msgstr "Zamanlı rapor; txt dosyasında ve veritabanında."
+msgstr "Süreleri içeren bir rapor; txt dosyasında ve veritabanında."
 
 #: includes/class-nhg-page.php:131
 msgid "Warn me in the dashboard"
-msgstr "Panoda uyar"
+msgstr "Yönetim panelinde uyar"
 
 #: includes/class-nhg-page.php:131
 msgid "When the scheduled tasks stop running, or while the circuit breaker skips a server."
@@ -384,7 +384,7 @@ msgstr "Kayıt kapalı, bu yüzden bu rapor büyümüyor. Aşağıdan “Bağlan
 
 #: includes/class-nhg-page.php:265
 msgid "There is no report yet. Work with the site and the dashboard for a few minutes and check again."
-msgstr "Henüz rapor yok. Birkaç dakika siteyle ve panoyla çalışın, sonra tekrar bakın."
+msgstr "Henüz rapor yok. Birkaç dakika siteyle ve yönetim paneliyle çalışın, sonra tekrar bakın."
 
 #: includes/class-nhg-page.php:267 includes/class-nhg-page.php:482
 msgid "Who waited"
@@ -396,7 +396,7 @@ msgstr "Herkes"
 
 #: includes/class-nhg-page.php:273
 msgid "Visitors: pages of the site. Dashboard: you and other users in wp-admin. Background: the cron and other work nobody waits for."
-msgstr "Ziyaretçiler: sitenin sayfaları. Pano: wp-admin içinde siz ve diğer kullanıcılar. Arka plan: cron ve kimsenin beklemediği diğer işler."
+msgstr "Ziyaretçiler: sitenin sayfaları. Yönetim paneli: wp-admin içinde siz ve diğer kullanıcılar. Arka plan: cron ve kimsenin beklemediği diğer işler."
 
 #: includes/class-nhg-page.php:273
 msgid "Older records do not say who waited; they only count under “Everyone”."
@@ -798,7 +798,7 @@ msgstr "WordPress haber bileşeni"
 
 #: includes/class-nhg-page.php:817
 msgid "“Events and News” and the planet news."
-msgstr "“Etkinlikler ve Haberler” ile gezegen haberleri."
+msgstr "“WordPress etkinlikleri ve haberler” ile WordPress Planet akışındaki haberler."
 
 #: includes/class-nhg-page.php:818
 msgid "ParsiDate: external widget and feed"
@@ -806,7 +806,7 @@ msgstr "ParsiDate: harici bileşen ve akış"
 
 #: includes/class-nhg-page.php:818
 msgid "Hides the ParsiDate dashboard widget (external banner and news feed) and closes its sponsors.json and wp-parsi.com connections. The Jalali calendar stays untouched."
-msgstr "ParsiDate pano bileşenini (harici afiş ve haber akışı) gizler ve sponsors.json ile wp-parsi.com bağlantılarını kapatır. Hicri şemsi takvim olduğu gibi kalır."
+msgstr "ParsiDate başlangıç ekranı bileşenini (harici afiş ve haber akışı) gizler ve sponsors.json ile wp-parsi.com bağlantılarını kapatır. İran güneş takvimi (Celali) olduğu gibi kalır."
 
 #: includes/class-nhg-page.php:819
 msgid "Elementor news widget"
@@ -862,17 +862,17 @@ msgstr "Filtre, bildirimin metnine bakar. Bağlantılarını da eşleştirmek i�
 
 #: includes/class-nhg-page.php:837
 msgid "Dashboard widgets of this site"
-msgstr "Bu sitenin pano bileşenleri"
+msgstr "Bu sitenin başlangıç ekranı bileşenleri"
 
 #: includes/class-nhg-page.php:837
 msgid "All the widgets that have been seen on this site's dashboard, with the name of the plugin that created them. A ticked widget is never created, so its feed and ad banner are not fetched from an external server either."
-msgstr "Bu sitenin panosunda görülen tüm bileşenler, oluşturan eklentinin adıyla. İşaretlenen bileşen hiç oluşturulmaz; dolayısıyla akışı ve reklam afişi dış sunucudan çekilmez."
+msgstr "Bu sitenin başlangıç ekranında görülen tüm bileşenler, oluşturan eklentinin adıyla. İşaretlenen bileşen hiç oluşturulmaz; dolayısıyla akışı ve reklam afişi dış sunucudan çekilmez."
 
 #. translators: %s: URL of the Dashboard page
 #: includes/class-nhg-page.php:840
 #, php-format
 msgid "There is no list yet. Open the <a href=\"%s\">Dashboard</a> page once and come back here."
-msgstr "Henüz liste yok. <a href=\"%s\">Pano</a> sayfasını bir kez açın ve buraya geri dönün."
+msgstr "Henüz liste yok. <a href=\"%s\">Başlangıç</a> sayfasını bir kez açın ve buraya geri dönün."
 
 #: includes/class-nhg-page.php:853
 msgid "Admin menu"
@@ -880,7 +880,7 @@ msgstr "Yönetim menüsü"
 
 #: includes/class-nhg-page.php:853
 msgid "Every ticked item is hidden from the side menu. The plugin stays active and its settings still open by direct address. “Dashboard”, “Settings” and “Plugins” are not in this list so you never lose access."
-msgstr "İşaretlenen her öğe yan menüden gizlenir. Eklenti etkin kalır ve ayarları doğrudan adresle açılır. “Pano”, “Ayarlar” ve “Eklentiler” erişiminizi kaybetmemeniz için bu listede yoktur."
+msgstr "İşaretlenen her öğe yan menüden gizlenir. Eklenti etkin kalır ve ayarları doğrudan adresle açılır. “Başlangıç”, “Ayarlar” ve “Eklentiler” erişiminizi kaybetmemeniz için bu listede yoktur."
 
 #: includes/class-nhg-page.php:856
 msgid "There is no list yet. Open another admin page and come back here."
@@ -888,7 +888,7 @@ msgstr "Henüz liste yok. Başka bir yönetim sayfası açın ve buraya geri dö
 
 #: includes/class-nhg-page.php:869
 msgid "Remove dashboard widgets of the selected plugins"
-msgstr "Seçilen eklentilerin pano bileşenlerini kaldır"
+msgstr "Seçilen eklentilerin başlangıç ekranı bileşenlerini kaldır"
 
 #: includes/class-nhg-page.php:869
 msgid "The widget code does not run and its feed and banner are not fetched from an external server."
@@ -1566,7 +1566,7 @@ msgstr "Bağlantı: %1$d | Adres: %2$d | Toplam bekleme: %3$.1f sn | Hata / yan�
 #: includes/class-nhg-report.php:550
 #, php-format
 msgid "Who waited: visitors %1$.1f s | dashboard %2$.1f s | background %3$.1f s"
-msgstr "Kim bekledi: ziyaretçiler %1$.1f sn | pano %2$.1f sn | arka plan %3$.1f sn"
+msgstr "Kim bekledi: ziyaretçiler %1$.1f sn | yönetim paneli %2$.1f sn | arka plan %3$.1f sn"
 
 #. translators: 1: number of connections, 2: estimated seconds
 #: includes/class-nhg-report.php:551
@@ -1606,7 +1606,7 @@ msgstr "Farsça WooCommerce"
 
 #: includes/class-nhg-rules.php:137
 msgid "News feed on the dashboard"
-msgstr "Panodaki haber akışı"
+msgstr "Başlangıç ekranındaki haber akışı"
 
 #: includes/class-nhg-rules.php:138
 msgid "Digits (Mersa Web)"
@@ -1722,11 +1722,11 @@ msgstr "api.wordpress.org üzerinden tema bilgisi (“Sistem durumu” sayfası)
 
 #: includes/class-nhg-rules.php:159
 msgid "Plugin update check from api.wordpress.org (security plugins can repeat it several times per page)"
-msgstr "api.wordpress.org üzerinden eklenti güncelleme denetimi (güvenlik eklentileri bunu sayfa başına birkaç kez yineleyebilir)"
+msgstr "api.wordpress.org üzerinden eklenti güncelleme kontrolü (güvenlik eklentileri bunu sayfa başına birkaç kez yineleyebilir)"
 
 #: includes/class-nhg-rules.php:160
 msgid "Theme update check from api.wordpress.org"
-msgstr "api.wordpress.org üzerinden tema güncelleme denetimi"
+msgstr "api.wordpress.org üzerinden tema güncelleme kontrolü"
 
 #: includes/class-nhg-rules.php:161 includes/class-nhg-rules.php:162 includes/class-nhg-rules.php:163
 msgid "LiteSpeed Cache"
@@ -1742,7 +1742,7 @@ msgstr "QUIC.cloud sürüm kontrolü (ver_check)"
 
 #: includes/class-nhg-rules.php:163
 msgid "QUIC.cloud dashboard (api.quic.cloud/d/dash): statistics and cloud service suggestions"
-msgstr "QUIC.cloud panosu (api.quic.cloud/d/dash): istatistikler ve bulut hizmeti önerileri"
+msgstr "QUIC.cloud paneli (api.quic.cloud/d/dash): istatistikler ve bulut hizmeti önerileri"
 
 #: includes/class-nhg-rules.php:164 includes/class-nhg-rules.php:165 includes/class-nhg-rules.php:178
 msgid "Better WP Security (Solid Security)"
@@ -1750,7 +1750,7 @@ msgstr "Better WP Security (Solid Security)"
 
 #: includes/class-nhg-rules.php:164
 msgid "solidwp.com news and promotional posts (dashboard widget and notice), up to 10 seconds"
-msgstr "solidwp.com haber ve tanıtım yazıları (pano bileşeni ve bildirimi), 10 saniyeye kadar"
+msgstr "solidwp.com haber ve tanıtım yazıları (başlangıç ekranı bileşeni ve bildirimi), 10 saniyeye kadar"
 
 #: includes/class-nhg-rules.php:165
 msgid "File-change check: downloads the official file checksums of every plugin from wordpress.org (one request per plugin)"
@@ -1762,7 +1762,7 @@ msgstr "Rank Math SEO"
 
 #: includes/class-nhg-rules.php:166
 msgid "rankmath.com blog news and posts (news widget and dashboard ad)"
-msgstr "rankmath.com blog haberleri ve yazıları (haber bileşeni ve pano reklamı)"
+msgstr "rankmath.com blog haberleri ve yazıları (haber bileşeni ve başlangıç ekranı reklamı)"
 
 #: includes/class-nhg-rules.php:167
 msgid "Reading the readme from the WordPress svn (up to 10 seconds)"
@@ -1979,4 +1979,4 @@ msgstr "Yükleyici kuruldu: %s"
 #. Description of the plugin
 #: niva-guard.php
 msgid "Control the outgoing connections of plugins and themes: log every connection with its timing (txt file and report), block ads, notices and news feeds, cache license responses (without cutting them off), limit how long a slow server may keep your site waiting, take chosen plugins offline, remove promotional dashboard widgets and notices, and skip failing hosts automatically. Every item has its own switch and setup is automatic on every new site."
-msgstr "Eklenti ve temaların dışa giden bağlantılarını kontrol edin: her bağlantıyı zamanıyla birlikte kaydedin (txt dosyası ve rapor), reklamları, bildirimleri ve haber akışlarını engelleyin, lisans yanıtlarını (kesmeden) önbelleğe alın, yavaş bir sunucunun sitenizi ne kadar bekletebileceğini sınırlayın, seçili eklentileri çevrimdışı yapın, pano tanıtım bileşenlerini ve bildirimlerini kaldırın ve hata veren ana bilgisayarları otomatik atlayın. Her öğenin kendi anahtarı vardır ve kurulum her yeni sitede otomatiktir."
+msgstr "Eklenti ve temaların dışa giden bağlantılarını kontrol edin: her bağlantıyı süresiyle birlikte kaydedin (txt dosyası ve rapor), reklamları, bildirimleri ve haber akışlarını engelleyin, lisans yanıtlarını (kesmeden) önbelleğe alın, yavaş bir sunucunun sitenizi ne kadar bekletebileceğini sınırlayın, seçili eklentileri çevrimdışı yapın, başlangıç ekranındaki tanıtım bileşenlerini ve bildirimlerini kaldırın ve hata veren ana bilgisayarları otomatik atlayın. Her öğenin kendi anahtarı vardır ve kurulum her yeni sitede otomatiktir."

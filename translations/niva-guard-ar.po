@@ -44,7 +44,7 @@ msgstr "هذا العنصر ضروري لعمل الإضافة نفسها (ال�
 
 #: includes/class-nhg-admin.php:66
 msgid "This address belongs to a payment, SMS or email service. Blocking it can stop orders, login codes or emails. Continue?"
-msgstr "هذا العنوان تابع لخدمة دفع أو رسائل نصية أو بريد إلكتروني. قد يؤدي حظره إلى توقف الطلبات أو رموز الدخول أو الرسائل. هل تتابع؟"
+msgstr "هذا العنوان تابع لخدمة دفع أو رسائل نصية أو بريد إلكتروني. قد يؤدي حظره إلى توقف الطلبات أو رموز الدخول أو رسائل البريد. هل تتابع؟"
 
 #. translators: %s: plugin name
 #: includes/class-nhg-admin.php:67
@@ -128,7 +128,7 @@ msgstr "كان يجب تشغيل أقدم مهمة قبل %s (المقالات �
 
 #: includes/class-nhg-alerts.php:116
 msgid "WordPress starts them during visits, and that does not work on this site; often the host blocks requests of a site to itself. A server cron job solves this."
-msgstr "يبدأ WordPress هذه المهام أثناء الزيارات، وهذا لا يعمل في هذا الموقع؛ فكثيرًا ما تمنع الاستضافة طلبات الموقع إلى نفسه. مهمة كرون في الخادم تحل المشكلة."
+msgstr "يبدأ ووردبريس هذه المهام أثناء الزيارات، وهذا لا يعمل في هذا الموقع؛ فكثيرًا ما تمنع الاستضافة طلبات الموقع إلى نفسه. مهمة كرون في الخادم تحل المشكلة."
 
 #: includes/class-nhg-alerts.php:118
 msgid "The built-in cron is switched off, and no server cron job arrives. Check it in your hosting panel; the right command is in the settings."
@@ -364,7 +364,7 @@ msgstr "عرض كجدول"
 
 #: includes/class-nhg-page.php:230
 msgid "Day"
-msgstr "اليوم (التاريخ)"
+msgstr "التاريخ"
 
 #: includes/class-nhg-page.php:255
 msgid "Where the time goes"
@@ -636,7 +636,7 @@ msgstr "%s محظور"
 #: includes/class-nhg-page.php:591
 #, php-format
 msgid "%s from cache"
-msgstr "%s من الذاكرة المؤقتة"
+msgstr "%s من التخزين المؤقت"
 
 #. translators: %s: number of requests
 #: includes/class-nhg-page.php:591
@@ -730,7 +730,7 @@ msgstr "مهلة زمنية لكل خادم"
 
 #: includes/class-nhg-page.php:716
 msgid "Plugins decide themselves how long they wait for a server, often 10 to 30 seconds. With a limit the server is still asked, but nobody waits longer than this."
-msgstr "تقرر الإضافات بنفسها كم تنتظر الخادم، وغالبًا من 10 إلى 30 ثانية. مع المهلة يبقى الخادم يُسأل، لكن لا أحد ينتظر أطول من ذلك."
+msgstr "تقرر الإضافات بنفسها كم تنتظر الخادم، وغالبًا من 10 إلى 30 ثانية. مع المهلة يظل الطلب يُرسَل إلى الخادم، لكن لا أحد ينتظر أطول من ذلك."
 
 #: includes/class-nhg-page.php:720
 msgid "Server"
@@ -798,7 +798,7 @@ msgstr "ودجة أخبار ووردبريس"
 
 #: includes/class-nhg-page.php:817
 msgid "“Events and News” and the planet news."
-msgstr "«الأحداث والأخبار» وأخبار الكوكب."
+msgstr "«أحداث وأخبار ووردبريس» وأخبار موجز WordPress Planet."
 
 #: includes/class-nhg-page.php:818
 msgid "ParsiDate: external widget and feed"
@@ -806,7 +806,7 @@ msgstr "ParsiDate: الودجة والموجز الخارجيان"
 
 #: includes/class-nhg-page.php:818
 msgid "Hides the ParsiDate dashboard widget (external banner and news feed) and closes its sponsors.json and wp-parsi.com connections. The Jalali calendar stays untouched."
-msgstr "يُخفي ودجة ParsiDate في لوحة التحكم (لافتة خارجية وموجز أخبار) ويُغلق اتصالات sponsors.json وwp-parsi.com. يبقى التقويم الشمسي كما هو."
+msgstr "يُخفي ودجة ParsiDate في لوحة التحكم (لافتة خارجية وموجز أخبار) ويُغلق اتصالات sponsors.json وwp-parsi.com. يبقى التقويم الهجري الشمسي كما هو."
 
 #: includes/class-nhg-page.php:819
 msgid "Elementor news widget"
@@ -858,7 +858,7 @@ msgstr "كلمة مفتاحية في كل سطر، مثلًا: Digits jacket"
 
 #: includes/class-nhg-page.php:831
 msgid "The filter looks at the text of a notice. To match its links as well, write a part of their address, such as example.com/offer."
-msgstr "تنظر التصفية إلى نص الإشعار. ولمطابقة روابطه أيضًا اكتب جزءًا من عنوانها، مثل example.com/offer."
+msgstr "ينظر المرشّح إلى نص الإشعار. ولمطابقة روابطه أيضًا اكتب جزءًا من عنوانها، مثل example.com/offer."
 
 #: includes/class-nhg-page.php:837
 msgid "Dashboard widgets of this site"
@@ -976,7 +976,7 @@ msgstr "يحظر أيضًا ملفات السكربت الموجودة خارج 
 
 #: includes/class-nhg-page.php:923
 msgid "Addresses that WordPress should answer itself (one per line)"
-msgstr "عناوين يجب أن يرد عليها WordPress بنفسه (عنوان في كل سطر)"
+msgstr "عناوين يجب أن يرد عليها ووردبريس بنفسه (عنوان في كل سطر)"
 
 #: includes/class-nhg-page.php:925
 msgid "For old addresses that you redirect, such as <code>/old-product.php</code>. An asterisk stands for anything: <code>/old-shop/*</code>"
@@ -1094,7 +1094,7 @@ msgstr "كرون ووردبريس (wp-cron)"
 
 #: includes/class-nhg-page.php:982
 msgid "By default WordPress runs its scheduled tasks (scheduled posts, emails, backups, WooCommerce jobs) during visitors’ page loads. This slows pages down and wastes resources. Turn it off here and let the server run it on a fixed schedule instead."
-msgstr "يشغّل ووردبريس مهامه المجدولة (النشر المجدول، البريد، النسخ الاحتياطي، مهام ووكومرس) افتراضيًا أثناء تحميل الزوار للصفحات. هذا يبطّئ الصفحات ويهدر الموارد. أوقفه هنا ودع الخادم يشغّله وفق جدول ثابت."
+msgstr "يشغّل ووردبريس مهامه المجدولة (المقالات المجدولة، البريد، النسخ الاحتياطي، مهام WooCommerce) افتراضيًا أثناء تحميل الزوار للصفحات. هذا يبطّئ الصفحات ويهدر الموارد. أوقفه هنا ودع الخادم يشغّله وفق جدول ثابت."
 
 #: includes/class-nhg-page.php:985
 msgid "Disable the built-in WordPress cron"
@@ -1170,7 +1170,7 @@ msgstr "خمس دقائق تناسب معظم المواقع والمتاجر، 
 
 #: includes/class-nhg-page.php:1016
 msgid "Longer intervals (hours) lower the server load the most, but scheduled posts, emails and WooCommerce jobs then run later (up to that interval)."
-msgstr "الفواصل الأطول (بالساعات) تخفف حمل الخادم أكثر، لكن النشر المجدول والبريد ومهام ووكومرس ستُنفَّذ متأخرة (حتى هذا الفاصل)."
+msgstr "الفواصل الأطول (بالساعات) تخفف حمل الخادم أكثر، لكن المقالات المجدولة والبريد ومهام WooCommerce ستُنفَّذ متأخرة (حتى هذا الفاصل)."
 
 #: includes/class-nhg-page.php:1017
 msgid "Cron job for cPanel"
@@ -1296,7 +1296,7 @@ msgstr "اتصالات PHP المباشرة"
 
 #: includes/class-nhg-page.php:1102
 msgid "Connections that bypass the WordPress API and go through <code>file_get_contents('http…')</code> or <code>fopen</code> are also recorded in the same table and log (tag \"PHP-GET\"), and the blocking rules apply to them too."
-msgstr "الاتصالات التي تتجاوز واجهة WordPress وتمر عبر <code>file_get_contents('http…')</code> أو <code>fopen</code> تُسجَّل أيضًا في الجدول والسجل نفسيهما (وسم \"PHP-GET\")، وتنطبق عليها قواعد الحظر كذلك."
+msgstr "الاتصالات التي تتجاوز واجهة ووردبريس البرمجية وتمر عبر <code>file_get_contents('http…')</code> أو <code>fopen</code> تُسجَّل أيضًا في الجدول والسجل نفسيهما (وسم \"PHP-GET\")، وتنطبق عليها قواعد الحظر كذلك."
 
 #: includes/class-nhg-page.php:1105
 msgid "Enable deep tracking"
@@ -1312,7 +1312,7 @@ msgstr "allow_url_fopen معطّل على هذا المضيف؛ لا أثر له
 
 #: includes/class-nhg-page.php:1107
 msgid "Limits: <code>curl_exec</code> and <code>fsockopen</code> cannot be intercepted live in plain PHP; the code scan finds them. If a plugin reads <code>$http_response_header</code> or <code>get_headers()</code>, it may not receive the header data while this option is on; if anything breaks, turn this switch off. Requests made by WordPress core itself (without a calling plugin) are left untouched."
-msgstr "القيود: لا يمكن اعتراض <code>curl_exec</code> و<code>fsockopen</code> مباشرةً في PHP العادي؛ فحص الأكواد يعثر عليها. إذا قرأت إضافة <code>$http_response_header</code> أو <code>get_headers()</code> فقد لا تستلم بيانات الترويسة أثناء تفعيل هذا الخيار؛ وإذا تعطّل شيء فأوقف هذا المفتاح. طلبات نواة WordPress نفسها (بدون إضافة مستدعية) لا تُمَس."
+msgstr "القيود: لا يمكن اعتراض <code>curl_exec</code> و<code>fsockopen</code> مباشرةً في PHP العادي؛ فحص الأكواد يعثر عليها. إذا قرأت إضافة <code>$http_response_header</code> أو <code>get_headers()</code> فقد لا تستلم بيانات الترويسة أثناء تفعيل هذا الخيار؛ وإذا تعطّل شيء فأوقف هذا المفتاح. طلبات نواة ووردبريس نفسها (بدون إضافة مستدعية) لا تُمَس."
 
 #: includes/class-nhg-page.php:1113
 msgid "mu-plugin loader"
@@ -1540,7 +1540,7 @@ msgstr "القالب: %s"
 
 #: includes/class-nhg-page.php:1438
 msgid "WordPress core"
-msgstr "نواة WordPress"
+msgstr "نواة ووردبريس"
 
 #: includes/class-nhg-report.php:540
 msgid "NIVA Guard — connection report"
@@ -1710,11 +1710,11 @@ msgstr "فحص مفتاح منتجات WooCommerce.com (product-key-api)"
 
 #: includes/class-nhg-rules.php:157 includes/class-nhg-rules.php:158 includes/class-nhg-rules.php:159 includes/class-nhg-rules.php:160
 msgid "WordPress — version and plugin updates"
-msgstr "WordPress — تحديثات الإصدار والإضافات"
+msgstr "ووردبريس — تحديثات الإصدار والإضافات"
 
 #: includes/class-nhg-rules.php:157
 msgid "WordPress version check from api.wordpress.org (“System status” page; up to 10 seconds on slow hosts)"
-msgstr "فحص إصدار WordPress من api.wordpress.org (صفحة «حالة النظام»؛ حتى 10 ثوانٍ على المضيفات البطيئة)"
+msgstr "فحص إصدار ووردبريس من api.wordpress.org (صفحة «حالة النظام»؛ حتى 10 ثوانٍ على المضيفات البطيئة)"
 
 #: includes/class-nhg-rules.php:158
 msgid "Theme information from api.wordpress.org (“System status” page)"
@@ -1766,7 +1766,7 @@ msgstr "أخبار ومنشورات مدونة rankmath.com (ودجة الأخب
 
 #: includes/class-nhg-rules.php:167
 msgid "Reading the readme from the WordPress svn (up to 10 seconds)"
-msgstr "قراءة readme من svn الخاص بـ WordPress (حتى 10 ثوانٍ)"
+msgstr "قراءة readme من svn الخاص بووردبريس (حتى 10 ثوانٍ)"
 
 #: includes/class-nhg-rules.php:168
 msgid "Plugin version check"
@@ -1794,7 +1794,7 @@ msgstr "مهام «إزالة CSS غير المستخدم» المُرسلة إ�
 
 #: includes/class-nhg-rules.php:172
 msgid "Remove Unused CSS jobs sent to a third-party server (saas.gpltimes.com) instead of WP Rocket's own — your page addresses and CSS leave the site"
-msgstr "مهام «إزالة CSS غير المستخدم» المُرسلة إلى خادم طرف ثالث (saas.gpltimes.com) بدلًا من خدمة WP Rocket — عناوين صفحاتك وملفات CSS تغادر الموقع"
+msgstr "مهام «إزالة CSS غير المستخدم» المُرسلة إلى خادم جهة خارجية (saas.gpltimes.com) بدلًا من خدمة WP Rocket — عناوين صفحاتك وملفات CSS تغادر الموقع"
 
 #: includes/class-nhg-rules.php:173 includes/class-nhg-rules.php:174 includes/class-nhg-rules.php:175 includes/class-nhg-rules.php:176 includes/class-nhg-rules.php:184 includes/class-nhg-rules.php:185 includes/class-nhg-rules.php:186
 msgid "Yoast"
@@ -1954,7 +1954,7 @@ msgstr "وظيفة الإضافة"
 
 #: includes/class-nhg-rules.php:296
 msgid "Third party"
-msgstr "طرف ثالث"
+msgstr "جهة خارجية"
 
 #. translators: %s: folder path
 #: includes/class-nhg-setup.php:76

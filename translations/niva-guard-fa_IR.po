@@ -36,7 +36,7 @@ msgstr "نمایش بیشتر (%s مورد مانده)"
 
 #: includes/class-nhg-admin.php:64
 msgid "This item is of the “license” type. Blocking it may lock a theme or plugin. Turn on “cache” instead. Continue?"
-msgstr "این مورد از نوع «لایسنس» است. مسدود کردنش ممکن است قالب یا افزونه را قفل کند. به‌جای آن «کش» را روشن کنید. ادامه می‌دهید؟"
+msgstr "این مورد از نوع «لایسنس» است. مسدود کردنش ممکن است پوسته یا افزونه را قفل کند. به‌جای آن «کش» را روشن کنید. ادامه می‌دهید؟"
 
 #: includes/class-nhg-admin.php:65
 msgid "This item is needed for the plugin itself to work (SMS, orders, etc.). Continue?"
@@ -82,7 +82,7 @@ msgstr "کپی شد ✓"
 #: includes/class-nhg-admin.php:73
 #, php-format
 msgid "Reading… %1$s files, %2$s of %3$s plugins and themes"
-msgstr "در حال خواندن… %1$s فایل، %2$s از %3$s افزونه و قالب"
+msgstr "در حال خواندن… %1$s فایل، %2$s از %3$s افزونه و پوسته"
 
 #: includes/class-nhg-admin.php:74
 msgid "The server stopped answering. Press the button again to continue from here."
@@ -452,7 +452,7 @@ msgstr "آدرس"
 
 #: includes/class-nhg-page.php:340 includes/class-nhg-page.php:346
 msgid "Plugin / theme"
-msgstr "افزونه / قالب"
+msgstr "افزونه / پوسته"
 
 #: includes/class-nhg-page.php:340 includes/class-nhg-page.php:347
 msgid "Count"
@@ -532,7 +532,7 @@ msgstr "چیزی پیدا نشد. فیلتر یا جستجو را عوض کنی�
 
 #: includes/class-nhg-page.php:529
 msgid "Blocking “license”, “payment / SMS” and “plugin function” items can lock a theme or stop orders, login codes and emails. For licenses, “cache” is safer. If both are on, block wins."
-msgstr "مسدود کردن موارد «لایسنس»، «پرداخت / پیامک» و «کارکرد افزونه» می‌تواند قالب را قفل کند یا سفارش، کد ورود و ایمیل را از کار بیندازد. برای لایسنس، «کش» امن‌تر است. اگر هر دو روشن باشند، مسدود برنده است."
+msgstr "مسدود کردن موارد «لایسنس»، «پرداخت / پیامک» و «کارکرد افزونه» می‌تواند پوسته را قفل کند یا سفارش، کد ورود و ایمیل را از کار بیندازد. برای لایسنس، «کش» امن‌تر است. اگر هر دو روشن باشند، مسدود برنده است."
 
 #: includes/class-nhg-page.php:535
 msgid "Take a whole plugin offline"
@@ -798,7 +798,7 @@ msgstr "ویجت اخبار وردپرس"
 
 #: includes/class-nhg-page.php:817
 msgid "“Events and News” and the planet news."
-msgstr "«رویدادها و اخبار» و اخبار سیاره."
+msgstr "«اخبار و رویدادهای وردپرس» و خبرهای فید WordPress Planet."
 
 #: includes/class-nhg-page.php:818
 msgid "ParsiDate: external widget and feed"
@@ -806,7 +806,7 @@ msgstr "پارسی‌دیت: ویجت و فید بیرونی"
 
 #: includes/class-nhg-page.php:818
 msgid "Hides the ParsiDate dashboard widget (external banner and news feed) and closes its sponsors.json and wp-parsi.com connections. The Jalali calendar stays untouched."
-msgstr "ویجت داشبوردِ پارسی‌دیت (بنر بیرونی و فید خبر) را پنهان می‌کند و اتصال‌های sponsors.json و wp-parsi.com را می‌بندد. تقویم شمسی دست‌نخورده می‌ماند."
+msgstr "ویجت پیشخوانِ پارسی‌دیت (بنر بیرونی و فید خبر) را پنهان می‌کند و اتصال‌های sponsors.json و wp-parsi.com را می‌بندد. تقویم شمسی دست‌نخورده می‌ماند."
 
 #: includes/class-nhg-page.php:819
 msgid "Elementor news widget"
@@ -846,7 +846,7 @@ msgstr "پنهان کردن اعلان‌های تبلیغاتی"
 
 #: includes/class-nhg-page.php:827
 msgid "Errors and “new version” notices always stay."
-msgstr "خطاها و «نسخه جدید» همیشه می‌مانند."
+msgstr "خطاها و اعلان‌های «نسخه‌ی جدید» همیشه می‌مانند."
 
 #: includes/class-nhg-page.php:829
 msgid "Enable the keyword filter for notices"
@@ -862,11 +862,11 @@ msgstr "فیلتر، متن اعلان را نگاه می‌کند. اگر می�
 
 #: includes/class-nhg-page.php:837
 msgid "Dashboard widgets of this site"
-msgstr "ویجت‌های داشبورد این سایت"
+msgstr "ویجت‌های پیشخوان این سایت"
 
 #: includes/class-nhg-page.php:837
 msgid "All the widgets that have been seen on this site's dashboard, with the name of the plugin that created them. A ticked widget is never created, so its feed and ad banner are not fetched from an external server either."
-msgstr "همه‌ی ویجت‌هایی که در داشبورد همین سایت دیده شده‌اند، با نام افزونه‌ی سازنده. ویجت تیک‌خورده اصلاً ساخته نمی‌شود، پس فید و بنر تبلیغاتی‌اش هم از سرور بیرونی گرفته نمی‌شود."
+msgstr "همه‌ی ویجت‌هایی که در پیشخوان همین سایت دیده شده‌اند، با نام افزونه‌ی سازنده. ویجت تیک‌خورده اصلاً ساخته نمی‌شود، پس فید و بنر تبلیغاتی‌اش هم از سرور بیرونی گرفته نمی‌شود."
 
 #. translators: %s: URL of the Dashboard page
 #: includes/class-nhg-page.php:840
@@ -876,7 +876,7 @@ msgstr "هنوز فهرستی نیست. یک بار صفحه‌ی <a href=\"%s\"
 
 #: includes/class-nhg-page.php:853
 msgid "Admin menu"
-msgstr "منوی ادمین"
+msgstr "منوی مدیریت"
 
 #: includes/class-nhg-page.php:853
 msgid "Every ticked item is hidden from the side menu. The plugin stays active and its settings still open by direct address. “Dashboard”, “Settings” and “Plugins” are not in this list so you never lose access."
@@ -884,11 +884,11 @@ msgstr "هر آیتم تیک‌خورده از منوی کناری پنهان م
 
 #: includes/class-nhg-page.php:856
 msgid "There is no list yet. Open another admin page and come back here."
-msgstr "هنوز فهرستی نیست. یک صفحه‌ی دیگر ادمین را باز کنید و دوباره به همین‌جا برگردید."
+msgstr "هنوز فهرستی نیست. یک صفحه‌ی دیگر مدیریت را باز کنید و دوباره به همین‌جا برگردید."
 
 #: includes/class-nhg-page.php:869
 msgid "Remove dashboard widgets of the selected plugins"
-msgstr "حذف ویجت‌های داشبوردِ افزونه‌های انتخاب‌شده"
+msgstr "حذف ویجت‌های پیشخوانِ افزونه‌های انتخاب‌شده"
 
 #: includes/class-nhg-page.php:869
 msgid "The widget code does not run and its feed and banner are not fetched from an external server."
@@ -900,7 +900,7 @@ msgstr "این ابزارها فایل‌هایی را تغییر می‌دهن�
 
 #: includes/class-nhg-page.php:893
 msgid "Installed"
-msgstr "نصب شد"
+msgstr "نصب شده"
 
 #: includes/class-nhg-page.php:894 includes/class-nhg-page.php:1124
 msgid "Not installed"
@@ -944,7 +944,7 @@ msgstr "پیش‌فرض وردپرس"
 
 #: includes/class-nhg-page.php:910
 msgid "Slow down (use the interval)"
-msgstr "کند کردن (با فاصله‌ی بالا)"
+msgstr "کند کردن (با فاصله‌ی تعیین‌شده)"
 
 #: includes/class-nhg-page.php:910
 msgid "Turn off"
@@ -964,7 +964,7 @@ msgstr "۴۰۴ سریع را فعال کن"
 
 #: includes/class-nhg-page.php:918
 msgid "Every address that does not exist gets one light page instead of the 404 page of your theme. Files that do exist, such as wp-comments-post.php and wp-signup.php, keep working."
-msgstr "هر آدرسی که وجود ندارد، به‌جای صفحه‌ی ۴۰۴ قالب، یک صفحه‌ی سبک می‌گیرد. فایل‌هایی که وجود دارند، مثل wp-comments-post.php و wp-signup.php، مثل قبل کار می‌کنند."
+msgstr "هر آدرسی که وجود ندارد، به‌جای صفحه‌ی ۴۰۴ پوسته، یک صفحه‌ی سبک می‌گیرد. فایل‌هایی که وجود دارند، مثل wp-comments-post.php و wp-signup.php، مثل قبل کار می‌کنند."
 
 #: includes/class-nhg-page.php:919
 msgid "Strict mode"
@@ -972,7 +972,7 @@ msgstr "حالت سخت‌گیرانه"
 
 #: includes/class-nhg-page.php:919
 msgid "Also blocks existing script files outside the WordPress core, plugins and themes folders. May break custom scripts placed in the site root."
-msgstr "فایل‌های اسکریپت موجود بیرون از پوشه‌های هسته، افزونه و قالب را هم می‌بندد. ممکن است اسکریپت‌های دلخواه در ریشه‌ی سایت را از کار بیندازد."
+msgstr "فایل‌های اسکریپت موجود بیرون از پوشه‌های هسته، افزونه و پوسته را هم می‌بندد. ممکن است اسکریپت‌های دلخواه در ریشه‌ی سایت را از کار بیندازد."
 
 #: includes/class-nhg-page.php:923
 msgid "Addresses that WordPress should answer itself (one per line)"
@@ -1064,7 +1064,7 @@ msgstr "ویرایشگر نوشته/محصول"
 
 #: includes/class-nhg-page.php:956
 msgid "Other admin pages"
-msgstr "سایر صفحه‌های ادمین"
+msgstr "سایر صفحه‌های مدیریت"
 
 #: includes/class-nhg-page.php:956
 msgid "Front-end (visitors)"
@@ -1236,7 +1236,7 @@ msgstr "هاست‌های معاف (هر خط یکی)"
 
 #: includes/class-nhg-page.php:1058
 msgid "These hosts (and their subdomains) are never skipped, even if they are slow or failing. You can also exempt hosts from the table beside this one."
-msgstr "این هاست‌ها (و زیردامنه‌هایشان) هرگز رد نمی‌شوند، حتی اگر کند یا خراب باشند. هاست‌های جدول سمت چپ را هم می‌توانید از همان‌جا معاف کنید."
+msgstr "این هاست‌ها (و زیردامنه‌هایشان) هرگز رد نمی‌شوند، حتی اگر کند یا خراب باشند. از جدول کناری هم می‌توانید هاست‌ها را معاف کنید."
 
 #: includes/class-nhg-page.php:1063
 msgid "Hosts being watched"
@@ -1244,7 +1244,7 @@ msgstr "هاست‌های زیر نظر"
 
 #: includes/class-nhg-page.php:1063
 msgid "Only failures recorded since this option was switched on are shown. After the skip period ends it tries once more; if the host is healthy it is removed from the list."
-msgstr "فقط شکست‌های ثبت‌شده از وقتی که این گزینه روشن شده نشان داده می‌شود. اولین تلاش بعد از پایان مهلت دوباره امتحان می‌کند؛ اگر سالم بود هاست از فهرست پاک می‌شود."
+msgstr "فقط شکست‌های ثبت‌شده از وقتی که این گزینه روشن شده نشان داده می‌شود. بعد از تمام شدن مدت رد شدن، یک بار دیگر امتحان می‌شود؛ اگر هاست سالم بود، از فهرست پاک می‌شود."
 
 #: includes/class-nhg-page.php:1066
 msgid "No host has been recorded yet."
@@ -1352,7 +1352,7 @@ msgstr "اسکن کد افزونه‌ها"
 
 #: includes/class-nhg-page.php:1139
 msgid "Reads the PHP files of all plugins and themes and lists where <code>curl</code>, <code>fsockopen</code> or <code>file_get_contents('http…')</code> is written directly. It does not run or block anything; it only tells you which plugin has the “ability to connect silently”."
-msgstr "فایل‌های PHP همه‌ی افزونه‌ها و قالب‌ها را می‌خواند و جاهایی که <code>curl</code>، <code>fsockopen</code> یا <code>file_get_contents('http…')</code> مستقیم نوشته شده را فهرست می‌کند. چیزی را اجرا یا مسدود نمی‌کند؛ فقط می‌گوید کدام افزونه «توانایی اتصال پنهان» دارد."
+msgstr "فایل‌های PHP همه‌ی افزونه‌ها و پوسته‌ها را می‌خواند و جاهایی که <code>curl</code>، <code>fsockopen</code> یا <code>file_get_contents('http…')</code> مستقیم نوشته شده را فهرست می‌کند. چیزی را اجرا یا مسدود نمی‌کند؛ فقط می‌گوید کدام افزونه «توانایی اتصال پنهان» دارد."
 
 #: includes/class-nhg-page.php:1153
 msgid "Scan plugin code"
@@ -1536,7 +1536,7 @@ msgstr "%s ساعت"
 #: includes/class-nhg-page.php:1429
 #, php-format
 msgid "Theme: %s"
-msgstr "قالب: %s"
+msgstr "پوسته: %s"
 
 #: includes/class-nhg-page.php:1438
 msgid "WordPress core"
@@ -1586,7 +1586,7 @@ msgstr "— کندترین آدرس‌ها:"
 #: includes/class-nhg-report.php:563
 #, php-format
 msgid "  %1$-60s  %2$d times  total %3$.1fs  max %4$.1fs  errors:%5$d  [%6$s]"
-msgstr "  %1$-60s  %2$dبار  مجموع %3$.1fs  حداکثر %4$.1fs  خطا:%5$d  [%6$s]"
+msgstr "  %1$-60s  %2$d بار  مجموع %3$.1fs  حداکثر %4$.1fs  خطا:%5$d  [%6$s]"
 
 #: includes/class-nhg-rules.php:135 includes/class-nhg-rules.php:136
 msgid "Persian WooCommerce SMS"
@@ -1626,7 +1626,7 @@ msgstr "اعلان‌ها و تبلیغات"
 
 #: includes/class-nhg-rules.php:140 includes/class-nhg-rules.php:141 includes/class-nhg-rules.php:142 includes/class-nhg-rules.php:143
 msgid "Mahdis Web theme"
-msgstr "قالب مهدیس وب"
+msgstr "پوسته‌ی مهدیس وب"
 
 #: includes/class-nhg-rules.php:140
 msgid "License verification (every few seconds)"
@@ -1694,7 +1694,7 @@ msgstr "پیکسل ردیابی (pixel.wp.com)"
 
 #: includes/class-nhg-rules.php:153
 msgid "WooPayments ads (incentives) — the “Set up WooPayments” banner; unrelated to your own payment gateways"
-msgstr "تبلیغات WooPayments (incentives) — بنر «درگاه ووکامرس را راه بیندازید»؛ به درگاه‌های شما ربطی ندارد"
+msgstr "تبلیغات WooPayments (incentives) — بنر «WooPayments را راه‌اندازی کنید»؛ به درگاه‌های پرداخت خودتان ربطی ندارد"
 
 #: includes/class-nhg-rules.php:154
 msgid "Sending usage statistics to WooCommerce (usage tracking), about half a second"
@@ -1702,15 +1702,15 @@ msgstr "ارسال آمار استفاده به ووکامرس (usage tracking)�
 
 #: includes/class-nhg-rules.php:155
 msgid "PayPal (webscr): IPN validation and connecting to PayPal — can wait up to 15 seconds from servers that cannot reach PayPal"
-msgstr "پی‌پال (webscr): تأیید IPN و اتصال به پی‌پال — در ایران تا ۱۵ ثانیه معطل می‌کند"
+msgstr "پی‌پال (webscr): تأیید IPN و اتصال به پی‌پال — روی سرورهایی که به پی‌پال نمی‌رسند تا ۱۵ ثانیه معطل می‌کند"
 
 #: includes/class-nhg-rules.php:156
 msgid "Product key check for WooCommerce.com products (product-key-api)"
-msgstr "بررسی کلید محصولات ووکامرس.کام (product-key-api)"
+msgstr "بررسی کلید محصولات WooCommerce.com (product-key-api)"
 
 #: includes/class-nhg-rules.php:157 includes/class-nhg-rules.php:158 includes/class-nhg-rules.php:159 includes/class-nhg-rules.php:160
 msgid "WordPress — version and plugin updates"
-msgstr "وردپرس - بروز رسانی نسخه و افزونه"
+msgstr "وردپرس — به‌روزرسانی نسخه و افزونه‌ها"
 
 #: includes/class-nhg-rules.php:157
 msgid "WordPress version check from api.wordpress.org (“System status” page; up to 10 seconds on slow hosts)"
@@ -1718,7 +1718,7 @@ msgstr "بررسی نسخه‌ی وردپرس از api.wordpress.org (صفحه�
 
 #: includes/class-nhg-rules.php:158
 msgid "Theme information from api.wordpress.org (“System status” page)"
-msgstr "اطلاعات قالب از api.wordpress.org (صفحه‌ی «وضعیت سیستم»)"
+msgstr "اطلاعات پوسته از api.wordpress.org (صفحه‌ی «وضعیت سیستم»)"
 
 #: includes/class-nhg-rules.php:159
 msgid "Plugin update check from api.wordpress.org (security plugins can repeat it several times per page)"
@@ -1726,7 +1726,7 @@ msgstr "بررسی به‌روزرسانی افزونه‌ها از api.wordpres
 
 #: includes/class-nhg-rules.php:160
 msgid "Theme update check from api.wordpress.org"
-msgstr "بررسی به‌روزرسانی قالب‌ها از api.wordpress.org"
+msgstr "بررسی به‌روزرسانی پوسته‌ها از api.wordpress.org"
 
 #: includes/class-nhg-rules.php:161 includes/class-nhg-rules.php:162 includes/class-nhg-rules.php:163
 msgid "LiteSpeed Cache"
@@ -1750,7 +1750,7 @@ msgstr "Better WP Security (Solid Security)"
 
 #: includes/class-nhg-rules.php:164
 msgid "solidwp.com news and promotional posts (dashboard widget and notice), up to 10 seconds"
-msgstr "خبر و پست‌های تبلیغاتی solidwp.com (ویجت و اعلان داشبورد)، تا ۱۰ ثانیه"
+msgstr "خبر و پست‌های تبلیغاتی solidwp.com (ویجت و اعلان پیشخوان)، تا ۱۰ ثانیه"
 
 #: includes/class-nhg-rules.php:165
 msgid "File-change check: downloads the official file checksums of every plugin from wordpress.org (one request per plugin)"
@@ -1762,7 +1762,7 @@ msgstr "Rank Math SEO"
 
 #: includes/class-nhg-rules.php:166
 msgid "rankmath.com blog news and posts (news widget and dashboard ad)"
-msgstr "خبر و پست‌های وبلاگ rankmath.com (ویجت اخبار و تبلیغ داشبورد)"
+msgstr "خبر و پست‌های وبلاگ rankmath.com (ویجت اخبار و تبلیغ پیشخوان)"
 
 #: includes/class-nhg-rules.php:167
 msgid "Reading the readme from the WordPress svn (up to 10 seconds)"
@@ -1818,11 +1818,11 @@ msgstr "همه‌ی بسته‌های ترجمه‌ی Yoast، یک‌جا (شا�
 
 #: includes/class-nhg-rules.php:177
 msgid "VIP Theme"
-msgstr "Yoast (سرور غیر رسمی)"
+msgstr "VIP Theme"
 
 #: includes/class-nhg-rules.php:177
 msgid "vip-themes.com — a third-party server"
-msgstr "vip-themes.com — سرور شخص ثالث، نه Yoast"
+msgstr "vip-themes.com — سرور شخص ثالث"
 
 #: includes/class-nhg-rules.php:178
 msgid "Visitor IP check (ipcheck) — also runs on site pages and can wait up to 10 seconds"
@@ -1979,4 +1979,4 @@ msgstr "لودر نصب شد: %s"
 #. Description of the plugin
 #: niva-guard.php
 msgid "Control the outgoing connections of plugins and themes: log every connection with its timing (txt file and report), block ads, notices and news feeds, cache license responses (without cutting them off), limit how long a slow server may keep your site waiting, take chosen plugins offline, remove promotional dashboard widgets and notices, and skip failing hosts automatically. Every item has its own switch and setup is automatic on every new site."
-msgstr "کنترل ارتباط‌های بیرونی افزونه‌ها و قالب‌ها: ثبت همه‌ی اتصال‌ها با زمان (در فایل txt و گزارش)، مسدود کردن تبلیغ و اعلان و فید خبری، کش پاسخ لایسنس (بدون قطع آن)، مهلت برای سرورهای کندی که سایت را منتظر می‌گذارند، آفلاین کردن افزونه‌های دلخواه، حذف ویجت‌ها و اعلان‌های تبلیغاتی پیشخوان و رد شدن خودکار از سرورهای خراب. هر مورد یک تیک جدا دارد و نصب روی هر سایت جدید خودکار است."
+msgstr "کنترل ارتباط‌های بیرونی افزونه‌ها و پوسته‌ها: ثبت همه‌ی اتصال‌ها با زمان (در فایل txt و گزارش)، مسدود کردن تبلیغ و اعلان و فید خبری، کش پاسخ لایسنس (بدون قطع آن)، مهلت برای سرورهای کندی که سایت را منتظر می‌گذارند، آفلاین کردن افزونه‌های دلخواه، حذف ویجت‌ها و اعلان‌های تبلیغاتی پیشخوان و رد شدن خودکار از سرورهای خراب. هر مورد یک تیک جدا دارد و نصب روی هر سایت جدید خودکار است."

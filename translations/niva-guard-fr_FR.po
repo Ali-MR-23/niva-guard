@@ -254,7 +254,7 @@ msgstr "Enregistrer les connexions"
 
 #: includes/class-nhg-page.php:130
 msgid "A timed report, in a txt file and in the database."
-msgstr "Un rapport horodaté, dans un fichier txt et dans la base de données."
+msgstr "Un rapport avec les durées, dans un fichier txt et dans la base de données."
 
 #: includes/class-nhg-page.php:131
 msgid "Warn me in the dashboard"
@@ -404,7 +404,7 @@ msgstr "Les anciens enregistrements n’indiquent pas qui a attendu ; ils ne com
 
 #: includes/class-nhg-page.php:280
 msgid "Block or cache addresses"
-msgstr "Bloquer ou mettre en cache"
+msgstr "Bloquer des adresses ou les mettre en cache"
 
 #: includes/class-nhg-page.php:281
 msgid "Download summary report"
@@ -798,7 +798,7 @@ msgstr "Widget d’actualités WordPress"
 
 #: includes/class-nhg-page.php:817
 msgid "“Events and News” and the planet news."
-msgstr "« Évènements et actualités » et les actualités de la planète."
+msgstr "« Évènements et nouveautés WordPress » et les actualités du flux WordPress Planet."
 
 #: includes/class-nhg-page.php:818
 msgid "ParsiDate: external widget and feed"
@@ -940,7 +940,7 @@ msgstr "Désactivé"
 
 #: includes/class-nhg-page.php:910
 msgid "WordPress default"
-msgstr "Par défaut de WordPress"
+msgstr "Valeur par défaut de WordPress"
 
 #: includes/class-nhg-page.php:910
 msgid "Slow down (use the interval)"
@@ -972,7 +972,7 @@ msgstr "Mode strict"
 
 #: includes/class-nhg-page.php:919
 msgid "Also blocks existing script files outside the WordPress core, plugins and themes folders. May break custom scripts placed in the site root."
-msgstr "Bloque aussi les fichiers de script existants hors des dossiers du noyau WordPress, des extensions et des thèmes. Peut casser des scripts personnalisés placés à la racine du site."
+msgstr "Bloque aussi les fichiers de script existants hors des dossiers du cœur de WordPress, des extensions et des thèmes. Peut casser des scripts personnalisés placés à la racine du site."
 
 #: includes/class-nhg-page.php:923
 msgid "Addresses that WordPress should answer itself (one per line)"
@@ -1094,7 +1094,7 @@ msgstr "Cron WordPress (wp-cron)"
 
 #: includes/class-nhg-page.php:982
 msgid "By default WordPress runs its scheduled tasks (scheduled posts, emails, backups, WooCommerce jobs) during visitors’ page loads. This slows pages down and wastes resources. Turn it off here and let the server run it on a fixed schedule instead."
-msgstr "Par défaut, WordPress exécute ses tâches planifiées (articles programmés, e-mails, sauvegardes, tâches WooCommerce) pendant le chargement des pages par les visiteurs. Cela ralentit les pages et gaspille des ressources. Désactivez-le ici et laissez le serveur l’exécuter selon un calendrier fixe."
+msgstr "Par défaut, WordPress exécute ses tâches planifiées (articles planifiés, e-mails, sauvegardes, tâches WooCommerce) pendant le chargement des pages par les visiteurs. Cela ralentit les pages et gaspille des ressources. Désactivez-le ici et laissez le serveur l’exécuter selon un calendrier fixe."
 
 #: includes/class-nhg-page.php:985
 msgid "Disable the built-in WordPress cron"
@@ -1170,7 +1170,7 @@ msgstr "5 minutes conviennent à la plupart des sites et boutiques, 15 minutes s
 
 #: includes/class-nhg-page.php:1016
 msgid "Longer intervals (hours) lower the server load the most, but scheduled posts, emails and WooCommerce jobs then run later (up to that interval)."
-msgstr "Les intervalles plus longs (en heures) allègent le plus le serveur, mais les articles programmés, e-mails et tâches WooCommerce s’exécutent plus tard (jusqu’à cet intervalle)."
+msgstr "Les intervalles plus longs (en heures) allègent le plus le serveur, mais les articles planifiés, e-mails et tâches WooCommerce s’exécutent plus tard (jusqu’à cet intervalle)."
 
 #: includes/class-nhg-page.php:1017
 msgid "Cron job for cPanel"
@@ -1236,7 +1236,7 @@ msgstr "Hôtes exemptés (un par ligne)"
 
 #: includes/class-nhg-page.php:1058
 msgid "These hosts (and their subdomains) are never skipped, even if they are slow or failing. You can also exempt hosts from the table beside this one."
-msgstr "Ces hôtes (et leurs sous-domaines) ne sont jamais ignorés, même s’ils sont lents ou défaillants. Vous pouvez aussi exempter des hôtes depuis le tableau à côté."
+msgstr "Ces hôtes (et leurs sous-domaines) ne sont jamais ignorés, même s’ils sont lents ou défaillants. Vous pouvez aussi exempter des hôtes depuis le tableau ci-contre."
 
 #: includes/class-nhg-page.php:1063
 msgid "Hosts being watched"
@@ -1312,7 +1312,7 @@ msgstr "allow_url_fopen est désactivé sur cet hôte ; cette section est sans e
 
 #: includes/class-nhg-page.php:1107
 msgid "Limits: <code>curl_exec</code> and <code>fsockopen</code> cannot be intercepted live in plain PHP; the code scan finds them. If a plugin reads <code>$http_response_header</code> or <code>get_headers()</code>, it may not receive the header data while this option is on; if anything breaks, turn this switch off. Requests made by WordPress core itself (without a calling plugin) are left untouched."
-msgstr "Limites : <code>curl_exec</code> et <code>fsockopen</code> ne peuvent pas être interceptés en direct en PHP pur ; l’analyse du code les trouve. Si une extension lit <code>$http_response_header</code> ou <code>get_headers()</code>, elle peut ne pas recevoir les en-têtes quand cette option est active ; si quelque chose casse, désactivez cet interrupteur. Les requêtes du noyau WordPress lui-même (sans extension appelante) ne sont pas touchées."
+msgstr "Limites : <code>curl_exec</code> et <code>fsockopen</code> ne peuvent pas être interceptés en direct en PHP pur ; l’analyse du code les trouve. Si une extension lit <code>$http_response_header</code> ou <code>get_headers()</code>, elle peut ne pas recevoir les en-têtes quand cette option est active ; si quelque chose casse, désactivez cet interrupteur. Les requêtes du cœur de WordPress lui-même (sans extension appelante) ne sont pas touchées."
 
 #: includes/class-nhg-page.php:1113
 msgid "mu-plugin loader"
@@ -1540,7 +1540,7 @@ msgstr "Thème : %s"
 
 #: includes/class-nhg-page.php:1438
 msgid "WordPress core"
-msgstr "Noyau WordPress"
+msgstr "Cœur de WordPress"
 
 #: includes/class-nhg-report.php:540
 msgid "NIVA Guard — connection report"
@@ -1630,7 +1630,7 @@ msgstr "Thème Mahdis Web"
 
 #: includes/class-nhg-rules.php:140
 msgid "License verification (every few seconds)"
-msgstr "Vérification de licence (toutes les quelques secondes)"
+msgstr "Vérification de licence (à quelques secondes d’intervalle)"
 
 #: includes/class-nhg-rules.php:141
 msgid "Product authorization"
@@ -1894,7 +1894,7 @@ msgstr "Code Snippets"
 
 #: includes/class-nhg-rules.php:189
 msgid "Welcome page and ad (cs_welcome.json)"
-msgstr "Page d’accueil et publicité (cs_welcome.json)"
+msgstr "Page de bienvenue et publicité (cs_welcome.json)"
 
 #: includes/class-nhg-rules.php:190
 msgid "Emalls"

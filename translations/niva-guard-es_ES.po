@@ -36,7 +36,7 @@ msgstr "Mostrar más (quedan %s)"
 
 #: includes/class-nhg-admin.php:64
 msgid "This item is of the “license” type. Blocking it may lock a theme or plugin. Turn on “cache” instead. Continue?"
-msgstr "Este elemento es de tipo «licencia». Bloquearlo puede bloquear un tema o un plugin. Activa mejor la «caché». ¿Continuar?"
+msgstr "Este elemento es de tipo «licencia». Bloquearlo puede dejar inutilizado un tema o un plugin. Activa mejor la «caché». ¿Continuar?"
 
 #: includes/class-nhg-admin.php:65
 msgid "This item is needed for the plugin itself to work (SMS, orders, etc.). Continue?"
@@ -404,7 +404,7 @@ msgstr "Los registros antiguos no indican quién esperó; solo cuentan en «Todo
 
 #: includes/class-nhg-page.php:280
 msgid "Block or cache addresses"
-msgstr "Bloquear o guardar en caché"
+msgstr "Bloquear direcciones o guardarlas en caché"
 
 #: includes/class-nhg-page.php:281
 msgid "Download summary report"
@@ -532,7 +532,7 @@ msgstr "No hay coincidencias. Cambia el filtro o la búsqueda."
 
 #: includes/class-nhg-page.php:529
 msgid "Blocking “license”, “payment / SMS” and “plugin function” items can lock a theme or stop orders, login codes and emails. For licenses, “cache” is safer. If both are on, block wins."
-msgstr "Bloquear elementos de «licencia», «pago / SMS» y «función del plugin» puede bloquear un tema o detener pedidos, códigos de acceso y correos. Para las licencias, «caché» es más seguro. Si ambos están activados, gana el bloqueo."
+msgstr "Bloquear elementos de «licencia», «pago / SMS» y «función del plugin» puede dejar inutilizado un tema o detener pedidos, códigos de acceso y correos. Para las licencias, «caché» es más seguro. Si ambos están activados, gana el bloqueo."
 
 #: includes/class-nhg-page.php:535
 msgid "Take a whole plugin offline"
@@ -798,7 +798,7 @@ msgstr "Widget de noticias de WordPress"
 
 #: includes/class-nhg-page.php:817
 msgid "“Events and News” and the planet news."
-msgstr "«Eventos y noticias» y las noticias del planeta."
+msgstr "«Eventos y noticias de WordPress» y las noticias del feed WordPress Planet."
 
 #: includes/class-nhg-page.php:818
 msgid "ParsiDate: external widget and feed"
@@ -806,7 +806,7 @@ msgstr "ParsiDate: widget y feed externos"
 
 #: includes/class-nhg-page.php:818
 msgid "Hides the ParsiDate dashboard widget (external banner and news feed) and closes its sponsors.json and wp-parsi.com connections. The Jalali calendar stays untouched."
-msgstr "Oculta el widget de ParsiDate en el escritorio (banner externo y feed de noticias) y cierra sus conexiones sponsors.json y wp-parsi.com. El calendario solar hégira queda intacto."
+msgstr "Oculta el widget de ParsiDate en el escritorio (banner externo y feed de noticias) y cierra sus conexiones sponsors.json y wp-parsi.com. El calendario solar persa (Jalali) queda intacto."
 
 #: includes/class-nhg-page.php:819
 msgid "Elementor news widget"
@@ -1166,7 +1166,7 @@ msgstr "%s horas"
 
 #: includes/class-nhg-page.php:1016
 msgid "5 minutes suits most sites and shops, 15 minutes is enough for a blog. Use 1 minute only if you need exact timing; more frequent runs only load the server."
-msgstr "5 minutos sirven para la mayoría de sitios y tiendas; 15 minutos bastan para un blog. Usa 1 minuto solo si necesitas una hora exacta; ejecutar con más frecuencia solo carga el servidor."
+msgstr "5 minutos sirven para la mayoría de sitios y tiendas; 15 minutos bastan para un blog. Usa 1 minuto solo si necesitas puntualidad exacta; ejecutar con más frecuencia solo carga el servidor."
 
 #: includes/class-nhg-page.php:1016
 msgid "Longer intervals (hours) lower the server load the most, but scheduled posts, emails and WooCommerce jobs then run later (up to that interval)."
@@ -1418,7 +1418,7 @@ msgstr "✓ Se han eliminado las respuestas de licencia guardadas."
 
 #: includes/class-nhg-page.php:1208
 msgid "✓ Skipped hosts were released."
-msgstr "✓ Se han liberado los servidores omitidos."
+msgstr "✓ Se han liberado los hosts omitidos."
 
 #: includes/class-nhg-page.php:1216
 msgid "✓ The new blocks are on trial. If you do not keep them, they open again by themselves."
@@ -1478,7 +1478,7 @@ msgstr "No se pudo escribir 404.html — descárgalo y súbelo a la raíz del si
 
 #: includes/class-nhg-page.php:1263
 msgid "The site returned a server error after the change, so .htaccess was restored and Fast 404 was switched off."
-msgstr "El sitio devolvió un error de servidor tras el cambio, así que se restauró .htaccess y se desactivó el 404 rápido."
+msgstr "El sitio devolvió un error del servidor tras el cambio, así que se restauró .htaccess y se desactivó el 404 rápido."
 
 #: includes/class-nhg-page.php:1266
 msgid "Could not write .htaccess — download the snippet below and add it yourself."
@@ -1706,7 +1706,7 @@ msgstr "PayPal (webscr): validación IPN y conexión con PayPal — puede espera
 
 #: includes/class-nhg-rules.php:156
 msgid "Product key check for WooCommerce.com products (product-key-api)"
-msgstr "Comprobación de la clave de producto de WooCommerce.com (product-key-api)"
+msgstr "Comprobación de la clave de los productos de WooCommerce.com (product-key-api)"
 
 #: includes/class-nhg-rules.php:157 includes/class-nhg-rules.php:158 includes/class-nhg-rules.php:159 includes/class-nhg-rules.php:160
 msgid "WordPress — version and plugin updates"

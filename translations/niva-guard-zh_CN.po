@@ -798,7 +798,7 @@ msgstr "WordPress 新闻小工具"
 
 #: includes/class-nhg-page.php:817
 msgid "“Events and News” and the planet news."
-msgstr "“活动和新闻”以及行星新闻。"
+msgstr "“WordPress 活动及新闻”以及来自 WordPress Planet 的新闻。"
 
 #: includes/class-nhg-page.php:818
 msgid "ParsiDate: external widget and feed"
@@ -908,7 +908,7 @@ msgstr "未安装"
 
 #: includes/class-nhg-page.php:895
 msgid "Outdated — it is updated when you save"
-msgstr "已过期 — 保存时会更新"
+msgstr "已过时 — 保存时会更新"
 
 #: includes/class-nhg-page.php:896
 msgid "Still present — it is removed when you save"
@@ -1224,7 +1224,7 @@ msgstr "故障主机的跳过时长（小时）"
 
 #: includes/class-nhg-page.php:1052
 msgid "Consecutive failures before it activates"
-msgstr "连续失败多少次后启用"
+msgstr "连续失败多少次后触发"
 
 #: includes/class-nhg-page.php:1053
 msgid "A response slower than this (seconds) also counts as a failure"
@@ -1256,7 +1256,7 @@ msgstr "主机"
 
 #: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1084
 msgid "Times activated"
-msgstr "启用次数"
+msgstr "触发次数"
 
 #: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1085
 msgid "Last error"
@@ -1274,7 +1274,7 @@ msgstr "跳过至 %s"
 
 #: includes/class-nhg-page.php:1079
 msgid "Release"
-msgstr "释放"
+msgstr "解除"
 
 #. translators: %s: number of consecutive failures so far
 #: includes/class-nhg-page.php:1081
@@ -1288,7 +1288,7 @@ msgstr "等待下次尝试"
 
 #: includes/class-nhg-page.php:1091
 msgid "Release all (clear the list)"
-msgstr "全部释放（清空列表）"
+msgstr "全部解除（清空列表）"
 
 #: includes/class-nhg-page.php:1101
 msgid "Direct PHP connections"
@@ -1336,7 +1336,7 @@ msgstr "已安装并启用"
 
 #: includes/class-nhg-page.php:1122
 msgid "Outdated"
-msgstr "已过期"
+msgstr "已过时"
 
 #: includes/class-nhg-page.php:1123
 msgid "The mu-plugins folder is not writable"
@@ -1418,7 +1418,7 @@ msgstr "✓ 已清除保存的许可证响应。"
 
 #: includes/class-nhg-page.php:1208
 msgid "✓ Skipped hosts were released."
-msgstr "✓ 已释放被跳过的主机。"
+msgstr "✓ 已解除被跳过的主机。"
 
 #: includes/class-nhg-page.php:1216
 msgid "✓ The new blocks are on trial. If you do not keep them, they open again by themselves."
@@ -1490,7 +1490,7 @@ msgstr "您已在 wp-config.php 中自行定义了 DISABLE_WP_CRON，因此未�
 
 #: includes/class-nhg-page.php:1277
 msgid "The site returned a server error after the change, so wp-config.php was restored."
-msgstr "更改后网站返回了服务器错误，因此已还原 wp-config.php。"
+msgstr "更改后站点返回了服务器错误，因此已还原 wp-config.php。"
 
 #: includes/class-nhg-page.php:1280
 msgid "Could not find the right place in wp-config.php — add the line shown in the cron card yourself."
