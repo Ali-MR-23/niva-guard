@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: NIVA Guard 2.7.0\n"
+"Project-Id-Version: NIVA Guard 2.7.1\n"
 "Report-Msgid-Bugs-To: https://www.nivahost.net\n"
 "POT-Creation-Date: 2026-12-25T00:00:00+00:00\n"
 "MIME-Version: 1.0\n"
@@ -88,7 +88,7 @@ msgstr "Lecture… %1$s fichiers, %2$s sur %3$s extensions et thèmes"
 msgid "The server stopped answering. Press the button again to continue from here."
 msgstr "Le serveur ne répond plus. Cliquez à nouveau sur le bouton pour reprendre ici."
 
-#: includes/class-nhg-admin.php:91 includes/class-nhg-alerts.php:159
+#: includes/class-nhg-admin.php:91 includes/class-nhg-alerts.php:161
 msgid "You do not have permission to do this."
 msgstr "Vous n’avez pas l’autorisation d’effectuer cette action."
 
@@ -156,7 +156,7 @@ msgstr "Utilisé par : %s"
 msgid "And %s more."
 msgstr "Et %s de plus."
 
-#: includes/class-nhg-alerts.php:153
+#: includes/class-nhg-alerts.php:155
 msgid "Hide for a week"
 msgstr "Masquer pendant une semaine"
 
@@ -488,7 +488,7 @@ msgstr "Sélectionner les recommandés (publicités et avis)"
 msgid "Clear all"
 msgstr "Tout désélectionner"
 
-#: includes/class-nhg-page.php:493 includes/class-nhg-page.php:506 includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1181
+#: includes/class-nhg-page.php:493 includes/class-nhg-page.php:506 includes/class-nhg-page.php:1180 includes/class-nhg-page.php:1187
 msgid "Type"
 msgstr "Type"
 
@@ -779,7 +779,7 @@ msgid "Choose more than the usual time: a plugin that is cut off gets no answer 
 msgstr "Choisissez plus que le temps habituel : une extension interrompue ne reçoit pas de réponse cette fois-là. Une limite couvre aussi les sous-domaines. Les téléchargements et les services de paiement, de SMS et d’e-mail gardent toujours leur propre délai. Si le disjoncteur est activé, atteindre la limite compte comme un échec."
 
 #. translators: %s: number of seconds
-#: includes/class-nhg-page.php:770 includes/class-nhg-page.php:1392
+#: includes/class-nhg-page.php:770 includes/class-nhg-page.php:1398
 #, php-format
 msgid "%s s"
 msgstr "%s s"
@@ -1346,199 +1346,211 @@ msgstr "Le dossier mu-plugins n’est pas accessible en écriture"
 msgid "Install / repair again"
 msgstr "Réinstaller / réparer"
 
-#: includes/class-nhg-page.php:1138
+#: includes/class-nhg-page.php:1135
+msgid "When the plugin is deleted"
+msgstr "Lorsque l’extension est supprimée"
+
+#: includes/class-nhg-page.php:1135
+msgid "Your settings are kept, so they are back when you install the plugin again. The report, the log and the files outside the plugin folder are always removed."
+msgstr "Vos réglages sont conservés et sont de retour lorsque vous réinstallez l’extension. Le rapport, le journal et les fichiers situés hors du dossier de l’extension sont toujours supprimés."
+
+#: includes/class-nhg-page.php:1137
+msgid "Delete the settings too"
+msgstr "Supprimer aussi les réglages"
+
+#: includes/class-nhg-page.php:1144
 msgid "Plugin code scan"
 msgstr "Analyse du code des extensions"
 
-#: includes/class-nhg-page.php:1139
+#: includes/class-nhg-page.php:1145
 msgid "Reads the PHP files of all plugins and themes and lists where <code>curl</code>, <code>fsockopen</code> or <code>file_get_contents('http…')</code> is written directly. It does not run or block anything; it only tells you which plugin has the “ability to connect silently”."
 msgstr "Lit les fichiers PHP de toutes les extensions et de tous les thèmes et liste les endroits où <code>curl</code>, <code>fsockopen</code> ou <code>file_get_contents('http…')</code> est écrit directement. Il n’exécute ni ne bloque rien ; il indique seulement quelle extension a la « capacité de se connecter en silence »."
 
-#: includes/class-nhg-page.php:1153
+#: includes/class-nhg-page.php:1159
 msgid "Scan plugin code"
 msgstr "Analyser le code des extensions"
 
 #. translators: 1: date and time, 2: number of files
-#: includes/class-nhg-page.php:1154
+#: includes/class-nhg-page.php:1160
 #, php-format
 msgid "Last scan: %1$s, %2$s files"
 msgstr "Dernière analyse : %1$s, %2$s fichiers"
 
-#: includes/class-nhg-page.php:1157
+#: includes/class-nhg-page.php:1163
 msgid "Nothing found."
 msgstr "Rien trouvé."
 
 #. translators: %s: number of places in the code
-#: includes/class-nhg-page.php:1169
+#: includes/class-nhg-page.php:1175
 #, php-format
 msgid "Own code: %s"
 msgstr "Code propre : %s"
 
 #. translators: %s: number of places in the code
-#: includes/class-nhg-page.php:1170
+#: includes/class-nhg-page.php:1176
 #, php-format
 msgid "Libraries: %s"
 msgstr "Bibliothèques : %s"
 
-#: includes/class-nhg-page.php:1174
+#: includes/class-nhg-page.php:1180
 msgid "File"
 msgstr "Fichier"
 
-#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1182
+#: includes/class-nhg-page.php:1180 includes/class-nhg-page.php:1188
 msgid "Line"
 msgstr "Ligne"
 
-#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1183
+#: includes/class-nhg-page.php:1180 includes/class-nhg-page.php:1189
 msgid "Site / fixed IP inside the file"
 msgstr "Site / IP fixe dans le fichier"
 
-#: includes/class-nhg-page.php:1180
+#: includes/class-nhg-page.php:1186
 msgid "Library"
 msgstr "Bibliothèque"
 
-#: includes/class-nhg-page.php:1183
+#: includes/class-nhg-page.php:1189
 msgid "No fixed address — the destination comes from settings or input at run time"
 msgstr "Aucune adresse fixe — la destination vient des réglages ou des entrées à l’exécution"
 
-#: includes/class-nhg-page.php:1190
+#: includes/class-nhg-page.php:1196
 msgid "A high count inside libraries is usually harmless. False positives are possible too (for example curl for a local address); to be sure, look for that plugin in the connections table."
 msgstr "Un nombre élevé dans les bibliothèques est généralement sans danger. Des faux positifs sont aussi possibles (par exemple curl pour une adresse locale) ; pour en être sûr, cherchez cette extension dans le tableau des connexions."
 
-#: includes/class-nhg-page.php:1205
+#: includes/class-nhg-page.php:1211
 msgid "✓ Settings saved."
 msgstr "✓ Réglages enregistrés."
 
-#: includes/class-nhg-page.php:1206
+#: includes/class-nhg-page.php:1212
 msgid "✓ Connection report and log file cleared."
 msgstr "✓ Rapport de connexions et fichier journal effacés."
 
-#: includes/class-nhg-page.php:1207
+#: includes/class-nhg-page.php:1213
 msgid "✓ The stored license answers were removed."
 msgstr "✓ Les réponses de licence conservées ont été supprimées."
 
-#: includes/class-nhg-page.php:1208
+#: includes/class-nhg-page.php:1214
 msgid "✓ Skipped hosts were released."
 msgstr "✓ Les hôtes ignorés ont été libérés."
 
-#: includes/class-nhg-page.php:1216
+#: includes/class-nhg-page.php:1222
 msgid "✓ The new blocks are on trial. If you do not keep them, they open again by themselves."
 msgstr "✓ Les nouveaux blocages sont à l’essai. Si vous ne les gardez pas, ils s’ouvrent d’eux-mêmes."
 
-#: includes/class-nhg-page.php:1217
+#: includes/class-nhg-page.php:1223
 msgid "✓ The block stays."
 msgstr "✓ Le blocage reste."
 
-#: includes/class-nhg-page.php:1218
+#: includes/class-nhg-page.php:1224
 msgid "✓ The connection is open."
 msgstr "✓ La connexion est ouverte."
 
-#: includes/class-nhg-page.php:1226
+#: includes/class-nhg-page.php:1232
 msgid "Payment, SMS and email services always keep their own time, so they got no limit."
 msgstr "Les services de paiement, de SMS et d’e-mail gardent toujours leur propre délai ; ils n’ont donc pas reçu de limite."
 
-#: includes/class-nhg-page.php:1230
+#: includes/class-nhg-page.php:1236
 msgid "The scan is not finished yet. Press “Scan plugin code” again to continue."
 msgstr "L’analyse n’est pas encore terminée. Cliquez à nouveau sur « Analyser le code des extensions » pour continuer."
 
-#: includes/class-nhg-page.php:1232
+#: includes/class-nhg-page.php:1238
 msgid "✓ Plugin code scan completed."
 msgstr "✓ Analyse du code des extensions terminée."
 
-#: includes/class-nhg-page.php:1236
+#: includes/class-nhg-page.php:1242
 msgid "✓ Loader installed."
 msgstr "✓ Chargeur installé."
 
-#: includes/class-nhg-page.php:1238
+#: includes/class-nhg-page.php:1244
 msgid "✕ Loader installation failed (the mu-plugins folder is not writable)."
 msgstr "✕ Échec de l’installation du chargeur (le dossier mu-plugins n’est pas accessible en écriture)."
 
-#: includes/class-nhg-page.php:1245
+#: includes/class-nhg-page.php:1251
 msgid ".htaccess is up to date (a backup was saved)."
 msgstr ".htaccess est à jour (une sauvegarde a été enregistrée)."
 
-#: includes/class-nhg-page.php:1248
+#: includes/class-nhg-page.php:1254
 msgid "The .htaccess block was removed."
 msgstr "Le bloc .htaccess a été supprimé."
 
-#: includes/class-nhg-page.php:1251
+#: includes/class-nhg-page.php:1257
 msgid "404.html was regenerated."
 msgstr "404.html a été régénéré."
 
-#: includes/class-nhg-page.php:1254
+#: includes/class-nhg-page.php:1260
 msgid "This server uses Nginx, which does not use .htaccess. Use the Nginx snippet below."
 msgstr "Ce serveur utilise Nginx, qui n’utilise pas .htaccess. Utilisez l’extrait Nginx ci-dessous."
 
-#: includes/class-nhg-page.php:1257
+#: includes/class-nhg-page.php:1263
 msgid "Enable Fast 404 and save first."
 msgstr "Activez d’abord « 404 rapide » et enregistrez."
 
-#: includes/class-nhg-page.php:1260
+#: includes/class-nhg-page.php:1266
 msgid "Could not write 404.html — download it and upload it to the site root."
 msgstr "Impossible d’écrire 404.html — téléchargez-le et placez-le à la racine du site."
 
-#: includes/class-nhg-page.php:1263
+#: includes/class-nhg-page.php:1269
 msgid "The site returned a server error after the change, so .htaccess was restored and Fast 404 was switched off."
 msgstr "Le site a renvoyé une erreur serveur après la modification ; .htaccess a donc été restauré et le 404 rapide désactivé."
 
-#: includes/class-nhg-page.php:1266
+#: includes/class-nhg-page.php:1272
 msgid "Could not write .htaccess — download the snippet below and add it yourself."
 msgstr "Impossible d’écrire .htaccess — téléchargez l’extrait ci-dessous et ajoutez-le vous-même."
 
-#: includes/class-nhg-page.php:1274
+#: includes/class-nhg-page.php:1280
 msgid "DISABLE_WP_CRON is already defined in wp-config.php by you, so it was left untouched."
 msgstr "DISABLE_WP_CRON est déjà défini par vous dans wp-config.php ; il a été laissé tel quel."
 
-#: includes/class-nhg-page.php:1277
+#: includes/class-nhg-page.php:1283
 msgid "The site returned a server error after the change, so wp-config.php was restored."
 msgstr "Le site a renvoyé une erreur serveur après la modification, wp-config.php a donc été restauré."
 
-#: includes/class-nhg-page.php:1280
+#: includes/class-nhg-page.php:1286
 msgid "Could not find the right place in wp-config.php — add the line shown in the cron card yourself."
 msgstr "Impossible de trouver le bon emplacement dans wp-config.php — ajoutez vous-même la ligne affichée dans la carte cron."
 
-#: includes/class-nhg-page.php:1283
+#: includes/class-nhg-page.php:1289
 msgid "wp-config.php could not be changed automatically — add the line shown in the cron card yourself."
 msgstr "wp-config.php n’a pas pu être modifié automatiquement — ajoutez vous-même la ligne affichée dans la carte cron."
 
 #. translators: %s: number of blocks
-#: includes/class-nhg-page.php:1295
+#: includes/class-nhg-page.php:1301
 #, php-format
 msgid "Trials that have ended: %s. These connections are open again."
 msgstr "Essais terminés : %s. Ces connexions sont de nouveau ouvertes."
 
-#: includes/class-nhg-page.php:1295
+#: includes/class-nhg-page.php:1301
 msgid "Decide"
 msgstr "Décider"
 
-#: includes/class-nhg-page.php:1346
+#: includes/class-nhg-page.php:1352
 msgid "Copy"
 msgstr "Copier"
 
 #. translators: %s: number of milliseconds
-#: includes/class-nhg-page.php:1390
+#: includes/class-nhg-page.php:1396
 #, php-format
 msgid "%s ms"
 msgstr "%s ms"
 
 #. translators: %s: number of minutes
-#: includes/class-nhg-page.php:1394
+#: includes/class-nhg-page.php:1400
 #, php-format
 msgid "%s min"
 msgstr "%s min"
 
 #. translators: %s: number of hours
-#: includes/class-nhg-page.php:1396
+#: includes/class-nhg-page.php:1402
 #, php-format
 msgid "%s h"
 msgstr "%s h"
 
 #. translators: %s: theme name
-#: includes/class-nhg-page.php:1429
+#: includes/class-nhg-page.php:1435
 #, php-format
 msgid "Theme: %s"
 msgstr "Thème : %s"
 
-#: includes/class-nhg-page.php:1438
+#: includes/class-nhg-page.php:1444
 msgid "WordPress core"
 msgstr "Cœur de WordPress"
 
@@ -1957,21 +1969,21 @@ msgid "Third party"
 msgstr "Tiers"
 
 #. translators: %s: folder path
-#: includes/class-nhg-setup.php:76
+#: includes/class-nhg-setup.php:88
 #, php-format
 msgid "The mu-plugins folder could not be created: %s"
 msgstr "Le dossier mu-plugins n’a pas pu être créé : %s"
 
-#: includes/class-nhg-setup.php:80
+#: includes/class-nhg-setup.php:92
 msgid "The mu-plugins folder is not writable; the plugin works normally but loads later than the others."
 msgstr "Le dossier mu-plugins n’est pas accessible en écriture ; l’extension fonctionne normalement mais se charge après les autres."
 
-#: includes/class-nhg-setup.php:84
+#: includes/class-nhg-setup.php:96
 msgid "Writing the loader file failed."
 msgstr "L’écriture du fichier chargeur a échoué."
 
 #. translators: %s: file path
-#: includes/class-nhg-setup.php:87
+#: includes/class-nhg-setup.php:99
 #, php-format
 msgid "Loader installed: %s"
 msgstr "Chargeur installé : %s"

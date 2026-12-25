@@ -4,7 +4,7 @@ Tags: performance, http, notices, heartbeat, 404
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,12 @@ All PHP, CSS and JavaScript files in the plugin are unminified and readable.
 
 == Changelog ==
 
+= 2.7.1 =
+* Fixed: on sites with a persistent object cache the settings could be replaced by empty ones when the cache wrongly reported that there were none.
+* Deleting the plugin now keeps your settings, so they are back when you install it again. A new switch on the Advanced tab deletes them too.
+* Deleting the old copy in the folder niva-wp-guard while this version is active no longer stops with an error.
+* The warning on the dashboard has its buttons opposite the text, also in right-to-left languages.
+
 = 2.7.0 =
 * New: time saved. The Overview compares the waiting without and with the plugin and shows the last 30 days. It is an estimate based on the usual time of each address on your site.
 * New: time limit per server, as a milder choice than blocking. Payment, SMS and email services, downloads and everything that happens while a customer is paying keep their own time.
@@ -216,6 +222,9 @@ All PHP, CSS and JavaScript files in the plugin are unminified and readable.
 * Renamed from NIVA HTTP Guard. Settings are migrated automatically.
 
 == Upgrade Notice ==
+
+= 2.7.1 =
+Keeps your settings safe with an object cache and when the plugin is deleted and installed again. Use the update button; do not delete the old version first.
 
 = 2.7.0 =
 Shows how much waiting you have saved and who waited, adds a time limit per server and blocks on trial, and warns you when the scheduled tasks stop. Your settings and your report are kept; nothing new is blocked or limited by itself.

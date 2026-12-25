@@ -66,6 +66,18 @@ class NIVAWPG_Setup {
         }
     }
 
+    /**
+     * The copy in the folder of version 2.5 and older is being deleted while this one runs. Its clean-up would stop with an error (the same classes
+     * are loaded already) or delete the settings both copies share, so it is taken away first; the files it made are looked after by this copy.
+     */
+    public static function before_uninstall($plugin): void {
+        $plugin = plugin_basename((string) $plugin);
+
+        if ($plugin === 'niva-wp-guard/niva-wp-guard.php' && $plugin !== plugin_basename(NIVAWPG_FILE)) {
+            wp_delete_file(WP_PLUGIN_DIR . '/niva-wp-guard/uninstall.php');
+        }
+    }
+
     /** @return array{ok:bool,message:string} */
     public static function install_loader(): array {
         self::drop_legacy();

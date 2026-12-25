@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: NIVA Guard 2.7.0\n"
+"Project-Id-Version: NIVA Guard 2.7.1\n"
 "Report-Msgid-Bugs-To: https://www.nivahost.net\n"
 "POT-Creation-Date: 2026-12-25T00:00:00+00:00\n"
 "MIME-Version: 1.0\n"
@@ -88,7 +88,7 @@ msgstr "Чтение… файлов: %1$s, плагинов и тем: %2$s и�
 msgid "The server stopped answering. Press the button again to continue from here."
 msgstr "Сервер перестал отвечать. Нажмите кнопку ещё раз, чтобы продолжить с этого места."
 
-#: includes/class-nhg-admin.php:91 includes/class-nhg-alerts.php:159
+#: includes/class-nhg-admin.php:91 includes/class-nhg-alerts.php:161
 msgid "You do not have permission to do this."
 msgstr "У вас нет прав для этого действия."
 
@@ -156,7 +156,7 @@ msgstr "Используется: %s"
 msgid "And %s more."
 msgstr "И ещё %s."
 
-#: includes/class-nhg-alerts.php:153
+#: includes/class-nhg-alerts.php:155
 msgid "Hide for a week"
 msgstr "Скрыть на неделю"
 
@@ -488,7 +488,7 @@ msgstr "Выбрать рекомендуемые (реклама и уведо�
 msgid "Clear all"
 msgstr "Снять все"
 
-#: includes/class-nhg-page.php:493 includes/class-nhg-page.php:506 includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1181
+#: includes/class-nhg-page.php:493 includes/class-nhg-page.php:506 includes/class-nhg-page.php:1180 includes/class-nhg-page.php:1187
 msgid "Type"
 msgstr "Тип"
 
@@ -779,7 +779,7 @@ msgid "Choose more than the usual time: a plugin that is cut off gets no answer 
 msgstr "Выбирайте больше обычного времени: плагин, которого прервали, в этот раз не получит ответа. Ограничение действует и для поддоменов. Загрузки, а также службы оплаты, SMS и почты всегда сохраняют своё время. Если предохранитель включён, достижение ограничения считается сбоем."
 
 #. translators: %s: number of seconds
-#: includes/class-nhg-page.php:770 includes/class-nhg-page.php:1392
+#: includes/class-nhg-page.php:770 includes/class-nhg-page.php:1398
 #, php-format
 msgid "%s s"
 msgstr "%s с"
@@ -1346,199 +1346,211 @@ msgstr "Папка mu-plugins недоступна для записи"
 msgid "Install / repair again"
 msgstr "Установить / восстановить заново"
 
-#: includes/class-nhg-page.php:1138
+#: includes/class-nhg-page.php:1135
+msgid "When the plugin is deleted"
+msgstr "При удалении плагина"
+
+#: includes/class-nhg-page.php:1135
+msgid "Your settings are kept, so they are back when you install the plugin again. The report, the log and the files outside the plugin folder are always removed."
+msgstr "Ваши настройки сохраняются и вернутся, когда вы снова установите плагин. Отчёт, журнал и файлы вне папки плагина удаляются всегда."
+
+#: includes/class-nhg-page.php:1137
+msgid "Delete the settings too"
+msgstr "Удалить и настройки"
+
+#: includes/class-nhg-page.php:1144
 msgid "Plugin code scan"
 msgstr "Сканирование кода плагинов"
 
-#: includes/class-nhg-page.php:1139
+#: includes/class-nhg-page.php:1145
 msgid "Reads the PHP files of all plugins and themes and lists where <code>curl</code>, <code>fsockopen</code> or <code>file_get_contents('http…')</code> is written directly. It does not run or block anything; it only tells you which plugin has the “ability to connect silently”."
 msgstr "Читает PHP-файлы всех плагинов и тем и перечисляет места, где напрямую написаны <code>curl</code>, <code>fsockopen</code> или <code>file_get_contents('http…')</code>. Ничего не запускает и не блокирует; лишь показывает, какой плагин способен «подключаться скрытно»."
 
-#: includes/class-nhg-page.php:1153
+#: includes/class-nhg-page.php:1159
 msgid "Scan plugin code"
 msgstr "Сканировать код плагинов"
 
 #. translators: 1: date and time, 2: number of files
-#: includes/class-nhg-page.php:1154
+#: includes/class-nhg-page.php:1160
 #, php-format
 msgid "Last scan: %1$s, %2$s files"
 msgstr "Последнее сканирование: %1$s, файлов: %2$s"
 
-#: includes/class-nhg-page.php:1157
+#: includes/class-nhg-page.php:1163
 msgid "Nothing found."
 msgstr "Ничего не найдено."
 
 #. translators: %s: number of places in the code
-#: includes/class-nhg-page.php:1169
+#: includes/class-nhg-page.php:1175
 #, php-format
 msgid "Own code: %s"
 msgstr "Собственный код: %s"
 
 #. translators: %s: number of places in the code
-#: includes/class-nhg-page.php:1170
+#: includes/class-nhg-page.php:1176
 #, php-format
 msgid "Libraries: %s"
 msgstr "Библиотеки: %s"
 
-#: includes/class-nhg-page.php:1174
+#: includes/class-nhg-page.php:1180
 msgid "File"
 msgstr "Файл"
 
-#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1182
+#: includes/class-nhg-page.php:1180 includes/class-nhg-page.php:1188
 msgid "Line"
 msgstr "Строка"
 
-#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1183
+#: includes/class-nhg-page.php:1180 includes/class-nhg-page.php:1189
 msgid "Site / fixed IP inside the file"
 msgstr "Сайт / фиксированный IP в файле"
 
-#: includes/class-nhg-page.php:1180
+#: includes/class-nhg-page.php:1186
 msgid "Library"
 msgstr "Библиотека"
 
-#: includes/class-nhg-page.php:1183
+#: includes/class-nhg-page.php:1189
 msgid "No fixed address — the destination comes from settings or input at run time"
 msgstr "Фиксированного адреса нет — назначение берётся из настроек или ввода во время работы"
 
-#: includes/class-nhg-page.php:1190
+#: includes/class-nhg-page.php:1196
 msgid "A high count inside libraries is usually harmless. False positives are possible too (for example curl for a local address); to be sure, look for that plugin in the connections table."
 msgstr "Большое число внутри библиотек обычно безвредно. Возможны и ложные срабатывания (например, curl для локального адреса); для уверенности найдите этот плагин в таблице подключений."
 
-#: includes/class-nhg-page.php:1205
+#: includes/class-nhg-page.php:1211
 msgid "✓ Settings saved."
 msgstr "✓ Настройки сохранены."
 
-#: includes/class-nhg-page.php:1206
+#: includes/class-nhg-page.php:1212
 msgid "✓ Connection report and log file cleared."
 msgstr "✓ Отчёт о подключениях и файл журнала очищены."
 
-#: includes/class-nhg-page.php:1207
+#: includes/class-nhg-page.php:1213
 msgid "✓ The stored license answers were removed."
 msgstr "✓ Сохранённые ответы лицензий удалены."
 
-#: includes/class-nhg-page.php:1208
+#: includes/class-nhg-page.php:1214
 msgid "✓ Skipped hosts were released."
 msgstr "✓ Пропускаемые хосты освобождены."
 
-#: includes/class-nhg-page.php:1216
+#: includes/class-nhg-page.php:1222
 msgid "✓ The new blocks are on trial. If you do not keep them, they open again by themselves."
 msgstr "✓ Новые блокировки действуют на пробу. Если вы их не оставите, они снимутся сами."
 
-#: includes/class-nhg-page.php:1217
+#: includes/class-nhg-page.php:1223
 msgid "✓ The block stays."
 msgstr "✓ Блокировка остаётся."
 
-#: includes/class-nhg-page.php:1218
+#: includes/class-nhg-page.php:1224
 msgid "✓ The connection is open."
 msgstr "✓ Подключение открыто."
 
-#: includes/class-nhg-page.php:1226
+#: includes/class-nhg-page.php:1232
 msgid "Payment, SMS and email services always keep their own time, so they got no limit."
 msgstr "Службы оплаты, SMS и почты всегда сохраняют своё время, поэтому ограничение для них не задано."
 
-#: includes/class-nhg-page.php:1230
+#: includes/class-nhg-page.php:1236
 msgid "The scan is not finished yet. Press “Scan plugin code” again to continue."
 msgstr "Сканирование ещё не закончено. Нажмите «Сканировать код плагинов» ещё раз, чтобы продолжить."
 
-#: includes/class-nhg-page.php:1232
+#: includes/class-nhg-page.php:1238
 msgid "✓ Plugin code scan completed."
 msgstr "✓ Сканирование кода плагинов завершено."
 
-#: includes/class-nhg-page.php:1236
+#: includes/class-nhg-page.php:1242
 msgid "✓ Loader installed."
 msgstr "✓ Загрузчик установлен."
 
-#: includes/class-nhg-page.php:1238
+#: includes/class-nhg-page.php:1244
 msgid "✕ Loader installation failed (the mu-plugins folder is not writable)."
 msgstr "✕ Не удалось установить загрузчик (папка mu-plugins недоступна для записи)."
 
-#: includes/class-nhg-page.php:1245
+#: includes/class-nhg-page.php:1251
 msgid ".htaccess is up to date (a backup was saved)."
 msgstr "Файл .htaccess актуален (резервная копия сохранена)."
 
-#: includes/class-nhg-page.php:1248
+#: includes/class-nhg-page.php:1254
 msgid "The .htaccess block was removed."
 msgstr "Блок .htaccess удалён."
 
-#: includes/class-nhg-page.php:1251
+#: includes/class-nhg-page.php:1257
 msgid "404.html was regenerated."
 msgstr "Файл 404.html создан заново."
 
-#: includes/class-nhg-page.php:1254
+#: includes/class-nhg-page.php:1260
 msgid "This server uses Nginx, which does not use .htaccess. Use the Nginx snippet below."
 msgstr "Этот сервер работает на Nginx, который не использует .htaccess. Используйте фрагмент для Nginx ниже."
 
-#: includes/class-nhg-page.php:1257
+#: includes/class-nhg-page.php:1263
 msgid "Enable Fast 404 and save first."
 msgstr "Сначала включите «Быстрый 404» и сохраните."
 
-#: includes/class-nhg-page.php:1260
+#: includes/class-nhg-page.php:1266
 msgid "Could not write 404.html — download it and upload it to the site root."
 msgstr "Не удалось записать 404.html — скачайте его и загрузите в корень сайта."
 
-#: includes/class-nhg-page.php:1263
+#: includes/class-nhg-page.php:1269
 msgid "The site returned a server error after the change, so .htaccess was restored and Fast 404 was switched off."
 msgstr "После изменения сайт вернул ошибку сервера, поэтому .htaccess восстановлен, а быстрый 404 выключен."
 
-#: includes/class-nhg-page.php:1266
+#: includes/class-nhg-page.php:1272
 msgid "Could not write .htaccess — download the snippet below and add it yourself."
 msgstr "Не удалось записать .htaccess — скачайте фрагмент ниже и добавьте его самостоятельно."
 
-#: includes/class-nhg-page.php:1274
+#: includes/class-nhg-page.php:1280
 msgid "DISABLE_WP_CRON is already defined in wp-config.php by you, so it was left untouched."
 msgstr "DISABLE_WP_CRON уже задан вами в wp-config.php, поэтому он оставлен без изменений."
 
-#: includes/class-nhg-page.php:1277
+#: includes/class-nhg-page.php:1283
 msgid "The site returned a server error after the change, so wp-config.php was restored."
 msgstr "После изменения сайт вернул ошибку сервера, поэтому wp-config.php восстановлен."
 
-#: includes/class-nhg-page.php:1280
+#: includes/class-nhg-page.php:1286
 msgid "Could not find the right place in wp-config.php — add the line shown in the cron card yourself."
 msgstr "Не удалось найти подходящее место в wp-config.php — добавьте строку из карточки cron самостоятельно."
 
-#: includes/class-nhg-page.php:1283
+#: includes/class-nhg-page.php:1289
 msgid "wp-config.php could not be changed automatically — add the line shown in the cron card yourself."
 msgstr "Не удалось автоматически изменить wp-config.php — добавьте строку из карточки cron самостоятельно."
 
 #. translators: %s: number of blocks
-#: includes/class-nhg-page.php:1295
+#: includes/class-nhg-page.php:1301
 #, php-format
 msgid "Trials that have ended: %s. These connections are open again."
 msgstr "Завершённых проб: %s. Эти подключения снова открыты."
 
-#: includes/class-nhg-page.php:1295
+#: includes/class-nhg-page.php:1301
 msgid "Decide"
 msgstr "Решить"
 
-#: includes/class-nhg-page.php:1346
+#: includes/class-nhg-page.php:1352
 msgid "Copy"
 msgstr "Копировать"
 
 #. translators: %s: number of milliseconds
-#: includes/class-nhg-page.php:1390
+#: includes/class-nhg-page.php:1396
 #, php-format
 msgid "%s ms"
 msgstr "%s мс"
 
 #. translators: %s: number of minutes
-#: includes/class-nhg-page.php:1394
+#: includes/class-nhg-page.php:1400
 #, php-format
 msgid "%s min"
 msgstr "%s мин"
 
 #. translators: %s: number of hours
-#: includes/class-nhg-page.php:1396
+#: includes/class-nhg-page.php:1402
 #, php-format
 msgid "%s h"
 msgstr "%s ч"
 
 #. translators: %s: theme name
-#: includes/class-nhg-page.php:1429
+#: includes/class-nhg-page.php:1435
 #, php-format
 msgid "Theme: %s"
 msgstr "Тема: %s"
 
-#: includes/class-nhg-page.php:1438
+#: includes/class-nhg-page.php:1444
 msgid "WordPress core"
 msgstr "Ядро WordPress"
 
@@ -1957,21 +1969,21 @@ msgid "Third party"
 msgstr "Сторонний сервис"
 
 #. translators: %s: folder path
-#: includes/class-nhg-setup.php:76
+#: includes/class-nhg-setup.php:88
 #, php-format
 msgid "The mu-plugins folder could not be created: %s"
 msgstr "Не удалось создать папку mu-plugins: %s"
 
-#: includes/class-nhg-setup.php:80
+#: includes/class-nhg-setup.php:92
 msgid "The mu-plugins folder is not writable; the plugin works normally but loads later than the others."
 msgstr "Папка mu-plugins недоступна для записи; плагин работает как обычно, но загружается позже остальных."
 
-#: includes/class-nhg-setup.php:84
+#: includes/class-nhg-setup.php:96
 msgid "Writing the loader file failed."
 msgstr "Не удалось записать файл загрузчика."
 
 #. translators: %s: file path
-#: includes/class-nhg-setup.php:87
+#: includes/class-nhg-setup.php:99
 #, php-format
 msgid "Loader installed: %s"
 msgstr "Загрузчик установлен: %s"

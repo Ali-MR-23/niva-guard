@@ -124,7 +124,7 @@ final class NIVAWPG_Admin {
         $new = NIVAWPG_Settings::defaults();
         $known = array_column(NIVAWPG_Rules::all(), null, 'id');
 
-        foreach (['enabled', 'log', 'warn', 'deep', 'breaker', 'ui_core_news', 'ui_elementor', 'ui_notices', 'ui_yoast_feed', 'ui_pwsms', 'ui_jetpack', 'ui_parsidate'] as $k) {
+        foreach (['enabled', 'log', 'warn', 'deep', 'breaker', 'ui_core_news', 'ui_elementor', 'ui_notices', 'ui_yoast_feed', 'ui_pwsms', 'ui_jetpack', 'ui_parsidate', 'wipe'] as $k) {
             $new[$k] = !empty($in[$k]) ? 1 : 0;
         }
 

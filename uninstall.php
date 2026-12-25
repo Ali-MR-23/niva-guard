@@ -1,6 +1,7 @@
 <?php
 /**
- * Full clean-up on delete: generated files, log files, the report tables, stored answers and options (on a network: of every site).
+ * Clean-up on delete: generated files, log files, the report tables, stored answers and options (on a network: of every site).
+ * The settings stay for a later installation, unless the user chose "Delete the settings too".
  */
 if (!defined('WP_UNINSTALL_PLUGIN')) {
     exit;
@@ -21,9 +22,12 @@ function nivawpg_uninstall_site(): void
         }
     }
 
+    $settings = get_option('nivawpg_settings');
+    $keep = is_array($settings) && !empty($settings['wipe']) ? [] : ['settings', 'widgets', 'menus'];
+
     // Options (current and earlier prefixes)
     foreach (['nivawpg_', 'nwg_', 'nhg_'] as $prefix) {
-        foreach (['settings', 'state', 'seen', 'widgets', 'menus', 'breaker', 'scan', 'scan_job', 'cron_last'] as $key) {
+        foreach (array_diff(['settings', 'state', 'seen', 'widgets', 'menus', 'breaker', 'scan', 'scan_job', 'cron_last'], $keep) as $key) {
             delete_option($prefix . $key);
         }
 

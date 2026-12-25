@@ -149,8 +149,10 @@ final class NIVAWPG_Alerts {
     /** @param string[] $lines Escaped HTML */
     private static function notice(string $what, string $title, array $lines, string $tab, string $button): void {
         $quiet = wp_nonce_url(admin_url('admin-post.php?action=nivawpg_quiet&what=' . $what), 'nivawpg_quiet');
-        echo '<div class="notice notice-warning nivawpg-alert"><p><b>NIVA Guard: ' . esc_html($title) . '</b><br>' . wp_kses(implode('<br>', $lines), ['b' => [], 'br' => [], 'bdi' => ['dir' => []], 'code' => ['dir' => []]]) . '</p>'
-            . '<p><a class="button" href="' . esc_url(NIVAWPG_Admin::url([], $tab)) . '">' . esc_html($button) . '</a> <a class="button-link" href="' . esc_url($quiet) . '">' . esc_html__('Hide for a week', 'niva-guard') . '</a></p></div>';
+        // Text at the start of the line and the buttons at its end (from right to left: on the left); on a narrow screen they go below the text.
+        // The style is written here because the dashboard does not load the style sheet of the settings page.
+        echo '<div class="notice notice-warning nivawpg-alert" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px"><p style="flex:1 1 360px"><b>NIVA Guard: ' . esc_html($title) . '</b><br>' . wp_kses(implode('<br>', $lines), ['b' => [], 'br' => [], 'bdi' => ['dir' => []], 'code' => ['dir' => []]]) . '</p>'
+            . '<p style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px"><a class="button" href="' . esc_url(NIVAWPG_Admin::url([], $tab)) . '">' . esc_html($button) . '</a> <a class="button-link" href="' . esc_url($quiet) . '">' . esc_html__('Hide for a week', 'niva-guard') . '</a></p></div>';
     }
 
     /** Hides an alert for a week. */

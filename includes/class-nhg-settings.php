@@ -75,6 +75,7 @@ class NIVAWPG_Settings {
             'cron_off'      => 0,   // DISABLE_WP_CRON in wp-config.php (a real server cron takes over)
             'cron_every'    => 5,   // interval of the server cron (minutes)
             'cache_hours'   => 6,
+            'wipe'          => 0,   // delete the settings together with the plugin
         ];
     }
 
@@ -85,8 +86,7 @@ class NIVAWPG_Settings {
             $saved = get_option(self::OPTION, null);
 
             if ($saved === null) {
-                $saved = self::migrate_legacy();
-                add_option(self::OPTION, $saved); // Stored once, so an unsaved installation does not look for it on every page
+                $saved = self::first_time();
             }
 
             $saved = is_array($saved) ? $saved : [];
@@ -109,6 +109,36 @@ class NIVAWPG_Settings {
         }
 
         return self::$cache[$blog];
+    }
+
+    /**
+     * WordPress says that there are no settings. A persistent object cache can say so by mistake (for example during an update), and storing
+     * empty settings would then replace the real ones; so the database is asked once before anything is stored.
+     */
+    private static function first_time(): array {
+        global $wpdb;
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the cache is what is being checked here
+        $stored = $wpdb->get_var($wpdb->prepare("SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPTION));
+        $asked = $wpdb->last_error === ''; // Without an answer nothing is known, and nothing is stored
+
+        if ($stored !== null) {
+            foreach (['notoptions', 'alloptions', self::OPTION] as $key) {
+                wp_cache_delete($key, 'options'); // Wrong; WordPress reads them again
+            }
+
+            $stored = maybe_unserialize($stored);
+
+            return is_array($stored) ? $stored : [];
+        }
+
+        $saved = self::migrate_legacy();
+
+        if ($asked) {
+            add_option(self::OPTION, $saved); // Stored once, so an unsaved installation does not look for it on every page
+        }
+
+        return $saved;
     }
 
     /* ───────────── Blocks on trial ───────────── */

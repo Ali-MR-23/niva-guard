@@ -1131,6 +1131,12 @@ final class NIVAWPG_Page {
                         </div>
                     </div>
                 <?php endif; ?>
+                <div class="nhg-card">
+                    <?php self::head(__('When the plugin is deleted', 'niva-guard'), __('Your settings are kept, so they are back when you install the plugin again. The report, the log and the files outside the plugin folder are always removed.', 'niva-guard')); ?>
+                    <div class="nhg-body">
+                        <?php self::option('wipe', __('Delete the settings too', 'niva-guard'), ''); ?>
+                    </div>
+                </div>
             </div>
 
             <div class="nhg-card">
