@@ -1,1061 +1,1982 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: NIVA Guard 2.6.0\n"
+"Project-Id-Version: NIVA Guard 2.7.0\n"
 "Report-Msgid-Bugs-To: https://www.nivahost.net\n"
-"Language: es_ES\n"
+"POT-Creation-Date: 2026-12-25T00:00:00+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: niva-guard\n"
 
-msgid "You do not have permission to do this."
-msgstr "No tienes permiso para realizar esta acción."
-
-msgid "Installed and active"
-msgstr "Instalado y activo"
-
-msgid "Not installed"
-msgstr "No instalado"
-
-msgid "Outdated"
-msgstr "Desactualizado"
-
-msgid "The mu-plugins folder is not writable"
-msgstr "La carpeta mu-plugins no tiene permiso de escritura"
-
-msgid "Active"
-msgstr "Activo"
-
-msgid "Inactive"
-msgstr "Inactivo"
-
-msgid "See which plugin and theme connects where, how much of your site's time it takes, and block every ad with one switch. Cache licenses without cutting them off."
-msgstr "Mira qué plugin y qué tema se conecta adónde, cuánto tiempo de tu sitio consume, y bloquea cualquier anuncio con un solo interruptor. Guarda las licencias en caché sin cortarlas."
-
-msgid "Connections recorded"
-msgstr "Conexiones registradas"
-
-msgid "Total wait"
-msgstr "Espera total"
-
-msgid "Blocked"
-msgstr "Bloqueadas"
-
-msgid "From cache"
-msgstr "Desde la caché"
-
-msgid "✓ Settings saved."
-msgstr "✓ Ajustes guardados."
-
-msgid "✓ Connection report and log file cleared."
-msgstr "✓ Se borraron el informe de conexiones y el archivo de registro."
-
-msgid "✓ The list of skipped hosts was released."
-msgstr "✓ Se liberó la lista de hosts omitidos."
-
-msgid "✓ Plugin code scan completed."
-msgstr "✓ Análisis del código de los plugins completado."
-
-msgid "✓ Loader installed."
-msgstr "✓ Cargador instalado."
-
-msgid "✕ Loader installation failed (the mu-plugins folder is not writable)."
-msgstr "✕ Falló la instalación del cargador (la carpeta mu-plugins no tiene permiso de escritura)."
-
-msgid "Overview"
-msgstr "Resumen"
-
-msgid "Known connections"
-msgstr "Conexiones conocidas"
-
-msgid "Seen on your site"
-msgstr "Vistas en tu sitio"
-
-msgid "Take a plugin offline"
-msgstr "Poner un plugin sin conexión"
-
-msgid "Dashboard"
-msgstr "Escritorio"
-
-msgid "Auto circuit breaker"
-msgstr "Cortacircuitos automático"
-
-msgid "Deep tracking"
-msgstr "Seguimiento profundo"
-
-msgid "Manual"
-msgstr "Manual"
-
-msgid "General status"
-msgstr "Estado general"
-
-msgid "The master switch turns all blocking and modules on or off at once."
-msgstr "El interruptor principal activa o desactiva de una vez todos los bloqueos y módulos."
-
-msgid "Plugin enabled"
-msgstr "Plugin activado"
-
-msgid "Off = no connection is touched."
-msgstr "Apagado = no se toca ninguna conexión."
-
-msgid "Log connections"
-msgstr "Registrar conexiones"
-
-msgid "A timed report, in a txt file and in the database."
-msgstr "Un informe con tiempos, en un archivo txt y en la base de datos."
-
-msgid "License response cache time"
-msgstr "Tiempo de caché de la respuesta de licencia"
-
-msgid "Less"
-msgstr "Menos"
-
-msgid "hours"
-msgstr "horas"
-
-msgid "Cache time in hours"
-msgstr "Tiempo de caché en horas"
-
-msgid "More"
-msgstr "Más"
-
-msgid "Preset values"
-msgstr "Valores predefinidos"
-
-msgid "1 hour"
-msgstr "1 hora"
-
-msgid "6 hours"
-msgstr "6 horas"
-
-msgid "12 hours"
-msgstr "12 horas"
-
-msgid "1 day"
-msgstr "1 día"
-
-msgid "3 days"
-msgstr "3 días"
-
-msgid "A successful license response is kept for this long so the server is not contacted every time."
-msgstr "Una respuesta de licencia correcta se conserva durante este tiempo para no contactar al servidor cada vez."
-
-msgid "Automatic setup and log file"
-msgstr "Instalación automática y archivo de registro"
-
-msgid "It is created automatically on every new site."
-msgstr "Se crea automáticamente en cada sitio nuevo."
-
-msgid "mu-plugin loader"
-msgstr "Cargador mu-plugin"
-
-msgid "Install / repair again"
-msgstr "Instalar / reparar de nuevo"
-
-msgid "Makes the plugin load before all the others so no connection escapes it."
-msgstr "Hace que el plugin se cargue antes que los demás para que no se escape ninguna conexión."
-
-msgid "txt log file"
-msgstr "Archivo de registro txt"
-
-msgid "Download txt"
-msgstr "Descargar txt"
-
-msgid "Download summary report"
-msgstr "Descargar informe resumido"
-
-msgid "It is created with the first connection"
-msgstr "Se crea con la primera conexión"
-
-msgid "Report from the txt file"
-msgstr "Informe desde el archivo txt"
-
-msgid "The slowest connections; you can copy this report and send it."
-msgstr "Las conexiones más lentas; puedes copiar este informe y enviarlo."
-
-msgid "Address"
-msgstr "Dirección"
-
-msgid "Plugin / theme"
-msgstr "Plugin / tema"
-
-msgid "Count"
-msgstr "Cantidad"
-
-msgid "Impact"
-msgstr "Impacto"
-
-msgid "Maximum"
-msgstr "Máximo"
-
-msgid "Report text"
-msgstr "Texto del informe"
-
-msgid "Copy"
-msgstr "Copiar"
-
-msgid "The log file exists but no slow connection (over half a second) has been recorded yet."
-msgstr "El archivo de registro existe, pero aún no se ha registrado ninguna conexión lenta (más de medio segundo)."
-
-msgid "There is no report yet. Work with the site and the dashboard for a few minutes and check again."
-msgstr "Aún no hay informe. Trabaja unos minutos con el sitio y el escritorio y vuelve a mirar."
-
-msgid "“Block” closes the connection completely. “Cache” is for licenses: the same valid response is kept for a few hours and the license is not cut off."
-msgstr "«Bloquear» cierra la conexión por completo. «Caché» es para licencias: la misma respuesta válida se conserva unas horas y la licencia no se corta."
-
-msgid "Select recommended (ads and notices)"
-msgstr "Seleccionar recomendados (anuncios y avisos)"
-
-msgid "Clear all"
-msgstr "Desmarcar todo"
-
-msgid "All"
-msgstr "Todos"
-
-msgid "Search: plugin, domain or description…"
-msgstr "Buscar: plugin, dominio o descripción…"
-
-msgid "Seen only"
-msgstr "Solo los vistos"
-
-msgid "Description and address"
-msgstr "Descripción y dirección"
-
-msgid "Type"
-msgstr "Tipo"
-
-msgid "Impact on speed"
-msgstr "Impacto en la velocidad"
-
-msgid "Block"
-msgstr "Bloquear"
-
-msgid "Cache"
-msgstr "Caché"
-
-msgid "Not seen yet"
-msgstr "Aún no visto"
-
-msgid "Blocking “license” and “plugin function” items may lock a theme or stop SMS and orders from working. For licenses, “cache” is safer. If you tick both “block” and “cache”, block wins."
-msgstr "Bloquear elementos de «licencia» y «función del plugin» puede bloquear un tema o dejar sin funcionar los SMS y los pedidos. Para las licencias, la «caché» es más segura. Si marcas «bloquear» y «caché» a la vez, gana el bloqueo."
-
-msgid "Connections seen on your site"
-msgstr "Conexiones vistas en tu sitio"
-
-msgid "Items that are not in the known list, ordered by longest wait. Tick one to block that address."
-msgstr "Elementos que no están en la lista conocida, ordenados por mayor espera. Márcalos para bloquear esa dirección."
-
-msgid "No new connection has been recorded yet. Work with the site and the dashboard for a while and check again."
-msgstr "Aún no se ha registrado ninguna conexión nueva. Trabaja un rato con el sitio y el escritorio y vuelve a mirar."
-
-msgid "Type (guess)"
-msgstr "Tipo (estimado)"
-
-msgid "Search the connections seen…"
-msgstr "Buscar en las conexiones vistas…"
-
-msgid "Take a whole plugin offline"
-msgstr "Poner un plugin completo sin conexión"
-
-msgid "All external connections of the selected plugin are closed (only wordpress.org stays open). Use it only for plugins that do not need the internet or a license."
-msgstr "Se cierran todas las conexiones externas del plugin seleccionado (solo queda abierto wordpress.org). Úsalo únicamente con plugins que no necesiten internet ni licencia."
-
-msgid "Search plugin…"
-msgstr "Buscar plugin…"
-
-msgid "Ready-made widgets and ads"
-msgstr "Widgets y anuncios predefinidos"
-
-msgid "Each item is switched on separately."
-msgstr "Cada elemento se activa por separado."
-
-msgid "WordPress news widget"
-msgstr "Widget de noticias de WordPress"
-
-msgid "“Events and News” and the planet news."
-msgstr "«Eventos y noticias» y las noticias del planeta."
-
-msgid "ParsiDate: widget and ads"
-msgstr "ParsiDate: widget y anuncios"
-
-msgid "The dashboard widget (sponsor banner such as Files.ir and the news feed) is removed and the sponsors.json and wp-parsi.com connections are closed. The Jalali calendar stays untouched."
-msgstr "Se elimina el widget del escritorio (banner de patrocinadores como Files.ir y el feed de noticias) y se cierran las conexiones sponsors.json y wp-parsi.com. El calendario solar hégira queda intacto."
-
-msgid "Elementor news widget"
-msgstr "Widget de noticias de Elementor"
-
-msgid "Version and tool ads."
-msgstr "Anuncios de versiones y herramientas."
-
-msgid "Yoast widget feed"
-msgstr "Feed del widget de Yoast"
-
-msgid "The SEO score stays; only the English feed is hidden."
-msgstr "La puntuación SEO se mantiene; solo se oculta el feed en inglés."
-
-msgid "Jetpack: offline mode"
-msgstr "Jetpack: modo sin conexión"
-
-msgid "The connection to WordPress.com and the Jetpack connections (including the bundle inside WooCommerce) are cut."
-msgstr "Se corta la conexión con WordPress.com y las conexiones de Jetpack (incluido el paquete dentro de WooCommerce)."
-
-msgid "Persian WooCommerce SMS ads"
-msgstr "Anuncios SMS del WooCommerce persa"
-
-msgid "The national SMS banner and plugin install suggestions."
-msgstr "El banner nacional de SMS y las sugerencias de instalación de plugins."
-
-msgid "Hide promotional notices"
-msgstr "Ocultar avisos promocionales"
-
-msgid "Errors and “new version” notices always stay."
-msgstr "Los errores y los avisos de «nueva versión» siempre se mantienen."
-
-msgid "Enable the keyword filter for notices"
-msgstr "Activar el filtro de palabras clave para avisos"
-
-msgid "One keyword per line, for example: Digits jacket"
-msgstr "Una palabra clave por línea, por ejemplo: Digits jacket"
-
-msgid "Dashboard widgets of this site"
-msgstr "Widgets del escritorio de este sitio"
-
-msgid "(one switch each)"
-msgstr "(un interruptor cada uno)"
-
-msgid "All the widgets that have been seen on this site's dashboard, with the name of the plugin that created them. A ticked widget is never created, so its feed and ad banner are not fetched from an external server either."
-msgstr "Todos los widgets que se han visto en el escritorio de este sitio, con el nombre del plugin que los crea. Un widget marcado nunca se crea, así que su feed y su banner publicitario tampoco se descargan de un servidor externo."
-
-msgid "Admin menu (right side)"
-msgstr "Menú de administración (lateral)"
-
-msgid "(only hidden, not removed)"
-msgstr "(solo se oculta, no se elimina)"
-
-msgid "Every ticked item is hidden from the side menu. The plugin stays active and its settings still open by direct address. “Dashboard”, “Settings” and “Plugins” are not in this list so you never lose access."
-msgstr "Cada elemento marcado se oculta del menú lateral. El plugin sigue activo y sus ajustes se abren con la dirección directa. «Escritorio», «Ajustes» y «Plugins» no están en esta lista para que nunca pierdas el acceso."
-
-msgid "There is no list yet. Open another admin page and come back here."
-msgstr "Aún no hay lista. Abre otra página de administración y vuelve aquí."
-
-msgid "Remove dashboard widgets of the selected plugins"
-msgstr "Eliminar los widgets del escritorio de los plugins seleccionados"
-
-msgid "The widget code does not run and its feed and banner are not fetched from an external server."
-msgstr "El código del widget no se ejecuta y su feed y su banner no se descargan de un servidor externo."
-
-msgid "Some servers sometimes cannot reach external services and wait 5 to 15 seconds every time. With this option, a host that keeps failing or is slow in a row is skipped for a while without waiting."
-msgstr "A veces un servidor no puede acceder a servicios externos y espera de 5 a 15 segundos cada vez. Con esta opción, un host que falla o es lento varias veces seguidas se omite durante un tiempo sin esperar."
-
-msgid "Enable"
-msgstr "Activar"
-
-msgid "Off by default. “License” addresses are always exempt."
-msgstr "Desactivado por defecto. Las direcciones de «licencia» siempre están exentas."
-
-msgid "How long a failing host is skipped (hours)"
-msgstr "Durante cuánto tiempo se omite un host defectuoso (horas)"
-
-msgid "Consecutive failures before it activates"
-msgstr "Fallos consecutivos antes de activarse"
-
-msgid "A response slower than this (seconds) also counts as a failure"
-msgstr "Una respuesta más lenta que esto (segundos) también cuenta como fallo"
-
-msgid "Exempt hosts (one per line)"
-msgstr "Hosts exentos (uno por línea)"
-
-msgid "These hosts (and their subdomains) are never skipped, even if they are slow or failing. You can also exempt hosts from the table beside this one."
-msgstr "Estos hosts (y sus subdominios) nunca se omiten, aunque sean lentos o fallen. También puedes eximir hosts desde la tabla de al lado."
-
-msgid "Hosts being watched"
-msgstr "Hosts en observación"
-
-msgid "Only failures recorded since this option was switched on are shown. After the skip period ends it tries once more; if the host is healthy it is removed from the list."
-msgstr "Solo se muestran los fallos registrados desde que se activó esta opción. Al terminar el periodo de omisión lo vuelve a intentar; si el host está sano, se quita de la lista."
-
-msgid "No host has been recorded yet."
-msgstr "Aún no se ha registrado ningún host."
-
-msgid "Host"
-msgstr "Host"
-
-msgid "Status"
-msgstr "Estado"
-
-msgid "Skip ends"
-msgstr "Fin de la omisión"
-
-msgid "Times activated"
-msgstr "Veces activado"
-
-msgid "Last error"
-msgstr "Último error"
-
-msgid "Exempt from the breaker"
-msgstr "Exento del cortacircuitos"
-
-msgid "Release all (clear the list)"
-msgstr "Liberar todo (vaciar la lista)"
-
-msgid "1) Intercept direct PHP connections"
-msgstr "1) Interceptar conexiones PHP directas"
-
-msgid "Enable deep tracking"
-msgstr "Activar el seguimiento profundo"
-
-msgid "Off by default. Try it on a test site first."
-msgstr "Desactivado por defecto. Pruébalo primero en un sitio de pruebas."
-
-msgid "2) Plugin code scan (static)"
-msgstr "2) Análisis del código de los plugins (estático)"
-
-msgid "Scan plugin code"
-msgstr "Analizar el código de los plugins"
-
-msgid "Nothing found."
-msgstr "No se encontró nada."
-
-msgid "Plugin's own code"
-msgstr "Código propio del plugin"
-
-msgid "Library (vendor)"
-msgstr "Biblioteca (vendor)"
-
-msgid "Fixed destinations in code"
-msgstr "Destinos fijos en el código"
-
-msgid "File details were not saved in this scan; scan again."
-msgstr "Los detalles de los archivos no se guardaron en este análisis; vuelve a analizar."
-
-msgid "File"
-msgstr "Archivo"
-
-msgid "Line"
-msgstr "Línea"
-
-msgid "Site / fixed IP inside the file"
-msgstr "Sitio / IP fija dentro del archivo"
-
-msgid "Library"
-msgstr "Biblioteca"
-
-msgid "Plugin code"
-msgstr "Código del plugin"
-
-msgid "“Plugin's own code” means outside the vendor folder. A high count inside libraries is usually harmless. False positives are possible too (for example curl for a local address); to be sure, follow that plugin in the “seen” table."
-msgstr "«Código propio del plugin» significa fuera de la carpeta vendor. Un número alto dentro de bibliotecas suele ser inofensivo. También son posibles los falsos positivos (por ejemplo curl para una dirección local); para estar seguro, sigue ese plugin en la tabla «Vistas»."
-
-msgid "Manual blocking"
-msgstr "Bloqueo manual"
-
-msgid "Save settings"
-msgstr "Guardar ajustes"
-
-msgid "No changes made"
-msgstr "No se hicieron cambios"
-
-msgid "Clear the connection report"
-msgstr "Borrar el informe de conexiones"
-
-msgid "The mu-plugins folder could not be created: %s"
-msgstr "No se pudo crear la carpeta mu-plugins: %s"
-
-msgid "The mu-plugins folder is not writable; the plugin works normally but loads later than the others."
-msgstr "La carpeta mu-plugins no tiene permiso de escritura; el plugin funciona con normalidad pero se carga después que los demás."
-
-msgid "Writing the loader file failed."
-msgstr "Falló la escritura del archivo del cargador."
-
-msgid "Loader installed: %s"
-msgstr "Cargador instalado: %s"
-
-msgid "NIVA Guard — connection report"
-msgstr "NIVA Guard — informe de conexiones"
-
-msgid "Site: %1$s | Date: %2$s UTC | Version: %3$s"
-msgstr "Sitio: %1$s | Fecha: %2$s UTC | Versión: %3$s"
-
-msgid "The log file has not been created yet."
-msgstr "El archivo de registro aún no se ha creado."
-
-msgid "Unique connections: %1$d | Slow connections (over 0.5 s): %2$d | Total wait: %3$.1f s | Errors / no response: %4$d"
-msgstr "Conexiones únicas: %1$d | Conexiones lentas (más de 0,5 s): %2$d | Espera total: %3$.1f s | Errores / sin respuesta: %4$d"
-
-msgid "— By plugin (total wait time):"
-msgstr "— Por plugin (tiempo total de espera):"
-
-msgid "— Slowest addresses:"
-msgstr "— Direcciones más lentas:"
-
-msgid "  %1$-60s  %2$d times  total %3$.1fs  max %4$.1fs  errors:%5$d  [%6$s]"
-msgstr "  %1$-60s  %2$d veces  total %3$.1fs  máx. %4$.1fs  errores:%5$d  [%6$s]"
-
-msgid "Persian WooCommerce SMS"
-msgstr "SMS del WooCommerce persa"
-
-msgid "Persian WooCommerce"
-msgstr "WooCommerce persa"
-
-msgid "Digits (Mersa Web)"
-msgstr "Digits (Mersa Web)"
-
-msgid "RTL (RTL-CareUnit)"
-msgstr "RTL (RTL-CareUnit)"
-
-msgid "Mahdis Web theme"
-msgstr "Tema Mahdis Web"
-
-msgid "Buy with Digikala"
-msgstr "Comprar con Digikala"
-
-msgid "WooCommerce"
-msgstr "WooCommerce"
-
-msgid "WordPress — version and plugin updates"
-msgstr "WordPress — actualizaciones de versión y plugins"
-
-msgid "Elementor"
-msgstr "Elementor"
-
-msgid "VIP Theme"
-msgstr "VIP Theme"
-
-msgid "ParsiDate"
-msgstr "ParsiDate"
-
-msgid "Advanced Shipping (Ace Plugins)"
-msgstr "Advanced Shipping (Ace Plugins)"
-
-msgid "Emalls"
-msgstr "Emalls"
-
-msgid "Niva plugins"
-msgstr "Plugins de Niva"
-
-msgid "SMS"
-msgstr "SMS"
-
-msgid "Torob"
-msgstr "Torob"
-
-msgid "Notices and ads (pwsms.json / pwsms.hash)"
-msgstr "Avisos y anuncios (pwsms.json / pwsms.hash)"
-
-msgid "Notice signature"
-msgstr "Firma de los avisos"
-
-msgid "News feed on the dashboard"
-msgstr "Feed de noticias del escritorio"
-
-msgid "Advertising panel (ads-api)"
-msgstr "Panel de anuncios (ads-api)"
-
-msgid "Notices and ads"
-msgstr "Avisos y anuncios"
-
-msgid "License verification (every few seconds)"
-msgstr "Verificación de licencia (cada pocos segundos)"
-
-msgid "Product authorization"
-msgstr "Autorización del producto"
-
-msgid "News feed"
-msgstr "Feed de noticias"
-
-msgid "Version notice (notifier.xml)"
-msgstr "Aviso de versión (notifier.xml)"
-
-msgid "Notices (notifications.json)"
-msgstr "Avisos (notifications.json)"
-
-msgid "Version check (metadata.json)"
-msgstr "Comprobación de versión (metadata.json)"
-
-msgid "Order registration and tracking (plugin function)"
-msgstr "Registro y seguimiento de pedidos (función del plugin)"
-
-msgid "Promotional offers and suggested extensions (promotions / obw-free-extensions)"
-msgstr "Ofertas promocionales y extensiones sugeridas (promotions / obw-free-extensions)"
-
-msgid "Connection to WordPress.com (public-api): account check, suggestions, payments"
-msgstr "Conexión con WordPress.com (public-api): comprobación de cuenta, sugerencias, pagos"
-
-msgid "Jetpack server communication (jetpack.wordpress.com)"
-msgstr "Comunicación con el servidor de Jetpack (jetpack.wordpress.com)"
-
-msgid "The jetpack.com site — product recommendations and ads"
-msgstr "El sitio jetpack.com — recomendaciones y anuncios de productos"
-
-msgid "Visit statistics (stats.wp.com)"
-msgstr "Estadísticas de visitas (stats.wp.com)"
-
-msgid "Tracking pixel (pixel.wp.com)"
-msgstr "Píxel de seguimiento (pixel.wp.com)"
-
-msgid "WooPayments ads (incentives) — the “Set up WooPayments” banner; unrelated to your own payment gateways"
-msgstr "Anuncios de WooPayments (incentives) — el banner «Configura WooPayments»; no tiene relación con tus propias pasarelas de pago"
-
-msgid "Sending usage statistics to WooCommerce (usage tracking), about half a second"
-msgstr "Envío de estadísticas de uso a WooCommerce (usage tracking), aproximadamente medio segundo"
-
-msgid "PayPal (webscr): IPN validation and connecting to PayPal — can wait up to 15 seconds from servers that cannot reach PayPal"
-msgstr "PayPal (webscr): validación IPN y conexión con PayPal — puede esperar hasta 15 segundos en servidores que no alcanzan PayPal"
-
-msgid "Product key check for WooCommerce.com products (product-key-api)"
-msgstr "Comprobación de la clave de producto de WooCommerce.com (product-key-api)"
-
-msgid "WordPress version check from api.wordpress.org (“System status” page; up to 10 seconds on slow hosts)"
-msgstr "Comprobación de la versión de WordPress desde api.wordpress.org (página «Estado del sistema»; hasta 10 segundos en hostings lentos)"
-
-msgid "Theme information from api.wordpress.org (“System status” page)"
-msgstr "Información del tema desde api.wordpress.org (página «Estado del sistema»)"
-
-msgid "QUIC.cloud news and notices (wpapi.quic.cloud/news)"
-msgstr "Noticias y avisos de QUIC.cloud (wpapi.quic.cloud/news)"
-
-msgid "QUIC.cloud version check (ver_check)"
-msgstr "Comprobación de versión de QUIC.cloud (ver_check)"
-
-msgid "QUIC.cloud dashboard (api.quic.cloud/d/dash): statistics and cloud service suggestions"
-msgstr "Escritorio de QUIC.cloud (api.quic.cloud/d/dash): estadísticas y sugerencias de servicios en la nube"
-
-msgid "solidwp.com news and promotional posts (dashboard widget and notice), up to 10 seconds"
-msgstr "Noticias y publicaciones promocionales de solidwp.com (widget y aviso del escritorio), hasta 10 segundos"
-
-msgid "rankmath.com blog news and posts (news widget and dashboard ad)"
-msgstr "Noticias y entradas del blog de rankmath.com (widget de noticias y anuncio del escritorio)"
-
-msgid "Reading the readme from the WordPress svn (up to 10 seconds)"
-msgstr "Lectura del readme desde el svn de WordPress (hasta 10 segundos)"
-
-msgid "Plugin version check"
-msgstr "Comprobación de versión de plugins"
-
-msgid "Editor ads and notices: upgrade to Pro (free-to-pro-upsell), notifications and promotions — when the editor opens"
-msgstr "Anuncios y avisos del editor: actualizar a Pro (free-to-pro-upsell), notificaciones y promociones — al abrir el editor"
-
-msgid "my.elementor.com connections (news, library, suggested plugins)"
-msgstr "Conexiones de my.elementor.com (noticias, biblioteca, plugins sugeridos)"
-
-msgid "Yoast SEO (free) translation packages (translationspress)"
-msgstr "Paquetes de traducción de Yoast SEO (gratuito) (translationspress)"
-
-msgid "Yoast SEO Premium translation packages (translationspress)"
-msgstr "Paquetes de traducción de Yoast SEO Premium (translationspress)"
-
-msgid "Yoast WooCommerce SEO translation packages (translationspress)"
-msgstr "Paquetes de traducción de Yoast WooCommerce SEO (translationspress)"
-
-msgid "All Yoast translation packages in one (including News, Local, Video and others)"
-msgstr "Todos los paquetes de traducción de Yoast juntos (incluidos News, Local, Video y otros)"
-
-msgid "vip-themes.com — a third-party server"
-msgstr "vip-themes.com — un servidor de terceros"
-
-msgid "Visitor IP check (ipcheck) — also runs on site pages and can wait up to 10 seconds"
-msgstr "Comprobación de la IP del visitante (ipcheck) — también se ejecuta en las páginas del sitio y puede esperar hasta 10 segundos"
-
-msgid "Add-ons list (addons) — up to 10 seconds"
-msgstr "Lista de complementos (addons) — hasta 10 segundos"
-
-msgid "Notices (feeds/notifications)"
-msgstr "Avisos (feeds/notifications)"
-
-msgid "Sponsors list (sponsors.json from GitHub)"
-msgstr "Lista de patrocinadores (sponsors.json desde GitHub)"
-
-msgid "News feed (wp-parsi.com)"
-msgstr "Feed de noticias (wp-parsi.com)"
-
-msgid "Advertising page aceplugins.com"
-msgstr "Página publicitaria aceplugins.com"
-
-msgid "IndexNow — notifying search engines about page changes (up to 10 seconds)"
-msgstr "IndexNow — avisar a los buscadores de cambios en las páginas (hasta 10 segundos)"
-
-msgid "my.yoast.com — site information"
-msgstr "my.yoast.com — información del sitio"
-
-msgid "Upgrade campaign (upgrade-campaign) — advertising; up to 10 seconds"
-msgstr "Campaña de mejora (upgrade-campaign) — publicidad; hasta 10 segundos"
-
-msgid "The entire Wincher connection (keyword tracking: account and connect/token) — up to 10 seconds; block it if you do not use Wincher"
-msgstr "Toda la conexión de Wincher (seguimiento de palabras clave: account y connect/token) — hasta 10 segundos; bloquéala si no usas Wincher"
-
-msgid "Welcome page and ad (cs_welcome.json)"
-msgstr "Página de bienvenida y anuncio (cs_welcome.json)"
-
-msgid "Emalls product extraction service (plugin function)"
-msgstr "Servicio de extracción de productos de Emalls (función del plugin)"
-
-msgid "Niva license server (validate)"
-msgstr "Servidor de licencias de Niva (validate)"
-
-msgid "payamak-panel SMS gateway"
-msgstr "Pasarela SMS payamak-panel"
-
-msgid "Price update webhook (Torob)"
-msgstr "Webhook de actualización de precios (Torob)"
-
-msgid "Ad"
-msgstr "Anuncio"
-
-msgid "Notice / news"
-msgstr "Aviso / noticias"
-
-msgid "License"
-msgstr "Licencia"
-
-msgid "Version check"
-msgstr "Comprobación de versión"
-
-msgid "Plugin function"
-msgstr "Función del plugin"
-
-msgid "Third party"
-msgstr "Terceros"
-
-msgid "Status summary: <b>%1$s</b> blocked, <b>%2$s</b> cached, <b>%3$s</b> plugins offline."
-msgstr "Resumen del estado: <b>%1$s</b> bloqueadas, <b>%2$s</b> en caché, <b>%3$s</b> plugins sin conexión."
-
-msgid "<b>%1$s</b> unique connections · <b>%2$s</b> slow · total wait <b>%3$s</b> · <b>%4$s</b> errors or no response"
-msgstr "<b>%1$s</b> conexiones únicas · <b>%2$s</b> lentas · espera total <b>%3$s</b> · <b>%4$s</b> errores o sin respuesta"
-
-msgid "Skipped"
-msgstr "Omitido"
-
-msgid "Counting (%s)"
-msgstr "Contando (%s)"
-
-msgid "Waiting for next try"
-msgstr "Esperando el siguiente intento"
-
-msgid "Connections that bypass the WordPress API and go through <code>file_get_contents('http…')</code> or <code>fopen</code> are also recorded in the same table and log (tag \"PHP-GET\"), and the blocking rules apply to them too."
-msgstr "Las conexiones que eluden la API de WordPress y pasan por <code>file_get_contents('http…')</code> o <code>fopen</code> también se registran en la misma tabla y registro (etiqueta «PHP-GET»), y las reglas de bloqueo también se les aplican."
-
-msgid "Limits: <code>curl_exec</code> and <code>fsockopen</code> cannot be intercepted live in plain PHP (see section 2). Also, if a plugin reads <code>$http_response_header</code> or <code>get_headers()</code> directly, it may not receive the header data while this option is on; if anything breaks, turn this switch off. Requests made by WordPress core itself (without a calling plugin) are left untouched."
-msgstr "Límites: <code>curl_exec</code> y <code>fsockopen</code> no se pueden interceptar en vivo en PHP puro (consulta la sección 2). Además, si un plugin lee directamente <code>$http_response_header</code> o <code>get_headers()</code>, puede que no reciba los datos de las cabeceras mientras esta opción esté activa; si algo falla, apaga este interruptor. Las peticiones del propio núcleo de WordPress (sin plugin que las llame) no se tocan."
-
-msgid "allow_url_fopen is disabled on this host; this section has no effect."
-msgstr "allow_url_fopen está desactivado en este host; esta sección no tiene efecto."
-
-msgid "Reads the PHP files of all plugins and themes and lists where <code>curl</code>, <code>fsockopen</code> or <code>file_get_contents('http…')</code> is written directly. It does not run or block anything; it only tells you which plugin has the “ability to connect silently”."
-msgstr "Lee los archivos PHP de todos los plugins y temas y enumera dónde está escrito directamente <code>curl</code>, <code>fsockopen</code> o <code>file_get_contents('http…')</code>. No ejecuta ni bloquea nada; solo te dice qué plugin tiene la «capacidad de conectarse en silencio»."
-
-msgid "Last scan: %1$s · %2$s files"
-msgstr "Último análisis: %1$s · %2$s archivos"
-
-msgid "· partial (time ran out)"
-msgstr "· parcial (se agotó el tiempo)"
-
-msgid "No fixed address — the destination comes from settings or input at run time"
-msgstr "Sin dirección fija — el destino viene de los ajustes o de la entrada en tiempo de ejecución"
-
-msgid "One address per line in the form <code>domain/path</code> (prefix); for example <code>example.com/ads/</code>"
-msgstr "Una dirección por línea con el formato <code>dominio/ruta</code> (prefijo); por ejemplo <code>example.com/ads/</code>"
-
-msgid "%s items"
-msgstr "%s elementos"
-
-msgid "This item is of the “license” type. Blocking it may lock a theme or plugin. Turn on “cache” instead. Continue?"
-msgstr "Este elemento es de tipo «licencia». Bloquearlo puede bloquear un tema o un plugin. Activa mejor la «caché». ¿Continuar?"
-
-msgid "This item is needed for the plugin itself to work (SMS, orders, etc.). Continue?"
-msgstr "Este elemento es necesario para que funcione el propio plugin (SMS, pedidos, etc.). ¿Continuar?"
-
-msgid "%s unsaved changes"
-msgstr "%s cambios sin guardar"
-
-msgid "Copied ✓"
-msgstr "Copiado ✓"
-
-msgid "Clear the connection report and log file?"
-msgstr "¿Borrar el informe de conexiones y el archivo de registro?"
-
-msgid "%1$s times · %2$s ·"
-msgstr "%1$s veces · %2$s ·"
-
-msgid "max %s"
-msgstr "máx. %s"
-
-msgid "WordPress core"
-msgstr "Núcleo de WordPress"
-
-msgid "Theme: %s"
-msgstr "Tema: %s"
-
-msgid "There is no list yet. Open the <a href=\"%s\">Dashboard</a> page once and come back here."
-msgstr "Aún no hay lista. Abre una vez la página <a href=\"%s\">Escritorio</a> y vuelve aquí."
-
-msgid "Control the outgoing connections of plugins and themes: log every connection with its timing (txt file and report), block ads, notices and news feeds, cache license responses (without cutting them off), take chosen plugins offline, remove promotional dashboard widgets and notices, and skip failing hosts automatically. Every item has its own switch and setup is automatic on every new site."
-msgstr "Controla las conexiones salientes de plugins y temas: registra cada conexión con su tiempo (archivo txt e informe), bloquea anuncios, avisos y feeds de noticias, guarda en caché las respuestas de licencia (sin cortarlas), pon plugins elegidos sin conexión, elimina los widgets y avisos promocionales del escritorio y omite automáticamente los hosts que fallan. Cada elemento tiene su propio interruptor y la instalación es automática en cada sitio nuevo."
-
+#: niva-guard.php:23
 msgid "The old “NIVA HTTP Guard” plugin is still active. Deactivate it so the new version can work. Your settings are migrated automatically and you can delete the old plugin after the first load."
 msgstr "El plugin antiguo «NIVA HTTP Guard» sigue activo. Desactívalo para que funcione la nueva versión. Tus ajustes se migran automáticamente y puedes borrar el plugin antiguo después de la primera carga."
 
-msgid "Relevant to this site"
-msgstr "Relevante para este sitio"
-
-msgid "All connections"
-msgstr "Todas las conexiones"
-
-msgid ".htaccess is up to date (a backup was saved)."
-msgstr ".htaccess está actualizado (se guardó una copia de seguridad)."
-
-msgid "The .htaccess block was removed."
-msgstr "Se eliminó el bloque de .htaccess."
-
-msgid "404.html was regenerated."
-msgstr "Se regeneró 404.html."
-
-msgid "Could not write 404.html — download it and upload it to the site root."
-msgstr "No se pudo escribir 404.html — descárgalo y súbelo a la raíz del sitio."
-
-msgid "The site returned a server error after the change, so .htaccess was restored from the backup."
-msgstr "El sitio devolvió un error del servidor tras el cambio, así que se restauró .htaccess desde la copia de seguridad."
-
-msgid "This server uses Nginx, which does not use .htaccess. Use the Nginx snippet below."
-msgstr "Este servidor usa Nginx, que no usa .htaccess. Usa el fragmento de Nginx de abajo."
-
-msgid "Enable Fast 404 and save first."
-msgstr "Activa primero «404 rápido» y guarda."
-
-msgid "Could not write .htaccess — download the snippet below and add it yourself."
-msgstr "No se pudo escribir .htaccess — descarga el fragmento de abajo y añádelo tú mismo."
-
-msgid "Server and 404"
-msgstr "Servidor y 404"
-
-msgid "Installed"
-msgstr "Instalado"
-
-msgid "Outdated — it is updated when you save"
-msgstr "Desactualizado — se actualiza al guardar"
-
-msgid "Still present — it is removed when you save"
-msgstr "Aún presente — se elimina al guardar"
-
-msgid "Not writable"
-msgstr "Sin permiso de escritura"
-
-msgid "Your own file (kept untouched)"
-msgstr "Tu propio archivo (se deja intacto)"
-
-msgid "Not used on Nginx"
-msgstr "No se usa en Nginx"
-
-msgid "Off"
-msgstr "Apagado"
-
-msgid "WordPress default"
-msgstr "Predeterminado de WordPress"
-
-msgid "Slow down (use the interval)"
-msgstr "Ralentizar (usar el intervalo)"
-
-msgid "Turn off"
-msgstr "Desactivar"
-
-msgid "Post editor"
-msgstr "Editor de entradas"
-
-msgid "Other admin pages"
-msgstr "Otras páginas de administración"
-
-msgid "Front-end (visitors)"
-msgstr "Front-end (visitantes)"
-
-msgid "Heartbeat control"
-msgstr "Control de Heartbeat"
-
-msgid "WordPress sends a background request (Heartbeat) every 15–60 seconds for autosave, post locking and notices. On weak hosts this alone can overload the server. Control it separately for each part of the site."
-msgstr "WordPress envía una petición en segundo plano (Heartbeat) cada 15–60 segundos para el autoguardado, el bloqueo de entradas y los avisos. En hostings débiles, esto solo puede sobrecargar el servidor. Contrólalo por separado para cada parte del sitio."
-
-msgid "Enable heartbeat control"
-msgstr "Activar el control de Heartbeat"
-
-msgid "A separate mu-plugin file is created; off = default WordPress behavior."
-msgstr "Se crea un archivo mu-plugin independiente; apagado = comportamiento predeterminado de WordPress."
-
-msgid "Interval when slowed (seconds)"
-msgstr "Intervalo al ralentizar (segundos)"
-
-msgid "For example 300 = every 5 minutes, 600 = every 10 minutes."
-msgstr "Por ejemplo, 300 = cada 5 minutos, 600 = cada 10 minutos."
-
-msgid "Turning it off in the post editor disables autosave and post locking while editing."
-msgstr "Apagarlo en el editor de entradas desactiva el autoguardado y el bloqueo de entradas mientras editas."
-
-msgid "mu-plugin file"
-msgstr "Archivo mu-plugin"
-
-msgid "Fast 404"
-msgstr "404 rápido"
-
-msgid "Scanner bots probe hundreds of strange addresses (.env, backup files, fake PHP files). Instead of loading WordPress, the database, CSS and JS for each one, a light static 404 page is returned immediately."
-msgstr "Los bots de escaneo prueban cientos de direcciones extrañas (.env, archivos de copia de seguridad, archivos PHP falsos). En lugar de cargar WordPress, la base de datos, CSS y JS para cada una, se devuelve de inmediato una página 404 estática y ligera."
-
-msgid "Enable fast 404"
-msgstr "Activar el 404 rápido"
-
-msgid "Creates a separate mu-plugin, a 404.html page in the site root and a block in .htaccess."
-msgstr "Crea un mu-plugin independiente, una página 404.html en la raíz del sitio y un bloque en .htaccess."
-
-msgid "Strict mode"
-msgstr "Modo estricto"
-
-msgid "Also blocks existing script files outside the WordPress core, plugins and themes folders. May break custom scripts placed in the site root."
-msgstr "También bloquea los archivos de script existentes fuera de las carpetas del núcleo de WordPress, los plugins y los temas. Puede romper scripts personalizados colocados en la raíz del sitio."
-
-msgid "Installation status"
-msgstr "Estado de la instalación"
-
-msgid "404.html page"
-msgstr "Página 404.html"
-
-msgid ".htaccess block"
-msgstr "Bloque de .htaccess"
-
-msgid "Install / repair .htaccess"
-msgstr "Instalar / reparar .htaccess"
-
-msgid "Regenerate 404.html"
-msgstr "Regenerar 404.html"
-
-msgid "Remove .htaccess block"
-msgstr "Eliminar el bloque de .htaccess"
-
-msgid "Download 404.html"
-msgstr "Descargar 404.html"
-
-msgid "Download Nginx snippet"
-msgstr "Descargar el fragmento de Nginx"
-
-msgid "Download .htaccess snippet"
-msgstr "Descargar el fragmento de .htaccess"
-
-msgid "Nginx configuration"
-msgstr "Configuración de Nginx"
-
-msgid "Code to add to .htaccess"
-msgstr "Código para añadir a .htaccess"
-
-msgid "Nginx does not use .htaccess; add this to your server configuration. Fake PHP files are handled by the mu-plugin."
-msgstr "Nginx no usa .htaccess; añade esto a la configuración de tu servidor. Los archivos PHP falsos los gestiona el mu-plugin."
-
-msgid "If automatic installation is not possible, download the files and place them yourself: put 404.html in the site root (next to wp-config.php) and add this code to the top of .htaccess (before “# BEGIN WordPress”)."
-msgstr "Si la instalación automática no es posible, descarga los archivos y colócalos tú mismo: pon 404.html en la raíz del sitio (junto a wp-config.php) y añade este código al principio de .htaccess (antes de «# BEGIN WordPress»)."
-
-msgid "Load before other plugins (mu-plugin loader)"
-msgstr "Cargar antes que otros plugins (cargador mu-plugin)"
-
-msgid "Creates one small file in wp-content/mu-plugins. Nothing is created outside the plugin folder until you turn this on and save."
-msgstr "Se crea un pequeño archivo en wp-content/mu-plugins. No se crea nada fuera de la carpeta del plugin hasta que lo actives y guardes."
-
-msgid "DISABLE_WP_CRON is already defined in wp-config.php by you, so it was left untouched."
-msgstr "DISABLE_WP_CRON ya está definido por ti en wp-config.php, así que se dejó intacto."
-
-msgid "The site returned a server error after the change, so wp-config.php was restored."
-msgstr "El sitio devolvió un error del servidor tras el cambio, así que se restauró wp-config.php."
-
-msgid "Could not find the right place in wp-config.php — add the line shown in the cron card yourself."
-msgstr "No se encontró el lugar adecuado en wp-config.php: añade tú mismo la línea que se muestra en la tarjeta de cron."
-
-msgid "wp-config.php could not be changed automatically — add the line shown in the cron card yourself."
-msgstr "No se pudo modificar wp-config.php automáticamente: añade tú mismo la línea que se muestra en la tarjeta de cron."
-
-msgid "WordPress cron (wp-cron)"
-msgstr "Cron de WordPress (wp-cron)"
-
-msgid "By default WordPress runs its scheduled tasks (scheduled posts, emails, backups, WooCommerce jobs) during visitors’ page loads. This slows pages down and wastes resources. Turn it off here and let the server run it on a fixed schedule instead."
-msgstr "Por defecto WordPress ejecuta sus tareas programadas (entradas programadas, correos, copias de seguridad, tareas de WooCommerce) mientras los visitantes cargan las páginas. Esto ralentiza las páginas y desperdicia recursos. Desactívalo aquí y deja que el servidor lo ejecute con un calendario fijo."
-
-msgid "Disable the built-in WordPress cron"
-msgstr "Desactivar el cron integrado de WordPress"
-
-msgid "Adds DISABLE_WP_CRON to wp-config.php. Add the server cron job below first, otherwise scheduled tasks stop running."
-msgstr "Añade DISABLE_WP_CRON a wp-config.php. Añade primero la tarea cron del servidor de abajo; si no, las tareas programadas dejarán de ejecutarse."
-
-msgid "Run the server job every"
-msgstr "Ejecutar la tarea del servidor cada"
-
-msgid "%s minutes"
-msgstr "%s minutos"
-
-msgid "5 minutes suits most sites and shops, 15 minutes is enough for a blog. Use 1 minute only if you need exact timing; more frequent runs only load the server."
-msgstr "5 minutos sirven para la mayoría de sitios y tiendas; 15 minutos bastan para un blog. Usa 1 minuto solo si necesitas una hora exacta; ejecutar con más frecuencia solo carga el servidor."
-
-msgid "wp-config.php setting"
-msgstr "Ajuste de wp-config.php"
-
-msgid "Scheduled tasks are %s minutes overdue. Check that the server cron job below exists."
-msgstr "Las tareas programadas llevan %s minutos de retraso. Comprueba que exista la tarea cron del servidor de abajo."
-
-msgid "Cron job for cPanel"
-msgstr "Tarea cron para cPanel"
-
-msgid "In cPanel open “Cron Jobs” → “Add New Cron Job”. Enter the schedule (or choose the matching “Common Settings”), paste the command and save."
-msgstr "En cPanel abre «Cron Jobs» → «Add New Cron Job». Introduce la programación (o elige el «Common Settings» equivalente), pega el comando y guarda."
-
-msgid "Schedule (minute, hour, day, month, weekday)"
-msgstr "Programación (minuto, hora, día, mes, día de la semana)"
-
-msgid "Command (matches this site’s PHP %s)"
-msgstr "Comando (acorde con PHP %s de este sitio)"
-
-msgid "Other panels and alternative command"
-msgstr "Otros paneles y comando alternativo"
-
-msgid "The command uses the cPanel path for PHP %1$s (%2$s). On DirectAdmin or other panels replace that path with the PHP path your panel shows for the same version, for example /usr/local/php82/bin/php."
-msgstr "El comando usa la ruta de cPanel para PHP %1$s (%2$s). En DirectAdmin u otros paneles sustitúyela por la ruta de PHP que muestra tu panel para la misma versión, por ejemplo /usr/local/php82/bin/php."
-
-msgid "If the command above does not run, use this one. It calls the cron file through the web address."
-msgstr "Si el comando anterior no se ejecuta, usa este; llama al archivo cron mediante la dirección web."
-
-msgid "If wp-config.php cannot be changed automatically, add this line above “That’s all, stop editing!”:"
-msgstr "Si wp-config.php no se puede modificar automáticamente, añade esta línea encima de «That’s all, stop editing!»:"
-
-msgid "%s hours"
-msgstr "%s horas"
-
-msgid "Longer intervals (hours) lower the server load the most, but scheduled posts, emails and WooCommerce jobs then run later (up to that interval)."
-msgstr "Los intervalos más largos (horas) reducen más la carga del servidor, pero las entradas programadas, correos y tareas de WooCommerce se ejecutan más tarde (hasta ese intervalo)."
-
-msgid "This is the full line (schedule + command), ready for crontab. In the cPanel form, enter the schedule in the time fields and paste only the part after it into the Command field."
-msgstr "Esta es la línea completa (programación + comando), lista para crontab. En el formulario de cPanel, introduce la programación en los campos de tiempo y pega solo la parte posterior en el campo Command."
-
+#: niva-guard.php:32
+msgid "Another copy of this plugin is already active. Deactivate the older one (folder “niva-wp-guard”); your settings are shared and nothing is lost."
+msgstr "Ya hay otra copia activa de este plugin. Desactiva la más antigua (carpeta «niva-wp-guard»); los ajustes son compartidos y no se pierde nada."
+
+#: includes/class-nhg-admin.php:37
+msgid "Settings"
+msgstr "Ajustes"
+
+#. translators: %s: number of items
+#: includes/class-nhg-admin.php:62
+#, php-format
+msgid "%s items"
+msgstr "%s elementos"
+
+#. translators: %s: number of items that are not shown yet
+#: includes/class-nhg-admin.php:63
+#, php-format
+msgid "Show more (%s left)"
+msgstr "Mostrar más (quedan %s)"
+
+#: includes/class-nhg-admin.php:64
+msgid "This item is of the “license” type. Blocking it may lock a theme or plugin. Turn on “cache” instead. Continue?"
+msgstr "Este elemento es de tipo «licencia». Bloquearlo puede bloquear un tema o un plugin. Activa mejor la «caché». ¿Continuar?"
+
+#: includes/class-nhg-admin.php:65
+msgid "This item is needed for the plugin itself to work (SMS, orders, etc.). Continue?"
+msgstr "Este elemento es necesario para que funcione el propio plugin (SMS, pedidos, etc.). ¿Continuar?"
+
+#: includes/class-nhg-admin.php:66
+msgid "This address belongs to a payment, SMS or email service. Blocking it can stop orders, login codes or emails. Continue?"
+msgstr "Esta dirección pertenece a un servicio de pago, SMS o correo. Bloquearla puede detener pedidos, códigos de acceso o correos. ¿Continuar?"
+
+#. translators: %s: plugin name
+#: includes/class-nhg-admin.php:67
+#, php-format
+msgid "“%s” works with a payment, SMS or email service. Offline, your site can stop taking orders or sending codes. Continue?"
+msgstr "«%s» trabaja con un servicio de pago, SMS o correo. Sin conexión, tu sitio puede dejar de recibir pedidos o de enviar códigos. ¿Continuar?"
+
+#. translators: %s: plugin name
+#: includes/class-nhg-admin.php:68
+#, php-format
+msgid "“%s” checks its license online. Offline, it may lock itself after a while. Continue?"
+msgstr "«%s» comprueba su licencia en línea. Sin conexión, puede bloquearse al cabo de un tiempo. ¿Continuar?"
+
+#. translators: %s: number of items
+#: includes/class-nhg-admin.php:69
+#, php-format
+msgid "%s ads and notices selected. Save to apply."
+msgstr "%s anuncios y avisos seleccionados. Guarda para aplicarlos."
+
+#. translators: %s: number of unsaved changes
+#: includes/class-nhg-admin.php:70
+#, php-format
+msgid "%s unsaved changes"
+msgstr "%s cambios sin guardar"
+
+#: includes/class-nhg-admin.php:71 includes/class-nhg-page.php:90
+msgid "No changes made"
+msgstr "No se hicieron cambios"
+
+#: includes/class-nhg-admin.php:72
+msgid "Copied ✓"
+msgstr "Copiado ✓"
+
+#. translators: 1: number of files, 2: finished plugins and themes, 3: all plugins and themes
+#: includes/class-nhg-admin.php:73
+#, php-format
+msgid "Reading… %1$s files, %2$s of %3$s plugins and themes"
+msgstr "Leyendo… %1$s archivos, %2$s de %3$s plugins y temas"
+
+#: includes/class-nhg-admin.php:74
+msgid "The server stopped answering. Press the button again to continue from here."
+msgstr "El servidor ha dejado de responder. Pulsa el botón otra vez para continuar desde aquí."
+
+#: includes/class-nhg-admin.php:91 includes/class-nhg-alerts.php:159
+msgid "You do not have permission to do this."
+msgstr "No tienes permiso para realizar esta acción."
+
+#: includes/class-nhg-alerts.php:99
+msgid "Scheduled tasks are not running."
+msgstr "Las tareas programadas no se están ejecutando."
+
+#: includes/class-nhg-alerts.php:99
+msgid "Set up the server cron job"
+msgstr "Configurar la tarea cron del servidor"
+
+#: includes/class-nhg-alerts.php:102
+msgid "The last run of the scheduled tasks broke off with an error."
+msgstr "La última ejecución de las tareas programadas se interrumpió con un error."
+
+#: includes/class-nhg-alerts.php:103
+msgid "The tasks that were still waiting did not run. Give this message to the developer of the plugin it names:"
+msgstr "Las tareas que aún esperaban no se ejecutaron. Pasa este mensaje al desarrollador del plugin que nombra:"
+
+#: includes/class-nhg-alerts.php:104 includes/class-nhg-page.php:986
 msgid "Cron activity"
 msgstr "Actividad del cron"
 
-msgid "Last successful run"
-msgstr "Última ejecución correcta"
+#: includes/class-nhg-alerts.php:108
+msgid "Some servers do not answer and are being skipped."
+msgstr "Algunos servidores no responden y se están omitiendo."
 
-msgid "Not recorded yet"
-msgstr "Aún no registrado"
+#: includes/class-nhg-alerts.php:108
+msgid "Release or exempt a server"
+msgstr "Liberar o excluir un servidor"
 
-msgid "Last failed run"
-msgstr "Última ejecución fallida"
+#. translators: %s: time span such as 5 minutes
+#: includes/class-nhg-alerts.php:113
+#, php-format
+msgid "The oldest task should have run %s ago (scheduled posts, emails, backups, shop jobs)."
+msgstr "La tarea más antigua debía haberse ejecutado hace %s (entradas programadas, correos, copias de seguridad, tareas de la tienda)."
 
-msgid "Next scheduled task"
-msgstr "Próxima tarea programada"
+#: includes/class-nhg-alerts.php:116
+msgid "WordPress starts them during visits, and that does not work on this site; often the host blocks requests of a site to itself. A server cron job solves this."
+msgstr "WordPress las inicia durante las visitas, y eso no funciona en este sitio; a menudo el alojamiento bloquea las peticiones de un sitio a sí mismo. Una tarea cron del servidor lo soluciona."
 
-msgid "Run by"
-msgstr "Ejecutado por"
+#: includes/class-nhg-alerts.php:118
+msgid "The built-in cron is switched off, and no server cron job arrives. Check it in your hosting panel; the right command is in the settings."
+msgstr "El cron integrado está desactivado y no llega ninguna tarea cron del servidor. Revísala en el panel de tu alojamiento; el comando correcto está en los ajustes."
 
-msgid "Server cron command"
-msgstr "Comando cron del servidor"
+#: includes/class-nhg-alerts.php:120
+msgid "The built-in cron is switched off, and no server cron job arrives for this site. Tell the administrator of the network."
+msgstr "El cron integrado está desactivado y no llega ninguna tarea cron del servidor para este sitio. Avisa al administrador de la red."
 
-msgid "Web request (visitor or URL)"
-msgstr "Petición web (visitante o URL)"
+#. translators: 1: server name, 2: date and time
+#: includes/class-nhg-alerts.php:133
+#, php-format
+msgid "%1$s is skipped until %2$s."
+msgstr "%1$s se omite hasta %2$s."
 
+#. translators: %s: names of plugins
+#: includes/class-nhg-alerts.php:136
+#, php-format
+msgid "Used by: %s"
+msgstr "Usado por: %s"
+
+#. translators: %s: number of servers
+#: includes/class-nhg-alerts.php:143
+#, php-format
+msgid "And %s more."
+msgstr "Y %s más."
+
+#: includes/class-nhg-alerts.php:153
+msgid "Hide for a week"
+msgstr "Ocultar durante una semana"
+
+#: includes/class-nhg-page.php:38
+msgid "Overview"
+msgstr "Resumen"
+
+#: includes/class-nhg-page.php:39 includes/class-nhg-page.php:473 includes/class-nhg-page.php:478
+msgid "Connections"
+msgstr "Conexiones"
+
+#: includes/class-nhg-page.php:40 includes/class-nhg-page.php:151 includes/class-nhg-page.php:956
+msgid "Dashboard"
+msgstr "Escritorio"
+
+#: includes/class-nhg-page.php:41
+msgid "Server and 404"
+msgstr "Servidor y 404"
+
+#: includes/class-nhg-page.php:42
+msgid "Advanced"
+msgstr "Avanzado"
+
+#: includes/class-nhg-page.php:48
+msgid "Active"
+msgstr "Activo"
+
+#: includes/class-nhg-page.php:48
+msgid "Inactive"
+msgstr "Inactivo"
+
+#: includes/class-nhg-page.php:50
+msgid "Connections recorded"
+msgstr "Conexiones registradas"
+
+#: includes/class-nhg-page.php:51 includes/class-nhg-page.php:340 includes/class-nhg-page.php:348
+msgid "Total wait"
+msgstr "Espera total"
+
+#: includes/class-nhg-page.php:52
+msgid "Avoided"
+msgstr "Evitadas"
+
+#: includes/class-nhg-page.php:53 includes/class-nhg-page.php:162
+msgid "Time saved"
+msgstr "Tiempo ahorrado"
+
+#: includes/class-nhg-page.php:89
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: includes/class-nhg-page.php:91
+msgid "New blocks"
+msgstr "Bloqueos nuevos"
+
+#: includes/class-nhg-page.php:93
+msgid "stay until I open them"
+msgstr "se quedan hasta que los abra"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 1 hour"
+msgstr "a prueba durante 1 hora"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 1 day"
+msgstr "a prueba durante 1 día"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 3 days"
+msgstr "a prueba durante 3 días"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 1 week"
+msgstr "a prueba durante 1 semana"
+
+#: includes/class-nhg-page.php:125
+msgid "General status"
+msgstr "Estado general"
+
+#: includes/class-nhg-page.php:125
+msgid "The master switch turns all blocking and modules on or off at once."
+msgstr "El interruptor principal activa o desactiva de una vez todos los bloqueos y módulos."
+
+#: includes/class-nhg-page.php:129
+msgid "Plugin enabled"
+msgstr "Plugin activado"
+
+#: includes/class-nhg-page.php:129
+msgid "Off = no connection is touched."
+msgstr "Apagado = no se toca ninguna conexión."
+
+#: includes/class-nhg-page.php:130
+msgid "Log connections"
+msgstr "Registrar conexiones"
+
+#: includes/class-nhg-page.php:130
+msgid "A timed report, in a txt file and in the database."
+msgstr "Un informe con tiempos, en un archivo txt y en la base de datos."
+
+#: includes/class-nhg-page.php:131
+msgid "Warn me in the dashboard"
+msgstr "Avisarme en el escritorio"
+
+#: includes/class-nhg-page.php:131
+msgid "When the scheduled tasks stop running, or while the circuit breaker skips a server."
+msgstr "Cuando las tareas programadas dejan de ejecutarse o mientras el cortacircuitos omite un servidor."
+
+#. translators: 1: blocked count, 2: cached count, 3: offline plugins count, 4: number of servers with a time limit
+#: includes/class-nhg-page.php:137
+#, php-format
+msgid "Status summary: <b>%1$s</b> blocked, <b>%2$s</b> cached, <b>%3$s</b> plugins offline, <b>%4$s</b> servers with a time limit."
+msgstr "Resumen del estado: <b>%1$s</b> bloqueadas, <b>%2$s</b> en caché, <b>%3$s</b> plugins sin conexión, <b>%4$s</b> servidores con límite de tiempo."
+
+#: includes/class-nhg-page.php:151
+msgid "Visitors"
+msgstr "Visitantes"
+
+#: includes/class-nhg-page.php:151
+msgid "Background"
+msgstr "Segundo plano"
+
+#: includes/class-nhg-page.php:162
+msgid "An estimate: every connection that was blocked, answered from the cache, skipped or cut short counts with the time its address usually took on this site."
+msgstr "Una estimación: cada conexión bloqueada, respondida desde la caché, omitida o acortada cuenta con el tiempo que su dirección solía tardar en este sitio."
+
+#: includes/class-nhg-page.php:165
+msgid "Nothing has been saved yet. Block, cache or limit the addresses that cost the most time; from then on the time saved is counted here."
+msgstr "Todavía no se ha ahorrado nada. Bloquea, guarda en caché o limita las direcciones que más tiempo cuestan; a partir de entonces el tiempo ahorrado se cuenta aquí."
+
+#. translators: %s: date
+#: includes/class-nhg-page.php:169
+#, php-format
+msgid "less waiting since %s"
+msgstr "menos espera desde el %s"
+
+#: includes/class-nhg-page.php:169
+msgid "less waiting"
+msgstr "menos espera"
+
+#: includes/class-nhg-page.php:172
+msgid "Without NIVA Guard"
+msgstr "Sin NIVA Guard"
+
+#: includes/class-nhg-page.php:173
+msgid "With NIVA Guard"
+msgstr "Con NIVA Guard"
+
+#. translators: %s: list such as Visitors 5 min, Dashboard 12 min
+#: includes/class-nhg-page.php:186
+#, php-format
+msgid "Saved for: %s."
+msgstr "Ahorrado para: %s."
+
+#. translators: %s: number of connections
+#: includes/class-nhg-page.php:187
+#, php-format
+msgid "Connections avoided: %s."
+msgstr "Conexiones evitadas: %s."
+
+#. translators: %s: number of connections
+#: includes/class-nhg-page.php:188
+#, php-format
+msgid "Cut short by a time limit: %s."
+msgstr "Acortadas por un límite de tiempo: %s."
+
+#. translators: %s: number of connections
+#: includes/class-nhg-page.php:189
+#, php-format
+msgid "For %s of them there was no earlier measurement, so their time is not included."
+msgstr "Para %s de ellas no había una medición anterior, así que su tiempo no está incluido."
+
+#. translators: %s: number of days
+#: includes/class-nhg-page.php:216
+#, php-format
+msgid "Last %s days"
+msgstr "Últimos %s días"
+
+#: includes/class-nhg-page.php:217 includes/class-nhg-page.php:230
+msgid "Saved"
+msgstr "Ahorrado"
+
+#: includes/class-nhg-page.php:217 includes/class-nhg-page.php:230
+msgid "Waited"
+msgstr "Esperado"
+
+#. translators: %s: time
+#: includes/class-nhg-page.php:222
+#, php-format
+msgid "Saved: %s"
+msgstr "Ahorrado: %s"
+
+#. translators: %s: time
+#: includes/class-nhg-page.php:222
+#, php-format
+msgid "Waited: %s"
+msgstr "Esperado: %s"
+
+#: includes/class-nhg-page.php:225
+msgid "Today"
+msgstr "Hoy"
+
+#: includes/class-nhg-page.php:228
+msgid "Show as a table"
+msgstr "Mostrar como tabla"
+
+#: includes/class-nhg-page.php:230
+msgid "Day"
+msgstr "Día"
+
+#: includes/class-nhg-page.php:255
+msgid "Where the time goes"
+msgstr "En qué se va el tiempo"
+
+#: includes/class-nhg-page.php:255
+msgid "How long your site waited for other servers, by plugin. Choose a plugin to see its addresses."
+msgstr "Cuánto ha esperado tu sitio a otros servidores, por plugin. Elige un plugin para ver sus direcciones."
+
+#: includes/class-nhg-page.php:258
+msgid "The report table could not be created in the database, so connections are only written to the log file. Ask your host whether the database user may create tables."
+msgstr "No se pudo crear la tabla del informe en la base de datos, así que las conexiones solo se escriben en el archivo de registro. Pregunta a tu hosting si el usuario de la base de datos puede crear tablas."
+
+#: includes/class-nhg-page.php:261
+msgid "Recording is off, so this report does not grow. Turn on “Log connections” below."
+msgstr "El registro está apagado, así que este informe no crece. Activa «Registrar conexiones» más abajo."
+
+#: includes/class-nhg-page.php:265
+msgid "There is no report yet. Work with the site and the dashboard for a few minutes and check again."
+msgstr "Aún no hay informe. Trabaja unos minutos con el sitio y el escritorio y vuelve a mirar."
+
+#: includes/class-nhg-page.php:267 includes/class-nhg-page.php:482
+msgid "Who waited"
+msgstr "Quién esperó"
+
+#: includes/class-nhg-page.php:268 includes/class-nhg-page.php:483
+msgid "Everyone"
+msgstr "Todos"
+
+#: includes/class-nhg-page.php:273
+msgid "Visitors: pages of the site. Dashboard: you and other users in wp-admin. Background: the cron and other work nobody waits for."
+msgstr "Visitantes: páginas del sitio. Escritorio: tú y otros usuarios en wp-admin. Segundo plano: el cron y otros trabajos que nadie espera."
+
+#: includes/class-nhg-page.php:273
+msgid "Older records do not say who waited; they only count under “Everyone”."
+msgstr "Los registros antiguos no indican quién esperó; solo cuentan en «Todos»."
+
+#: includes/class-nhg-page.php:280
+msgid "Block or cache addresses"
+msgstr "Bloquear o guardar en caché"
+
+#: includes/class-nhg-page.php:281
+msgid "Download summary report"
+msgstr "Descargar informe resumido"
+
+#: includes/class-nhg-page.php:282
+msgid "Download txt"
+msgstr "Descargar txt"
+
+#: includes/class-nhg-page.php:283
+msgid "Clear the connection report, the time saved and the log file?"
+msgstr "¿Borrar el informe de conexiones, el tiempo ahorrado y el archivo de registro?"
+
+#: includes/class-nhg-page.php:283
+msgid "Clear the connection report"
+msgstr "Borrar el informe de conexiones"
+
+#: includes/class-nhg-page.php:286 includes/class-nhg-page.php:287
+msgid "Report text"
+msgstr "Texto del informe"
+
+#: includes/class-nhg-page.php:302
+msgid "No connection has been recorded for this group yet."
+msgstr "Todavía no se ha registrado ninguna conexión para este grupo."
+
+#: includes/class-nhg-page.php:331
+msgid "Others"
+msgstr "Otros"
+
+#: includes/class-nhg-page.php:337
+msgid "Slowest addresses"
+msgstr "Direcciones más lentas"
+
+#: includes/class-nhg-page.php:339 includes/class-nhg-page.php:720 includes/class-nhg-page.php:730
+msgid "Maximum"
+msgstr "Máximo"
+
+#: includes/class-nhg-page.php:339
+msgid "Average"
+msgstr "Media"
+
+#: includes/class-nhg-page.php:340
+msgid "Address"
+msgstr "Dirección"
+
+#: includes/class-nhg-page.php:340 includes/class-nhg-page.php:346
+msgid "Plugin / theme"
+msgstr "Plugin / tema"
+
+#: includes/class-nhg-page.php:340 includes/class-nhg-page.php:347
+msgid "Count"
+msgstr "Cantidad"
+
+#: includes/class-nhg-page.php:474
+msgid "“Block” closes the connection completely. “Cache” is for licenses: the same valid response is kept for a few hours and the license is not cut off."
+msgstr "«Bloquear» cierra la conexión por completo. «Caché» es para licencias: la misma respuesta válida se conserva unas horas y la licencia no se corta."
+
+#: includes/class-nhg-page.php:479
+msgid "Relevant to this site"
+msgstr "Relevante para este sitio"
+
+#: includes/class-nhg-page.php:480
+msgid "All connections"
+msgstr "Todas las conexiones"
+
+#. translators: %s: Visitors, Dashboard or Background
+#: includes/class-nhg-page.php:485
+#, php-format
+msgid "Only: %s"
+msgstr "Solo: %s"
+
+#: includes/class-nhg-page.php:488 includes/class-nhg-page.php:488
+msgid "Search: plugin, domain or description…"
+msgstr "Buscar: plugin, dominio o descripción…"
+
+#: includes/class-nhg-page.php:489
+msgid "Select recommended (ads and notices)"
+msgstr "Seleccionar recomendados (anuncios y avisos)"
+
+#: includes/class-nhg-page.php:490
+msgid "Clear all"
+msgstr "Desmarcar todo"
+
+#: includes/class-nhg-page.php:493 includes/class-nhg-page.php:506 includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1181
+msgid "Type"
+msgstr "Tipo"
+
+#: includes/class-nhg-page.php:494
+msgid "All"
+msgstr "Todos"
+
+#: includes/class-nhg-page.php:498
+msgid "Seen only"
+msgstr "Solo los vistos"
+
+#: includes/class-nhg-page.php:499
+msgid "Switched on"
+msgstr "Activados"
+
+#: includes/class-nhg-page.php:506
+msgid "Description and address"
+msgstr "Descripción y dirección"
+
+#: includes/class-nhg-page.php:506
+msgid "Impact on speed"
+msgstr "Impacto en la velocidad"
+
+#: includes/class-nhg-page.php:506 includes/class-nhg-page.php:521 includes/class-nhg-page.php:655
+msgid "Block"
+msgstr "Bloquear"
+
+#: includes/class-nhg-page.php:506 includes/class-nhg-page.php:522
+msgid "Cache"
+msgstr "Caché"
+
+#. translators: %s: time span such as 5 hours
+#: includes/class-nhg-page.php:517
+#, php-format
+msgid "On trial, opens again in %s"
+msgstr "A prueba, se abre de nuevo en %s"
+
+#: includes/class-nhg-page.php:527
+msgid "Nothing matches. Change the filter or the search."
+msgstr "No hay coincidencias. Cambia el filtro o la búsqueda."
+
+#: includes/class-nhg-page.php:529
+msgid "Blocking “license”, “payment / SMS” and “plugin function” items can lock a theme or stop orders, login codes and emails. For licenses, “cache” is safer. If both are on, block wins."
+msgstr "Bloquear elementos de «licencia», «pago / SMS» y «función del plugin» puede bloquear un tema o detener pedidos, códigos de acceso y correos. Para las licencias, «caché» es más seguro. Si ambos están activados, gana el bloqueo."
+
+#: includes/class-nhg-page.php:535
+msgid "Take a whole plugin offline"
+msgstr "Poner un plugin completo sin conexión"
+
+#: includes/class-nhg-page.php:535
+msgid "All external connections of the selected plugin are closed (only wordpress.org stays open). Use it only for plugins that do not need the internet or a license."
+msgstr "Se cierran todas las conexiones externas del plugin seleccionado (solo queda abierto wordpress.org). Úsalo únicamente con plugins que no necesiten internet ni licencia."
+
+#: includes/class-nhg-page.php:536 includes/class-nhg-page.php:536
+msgid "Search plugin…"
+msgstr "Buscar plugin…"
+
+#: includes/class-nhg-page.php:548
+msgid "License response cache time"
+msgstr "Tiempo de caché de la respuesta de licencia"
+
+#: includes/class-nhg-page.php:548
+msgid "A successful license response is kept for this long so the server is not contacted every time."
+msgstr "Una respuesta de licencia correcta se conserva durante este tiempo para no contactar al servidor cada vez."
+
+#: includes/class-nhg-page.php:551
+msgid "Less"
+msgstr "Menos"
+
+#: includes/class-nhg-page.php:552
+msgid "Cache time in hours"
+msgstr "Tiempo de caché en horas"
+
+#: includes/class-nhg-page.php:553
+msgid "More"
+msgstr "Más"
+
+#: includes/class-nhg-page.php:554
+msgid "hours"
+msgstr "horas"
+
+#: includes/class-nhg-page.php:555
+msgid "Preset values"
+msgstr "Valores predefinidos"
+
+#: includes/class-nhg-page.php:556 includes/class-nhg-page.php:1012
+msgid "1 hour"
+msgstr "1 hora"
+
+#: includes/class-nhg-page.php:556
+msgid "6 hours"
+msgstr "6 horas"
+
+#: includes/class-nhg-page.php:556
+msgid "12 hours"
+msgstr "12 horas"
+
+#: includes/class-nhg-page.php:556
+msgid "1 day"
+msgstr "1 día"
+
+#: includes/class-nhg-page.php:556
+msgid "3 days"
+msgstr "3 días"
+
+#. translators: %s: number of stored answers
+#: includes/class-nhg-page.php:562
+#, php-format
+msgid "Forget the stored answers (%s)"
+msgstr "Olvidar las respuestas guardadas (%s)"
+
+#: includes/class-nhg-page.php:563
+msgid "Use this after you renew or change a license, so the new answer is read at once."
+msgstr "Úsalo después de renovar o cambiar una licencia, para que la nueva respuesta se lea al momento."
+
+#: includes/class-nhg-page.php:569
+msgid "Manual blocking"
+msgstr "Bloqueo manual"
+
+#: includes/class-nhg-page.php:570
+msgid "One address per line in the form <code>domain/path</code> (prefix); for example <code>example.com/ads/</code>"
+msgstr "Una dirección por línea con el formato <code>dominio/ruta</code> (prefijo); por ejemplo <code>example.com/ads/</code>"
+
+#: includes/class-nhg-page.php:574
+msgid "Write <code>{id}</code> for a part that changes, such as an order number: <code>example.com/orders/{id}/</code>"
+msgstr "Escribe <code>{id}</code> en la parte que cambia, como un número de pedido: <code>example.com/orders/{id}/</code>"
+
+#: includes/class-nhg-page.php:584
+msgid "Not seen yet"
+msgstr "Aún no visto"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:589
+#, php-format
+msgid "%s times"
+msgstr "%s veces"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591
+#, php-format
+msgid "%s blocked"
+msgstr "%s bloqueadas"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591
+#, php-format
+msgid "%s from cache"
+msgstr "%s desde la caché"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591
+#, php-format
+msgid "%s failed"
+msgstr "%s fallidas"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591 includes/class-nhg-page.php:739
+#, php-format
+msgid "%s cut short"
+msgstr "%s acortadas"
+
+#. translators: %s: longest wait time
+#: includes/class-nhg-page.php:601
+#, php-format
+msgid "max %s"
+msgstr "máx. %s"
+
+#. translators: %s: time
+#: includes/class-nhg-page.php:614
+#, php-format
+msgid "saved about %s"
+msgstr "unos %s ahorrados"
+
+#: includes/class-nhg-page.php:629
+msgid "The whole plugin is offline"
+msgstr "Todo el plugin está sin conexión"
+
+#: includes/class-nhg-page.php:652
+msgid "Blocks on trial"
+msgstr "Bloqueos a prueba"
+
+#: includes/class-nhg-page.php:652
+msgid "Check whether the site, orders and logins still work. If you do not decide, a block opens again by itself when its time is over."
+msgstr "Comprueba que el sitio, los pedidos y los accesos sigan funcionando. Si no decides nada, el bloqueo se abre solo cuando termina su tiempo."
+
+#: includes/class-nhg-page.php:655 includes/class-nhg-page.php:662 includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1076
+msgid "Status"
+msgstr "Estado"
+
+#: includes/class-nhg-page.php:655
+msgid "Your decision"
+msgstr "Tu decisión"
+
+#. translators: %s: time span such as 5 hours
+#: includes/class-nhg-page.php:663
+#, php-format
+msgid "Blocked, opens again in %s"
+msgstr "Bloqueada, se abre de nuevo en %s"
+
+#. translators: %s: date and time
+#: includes/class-nhg-page.php:664
+#, php-format
+msgid "Trial ended, open again since %s"
+msgstr "Prueba terminada, abierta de nuevo desde %s"
+
+#: includes/class-nhg-page.php:666
+msgid "Keep the block"
+msgstr "Mantener el bloqueo"
+
+#: includes/class-nhg-page.php:666
+msgid "Block for good"
+msgstr "Bloquear para siempre"
+
+#: includes/class-nhg-page.php:667
+msgid "Open now"
+msgstr "Abrir ahora"
+
+#: includes/class-nhg-page.php:667
+msgid "Leave it open"
+msgstr "Dejar abierta"
+
+#: includes/class-nhg-page.php:676
+msgid "Keep all blocks"
+msgstr "Mantener todos los bloqueos"
+
+#: includes/class-nhg-page.php:677
+msgid "Open all now"
+msgstr "Abrir todo ahora"
+
+#. translators: %s: server name
+#: includes/class-nhg-page.php:712
+#, php-format
+msgid "Time limit for %s"
+msgstr "Límite de tiempo para %s"
+
+#: includes/class-nhg-page.php:716
+msgid "Time limit per server"
+msgstr "Límite de tiempo por servidor"
+
+#: includes/class-nhg-page.php:716
+msgid "Plugins decide themselves how long they wait for a server, often 10 to 30 seconds. With a limit the server is still asked, but nobody waits longer than this."
+msgstr "Los plugins deciden por sí mismos cuánto esperan a un servidor, a menudo de 10 a 30 segundos. Con un límite se sigue preguntando al servidor, pero nadie espera más que esto."
+
+#: includes/class-nhg-page.php:720
+msgid "Server"
+msgstr "Servidor"
+
+#: includes/class-nhg-page.php:720 includes/class-nhg-page.php:729
+msgid "Usual time"
+msgstr "Tiempo habitual"
+
+#: includes/class-nhg-page.php:720 includes/class-nhg-page.php:731
+msgid "Wait at most"
+msgstr "Esperar como máximo"
+
+#: includes/class-nhg-page.php:733
+msgid "Payment, SMS or email: keeps its own time"
+msgstr "Pago, SMS o correo: conserva su propio tiempo"
+
+#. translators: %s: domain name
+#: includes/class-nhg-page.php:736
+#, php-format
+msgid "Like %s"
+msgstr "Como %s"
+
+#: includes/class-nhg-page.php:736 includes/class-nhg-page.php:758
+msgid "No limit"
+msgstr "Sin límite"
+
+#: includes/class-nhg-page.php:743
+msgid "This server usually needs longer"
+msgstr "Este servidor suele necesitar más tiempo"
+
+#: includes/class-nhg-page.php:753
+msgid "No server has made your site wait for a second or longer yet."
+msgstr "Ningún servidor ha hecho esperar a tu sitio un segundo o más todavía."
+
+#: includes/class-nhg-page.php:756
+msgid "Another server"
+msgstr "Otro servidor"
+
+#: includes/class-nhg-page.php:758
+msgid "Time limit for this server"
+msgstr "Límite de tiempo para este servidor"
+
+#: includes/class-nhg-page.php:760
+msgid "Choose more than the usual time: a plugin that is cut off gets no answer that time. A limit also covers the subdomains. Downloads and payment, SMS and email services always keep their own time. If the circuit breaker is on, reaching the limit counts as a failure."
+msgstr "Elige más que el tiempo habitual: un plugin interrumpido se queda esa vez sin respuesta. El límite también cubre los subdominios. Las descargas y los servicios de pago, SMS y correo conservan siempre su propio tiempo. Si el cortacircuitos está activo, alcanzar el límite cuenta como fallo."
+
+#. translators: %s: number of seconds
+#: includes/class-nhg-page.php:770 includes/class-nhg-page.php:1392
+#, php-format
+msgid "%s s"
+msgstr "%s s"
+
+#: includes/class-nhg-page.php:814
+msgid "Ready-made widgets and ads"
+msgstr "Widgets y anuncios predefinidos"
+
+#: includes/class-nhg-page.php:814
+msgid "Each item is switched on separately."
+msgstr "Cada elemento se activa por separado."
+
+#: includes/class-nhg-page.php:817
+msgid "WordPress news widget"
+msgstr "Widget de noticias de WordPress"
+
+#: includes/class-nhg-page.php:817
+msgid "“Events and News” and the planet news."
+msgstr "«Eventos y noticias» y las noticias del planeta."
+
+#: includes/class-nhg-page.php:818
+msgid "ParsiDate: external widget and feed"
+msgstr "ParsiDate: widget y feed externos"
+
+#: includes/class-nhg-page.php:818
+msgid "Hides the ParsiDate dashboard widget (external banner and news feed) and closes its sponsors.json and wp-parsi.com connections. The Jalali calendar stays untouched."
+msgstr "Oculta el widget de ParsiDate en el escritorio (banner externo y feed de noticias) y cierra sus conexiones sponsors.json y wp-parsi.com. El calendario solar hégira queda intacto."
+
+#: includes/class-nhg-page.php:819
+msgid "Elementor news widget"
+msgstr "Widget de noticias de Elementor"
+
+#: includes/class-nhg-page.php:819
+msgid "Version and tool ads."
+msgstr "Anuncios de versiones y herramientas."
+
+#: includes/class-nhg-page.php:820
+msgid "Yoast widget feed"
+msgstr "Feed del widget de Yoast"
+
+#: includes/class-nhg-page.php:820
+msgid "The SEO score stays; only the English feed is hidden."
+msgstr "La puntuación SEO se mantiene; solo se oculta el feed en inglés."
+
+#: includes/class-nhg-page.php:821
+msgid "Jetpack: offline mode"
+msgstr "Jetpack: modo sin conexión"
+
+#: includes/class-nhg-page.php:821
+msgid "The connection to WordPress.com and the Jetpack connections (including the bundle inside WooCommerce) are cut."
+msgstr "Se corta la conexión con WordPress.com y las conexiones de Jetpack (incluido el paquete dentro de WooCommerce)."
+
+#: includes/class-nhg-page.php:822
+msgid "Persian WooCommerce SMS ads"
+msgstr "Anuncios SMS del WooCommerce persa"
+
+#: includes/class-nhg-page.php:822
+msgid "The national SMS banner and plugin install suggestions."
+msgstr "El banner nacional de SMS y las sugerencias de instalación de plugins."
+
+#: includes/class-nhg-page.php:827
+msgid "Hide promotional notices"
+msgstr "Ocultar avisos promocionales"
+
+#: includes/class-nhg-page.php:827
+msgid "Errors and “new version” notices always stay."
+msgstr "Los errores y los avisos de «nueva versión» siempre se mantienen."
+
+#: includes/class-nhg-page.php:829
+msgid "Enable the keyword filter for notices"
+msgstr "Activar el filtro de palabras clave para avisos"
+
+#: includes/class-nhg-page.php:830 includes/class-nhg-page.php:830
+msgid "One keyword per line, for example: Digits jacket"
+msgstr "Una palabra clave por línea, por ejemplo: Digits jacket"
+
+#: includes/class-nhg-page.php:831
+msgid "The filter looks at the text of a notice. To match its links as well, write a part of their address, such as example.com/offer."
+msgstr "El filtro mira el texto del aviso. Para que también revise sus enlaces, escribe una parte de su dirección, como example.com/offer."
+
+#: includes/class-nhg-page.php:837
+msgid "Dashboard widgets of this site"
+msgstr "Widgets del escritorio de este sitio"
+
+#: includes/class-nhg-page.php:837
+msgid "All the widgets that have been seen on this site's dashboard, with the name of the plugin that created them. A ticked widget is never created, so its feed and ad banner are not fetched from an external server either."
+msgstr "Todos los widgets que se han visto en el escritorio de este sitio, con el nombre del plugin que los crea. Un widget marcado nunca se crea, así que su feed y su banner publicitario tampoco se descargan de un servidor externo."
+
+#. translators: %s: URL of the Dashboard page
+#: includes/class-nhg-page.php:840
+#, php-format
+msgid "There is no list yet. Open the <a href=\"%s\">Dashboard</a> page once and come back here."
+msgstr "Aún no hay lista. Abre una vez la página <a href=\"%s\">Escritorio</a> y vuelve aquí."
+
+#: includes/class-nhg-page.php:853
+msgid "Admin menu"
+msgstr "Menú de administración"
+
+#: includes/class-nhg-page.php:853
+msgid "Every ticked item is hidden from the side menu. The plugin stays active and its settings still open by direct address. “Dashboard”, “Settings” and “Plugins” are not in this list so you never lose access."
+msgstr "Cada elemento marcado se oculta del menú lateral. El plugin sigue activo y sus ajustes se abren con la dirección directa. «Escritorio», «Ajustes» y «Plugins» no están en esta lista para que nunca pierdas el acceso."
+
+#: includes/class-nhg-page.php:856
+msgid "There is no list yet. Open another admin page and come back here."
+msgstr "Aún no hay lista. Abre otra página de administración y vuelve aquí."
+
+#: includes/class-nhg-page.php:869
+msgid "Remove dashboard widgets of the selected plugins"
+msgstr "Eliminar los widgets del escritorio de los plugins seleccionados"
+
+#: includes/class-nhg-page.php:869
+msgid "The widget code does not run and its feed and banner are not fetched from an external server."
+msgstr "El código del widget no se ejecuta y su feed y su banner no se descargan de un servidor externo."
+
+#: includes/class-nhg-page.php:886
+msgid "These tools change files that every site of the network shares. The network administrator can use them in the settings of the main site."
+msgstr "Estas herramientas cambian archivos que comparten todos los sitios de la red. El administrador de la red puede usarlas en los ajustes del sitio principal."
+
+#: includes/class-nhg-page.php:893
+msgid "Installed"
+msgstr "Instalado"
+
+#: includes/class-nhg-page.php:894 includes/class-nhg-page.php:1124
+msgid "Not installed"
+msgstr "No instalado"
+
+#: includes/class-nhg-page.php:895
+msgid "Outdated — it is updated when you save"
+msgstr "Desactualizado — se actualiza al guardar"
+
+#: includes/class-nhg-page.php:896
+msgid "Still present — it is removed when you save"
+msgstr "Aún presente — se elimina al guardar"
+
+#: includes/class-nhg-page.php:897
+msgid "Not writable"
+msgstr "Sin permiso de escritura"
+
+#: includes/class-nhg-page.php:898
+msgid "Your own file (kept untouched)"
+msgstr "Tu propio archivo (se deja intacto)"
+
+#: includes/class-nhg-page.php:899
+msgid "Off by your own line (kept untouched)"
+msgstr "Desactivado por una línea tuya (se deja intacta)"
+
+#: includes/class-nhg-page.php:900
+msgid "On by your own line (kept untouched)"
+msgstr "Activado por una línea tuya (se deja intacta)"
+
+#: includes/class-nhg-page.php:901
+msgid "Not used on Nginx"
+msgstr "No se usa en Nginx"
+
+#: includes/class-nhg-page.php:902
+msgid "Off"
+msgstr "Apagado"
+
+#: includes/class-nhg-page.php:910
+msgid "WordPress default"
+msgstr "Predeterminado de WordPress"
+
+#: includes/class-nhg-page.php:910
+msgid "Slow down (use the interval)"
+msgstr "Ralentizar (usar el intervalo)"
+
+#: includes/class-nhg-page.php:910
+msgid "Turn off"
+msgstr "Desactivar"
+
+#: includes/class-nhg-page.php:914
+msgid "Fast 404"
+msgstr "404 rápido"
+
+#: includes/class-nhg-page.php:914
+msgid "Scanner bots probe hundreds of strange addresses (.env, backup files, fake PHP files). Instead of loading WordPress, the database, CSS and JS for each one, a light static 404 page is returned immediately."
+msgstr "Los bots de escaneo prueban cientos de direcciones extrañas (.env, archivos de copia de seguridad, archivos PHP falsos). En lugar de cargar WordPress, la base de datos, CSS y JS para cada una, se devuelve de inmediato una página 404 estática y ligera."
+
+#: includes/class-nhg-page.php:918
+msgid "Enable fast 404"
+msgstr "Activar el 404 rápido"
+
+#: includes/class-nhg-page.php:918
+msgid "Every address that does not exist gets one light page instead of the 404 page of your theme. Files that do exist, such as wp-comments-post.php and wp-signup.php, keep working."
+msgstr "Cada dirección que no existe recibe una página ligera en lugar de la página 404 de tu tema. Los archivos que existen, como wp-comments-post.php y wp-signup.php, siguen funcionando."
+
+#: includes/class-nhg-page.php:919
+msgid "Strict mode"
+msgstr "Modo estricto"
+
+#: includes/class-nhg-page.php:919
+msgid "Also blocks existing script files outside the WordPress core, plugins and themes folders. May break custom scripts placed in the site root."
+msgstr "También bloquea los archivos de script existentes fuera de las carpetas del núcleo de WordPress, los plugins y los temas. Puede romper scripts personalizados colocados en la raíz del sitio."
+
+#: includes/class-nhg-page.php:923
+msgid "Addresses that WordPress should answer itself (one per line)"
+msgstr "Direcciones que debe responder el propio WordPress (una por línea)"
+
+#: includes/class-nhg-page.php:925
+msgid "For old addresses that you redirect, such as <code>/old-product.php</code>. An asterisk stands for anything: <code>/old-shop/*</code>"
+msgstr "Para direcciones antiguas que rediriges, como <code>/old-product.php</code>. Un asterisco vale por cualquier cosa: <code>/old-shop/*</code>"
+
+#: includes/class-nhg-page.php:927
+msgid "Installation status"
+msgstr "Estado de la instalación"
+
+#: includes/class-nhg-page.php:929 includes/class-nhg-page.php:966 includes/class-nhg-page.php:1120
+msgid "mu-plugin file"
+msgstr "Archivo mu-plugin"
+
+#: includes/class-nhg-page.php:930
+msgid "404.html page"
+msgstr "Página 404.html"
+
+#: includes/class-nhg-page.php:931
+msgid ".htaccess block"
+msgstr "Bloque de .htaccess"
+
+#: includes/class-nhg-page.php:934
+msgid "Install / repair .htaccess"
+msgstr "Instalar / reparar .htaccess"
+
+#: includes/class-nhg-page.php:935
+msgid "Regenerate 404.html"
+msgstr "Regenerar 404.html"
+
+#: includes/class-nhg-page.php:936
+msgid "Remove .htaccess block"
+msgstr "Eliminar el bloque de .htaccess"
+
+#: includes/class-nhg-page.php:939 includes/class-nhg-page.php:941
+msgid "Nginx configuration"
+msgstr "Configuración de Nginx"
+
+#: includes/class-nhg-page.php:939
+msgid "Install by hand"
+msgstr "Instalar a mano"
+
+#: includes/class-nhg-page.php:940
+msgid "Nginx does not use .htaccess; add this to your server configuration. Fake PHP files are handled by the mu-plugin."
+msgstr "Nginx no usa .htaccess; añade esto a la configuración de tu servidor. Los archivos PHP falsos los gestiona el mu-plugin."
+
+#: includes/class-nhg-page.php:940
+msgid "If automatic installation is not possible, put 404.html in the main folder of your site (where .htaccess is) and add this code to the top of .htaccess (before “# BEGIN WordPress”)."
+msgstr "Si la instalación automática no es posible, pon 404.html en la carpeta principal del sitio (donde está .htaccess) y añade este código al principio de .htaccess (antes de «# BEGIN WordPress»)."
+
+#: includes/class-nhg-page.php:941
+msgid "Code to add to .htaccess"
+msgstr "Código para añadir a .htaccess"
+
+#: includes/class-nhg-page.php:944
+msgid "Download Nginx snippet"
+msgstr "Descargar el fragmento de Nginx"
+
+#: includes/class-nhg-page.php:944
+msgid "Download .htaccess snippet"
+msgstr "Descargar el fragmento de .htaccess"
+
+#: includes/class-nhg-page.php:945
+msgid "Download 404.html"
+msgstr "Descargar 404.html"
+
+#: includes/class-nhg-page.php:952
+msgid "Heartbeat control"
+msgstr "Control de Heartbeat"
+
+#: includes/class-nhg-page.php:952
+msgid "WordPress sends a background request (Heartbeat) every 15–60 seconds for autosave, post locking and notices. On weak hosts this alone can overload the server. Control it separately for each part of the site."
+msgstr "WordPress envía una petición en segundo plano (Heartbeat) cada 15–60 segundos para el autoguardado, el bloqueo de entradas y los avisos. En hostings débiles, esto solo puede sobrecargar el servidor. Contrólalo por separado para cada parte del sitio."
+
+#: includes/class-nhg-page.php:954
+msgid "Enable heartbeat control"
+msgstr "Activar el control de Heartbeat"
+
+#: includes/class-nhg-page.php:954
+msgid "A separate mu-plugin file is created; off = default WordPress behavior."
+msgstr "Se crea un archivo mu-plugin independiente; apagado = comportamiento predeterminado de WordPress."
+
+#: includes/class-nhg-page.php:956
+msgid "Post editor"
+msgstr "Editor de entradas"
+
+#: includes/class-nhg-page.php:956
+msgid "Other admin pages"
+msgstr "Otras páginas de administración"
+
+#: includes/class-nhg-page.php:956
+msgid "Front-end (visitors)"
+msgstr "Front-end (visitantes)"
+
+#: includes/class-nhg-page.php:963
+msgid "Interval when slowed (seconds)"
+msgstr "Intervalo al ralentizar (segundos)"
+
+#: includes/class-nhg-page.php:963
+msgid "For example 300 = every 5 minutes, 600 = every 10 minutes. The post editor never waits longer than 120 seconds, so that autosave and post locking keep working."
+msgstr "Por ejemplo, 300 = cada 5 minutos, 600 = cada 10 minutos. El editor de entradas nunca espera más de 120 segundos, para que el guardado automático y el bloqueo de entradas sigan funcionando."
+
+#: includes/class-nhg-page.php:965
+msgid "Turning it off in the post editor disables autosave and post locking while editing."
+msgstr "Apagarlo en el editor de entradas desactiva el autoguardado y el bloqueo de entradas mientras editas."
+
+#. translators: %s: time span such as 5 minutes
+#: includes/class-nhg-page.php:979
+#, php-format
 msgid "%s ago"
 msgstr "hace %s"
 
+#: includes/class-nhg-page.php:982
+msgid "WordPress cron (wp-cron)"
+msgstr "Cron de WordPress (wp-cron)"
+
+#: includes/class-nhg-page.php:982
+msgid "By default WordPress runs its scheduled tasks (scheduled posts, emails, backups, WooCommerce jobs) during visitors’ page loads. This slows pages down and wastes resources. Turn it off here and let the server run it on a fixed schedule instead."
+msgstr "Por defecto WordPress ejecuta sus tareas programadas (entradas programadas, correos, copias de seguridad, tareas de WooCommerce) mientras los visitantes cargan las páginas. Esto ralentiza las páginas y desperdicia recursos. Desactívalo aquí y deja que el servidor lo ejecute con un calendario fijo."
+
+#: includes/class-nhg-page.php:985
+msgid "Disable the built-in WordPress cron"
+msgstr "Desactivar el cron integrado de WordPress"
+
+#: includes/class-nhg-page.php:985
+msgid "Adds DISABLE_WP_CRON to wp-config.php. Add the server cron job below first, otherwise scheduled tasks stop running."
+msgstr "Añade DISABLE_WP_CRON a wp-config.php. Añade primero la tarea cron del servidor de abajo; si no, las tareas programadas dejarán de ejecutarse."
+
+#: includes/class-nhg-page.php:988
+msgid "wp-config.php setting"
+msgstr "Ajuste de wp-config.php"
+
+#: includes/class-nhg-page.php:989
+msgid "Last successful run"
+msgstr "Última ejecución correcta"
+
+#: includes/class-nhg-page.php:989
+msgid "Not recorded yet"
+msgstr "Aún no registrado"
+
+#: includes/class-nhg-page.php:992
+msgid "Run by"
+msgstr "Ejecutado por"
+
+#: includes/class-nhg-page.php:992
+msgid "Server cron command"
+msgstr "Comando cron del servidor"
+
+#: includes/class-nhg-page.php:992
+msgid "Web request (visitor or URL)"
+msgstr "Petición web (visitante o URL)"
+
+#: includes/class-nhg-page.php:996
+msgid "Last failed run"
+msgstr "Última ejecución fallida"
+
+#: includes/class-nhg-page.php:1000
+msgid "Next scheduled task"
+msgstr "Próxima tarea programada"
+
+#. translators: %s: time span such as 5 minutes
+#: includes/class-nhg-page.php:1000
+#, php-format
 msgid "in %s"
 msgstr "en %s"
 
+#. translators: %s: number of minutes
+#: includes/class-nhg-page.php:1004
+#, php-format
+msgid "Scheduled tasks are %s minutes overdue. Check that the server cron job below exists."
+msgstr "Las tareas programadas llevan %s minutos de retraso. Comprueba que exista la tarea cron del servidor de abajo."
+
+#: includes/class-nhg-page.php:1009
+msgid "Run the server job every"
+msgstr "Ejecutar la tarea del servidor cada"
+
+#. translators: %s: number of minutes
+#: includes/class-nhg-page.php:1012
+#, php-format
+msgid "%s minutes"
+msgstr "%s minutos"
+
+#. translators: %s: number of hours
+#: includes/class-nhg-page.php:1012
+#, php-format
+msgid "%s hours"
+msgstr "%s horas"
+
+#: includes/class-nhg-page.php:1016
+msgid "5 minutes suits most sites and shops, 15 minutes is enough for a blog. Use 1 minute only if you need exact timing; more frequent runs only load the server."
+msgstr "5 minutos sirven para la mayoría de sitios y tiendas; 15 minutos bastan para un blog. Usa 1 minuto solo si necesitas una hora exacta; ejecutar con más frecuencia solo carga el servidor."
+
+#: includes/class-nhg-page.php:1016
+msgid "Longer intervals (hours) lower the server load the most, but scheduled posts, emails and WooCommerce jobs then run later (up to that interval)."
+msgstr "Los intervalos más largos (horas) reducen más la carga del servidor, pero las entradas programadas, correos y tareas de WooCommerce se ejecutan más tarde (hasta ese intervalo)."
+
+#: includes/class-nhg-page.php:1017
+msgid "Cron job for cPanel"
+msgstr "Tarea cron para cPanel"
+
+#: includes/class-nhg-page.php:1018
+msgid "In cPanel open “Cron Jobs” → “Add New Cron Job”. Enter the schedule (or choose the matching “Common Settings”), paste the command and save."
+msgstr "En cPanel abre «Cron Jobs» → «Add New Cron Job». Introduce la programación (o elige el «Common Settings» equivalente), pega el comando y guarda."
+
+#. translators: %s: PHP version such as 8.2
+#: includes/class-nhg-page.php:1019
+#, php-format
+msgid "Command (matches this site’s PHP %s)"
+msgstr "Comando (acorde con PHP %s de este sitio)"
+
+#: includes/class-nhg-page.php:1021
 msgid "Copy command only"
 msgstr "Copiar solo el comando"
 
+#: includes/class-nhg-page.php:1022
+msgid "This is the full line (schedule + command), ready for crontab. In the cPanel form, enter the schedule in the time fields and paste only the part after it into the Command field."
+msgstr "Esta es la línea completa (programación + comando), lista para crontab. En el formulario de cPanel, introduce la programación en los campos de tiempo y pega solo la parte posterior en el campo Command."
+
+#: includes/class-nhg-page.php:1024
+msgid "Other panels and alternative command"
+msgstr "Otros paneles y comando alternativo"
+
+#: includes/class-nhg-page.php:1030
+msgid "If wp-config.php cannot be changed automatically, add this line above “That’s all, stop editing!”:"
+msgstr "Si wp-config.php no se puede modificar automáticamente, añade esta línea encima de «That’s all, stop editing!»:"
+
+#: includes/class-nhg-page.php:1047
+msgid "Auto circuit breaker"
+msgstr "Cortacircuitos automático"
+
+#: includes/class-nhg-page.php:1047
+msgid "Some servers sometimes cannot reach external services and wait 5 to 15 seconds every time. With this option, a host that keeps failing or is slow in a row is skipped for a while without waiting."
+msgstr "A veces un servidor no puede acceder a servicios externos y espera de 5 a 15 segundos cada vez. Con esta opción, un host que falla o es lento varias veces seguidas se omite durante un tiempo sin esperar."
+
+#: includes/class-nhg-page.php:1050
+msgid "Enable"
+msgstr "Activar"
+
+#: includes/class-nhg-page.php:1050
+msgid "Off by default. License, payment, SMS and email services are never skipped."
+msgstr "Desactivado por defecto. Los servicios de licencia, pago, SMS y correo nunca se omiten."
+
+#: includes/class-nhg-page.php:1051
+msgid "How long a failing host is skipped (hours)"
+msgstr "Durante cuánto tiempo se omite un host defectuoso (horas)"
+
+#: includes/class-nhg-page.php:1052
+msgid "Consecutive failures before it activates"
+msgstr "Fallos consecutivos antes de activarse"
+
+#: includes/class-nhg-page.php:1053
+msgid "A response slower than this (seconds) also counts as a failure"
+msgstr "Una respuesta más lenta que esto (segundos) también cuenta como fallo"
+
+#: includes/class-nhg-page.php:1056
+msgid "Exempt hosts (one per line)"
+msgstr "Hosts exentos (uno por línea)"
+
+#: includes/class-nhg-page.php:1058
+msgid "These hosts (and their subdomains) are never skipped, even if they are slow or failing. You can also exempt hosts from the table beside this one."
+msgstr "Estos hosts (y sus subdominios) nunca se omiten, aunque sean lentos o fallen. También puedes eximir hosts desde la tabla de al lado."
+
+#: includes/class-nhg-page.php:1063
+msgid "Hosts being watched"
+msgstr "Hosts en observación"
+
+#: includes/class-nhg-page.php:1063
+msgid "Only failures recorded since this option was switched on are shown. After the skip period ends it tries once more; if the host is healthy it is removed from the list."
+msgstr "Solo se muestran los fallos registrados desde que se activó esta opción. Al terminar el periodo de omisión lo vuelve a intentar; si el host está sano, se quita de la lista."
+
+#: includes/class-nhg-page.php:1066
+msgid "No host has been recorded yet."
+msgstr "Aún no se ha registrado ningún host."
+
+#: includes/class-nhg-page.php:1069
+msgid "Host"
+msgstr "Host"
+
+#: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1084
+msgid "Times activated"
+msgstr "Veces activado"
+
+#: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1085
+msgid "Last error"
+msgstr "Último error"
+
+#: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1086 includes/class-nhg-page.php:1086
+msgid "Exempt from the breaker"
+msgstr "Exento del cortacircuitos"
+
+#. translators: %s: date and time
+#: includes/class-nhg-page.php:1078
+#, php-format
+msgid "Skipped until %s"
+msgstr "Omitido hasta %s"
+
+#: includes/class-nhg-page.php:1079
+msgid "Release"
+msgstr "Liberar"
+
+#. translators: %s: number of consecutive failures so far
+#: includes/class-nhg-page.php:1081
+#, php-format
+msgid "Counting (%s)"
+msgstr "Contando (%s)"
+
+#: includes/class-nhg-page.php:1081
+msgid "Waiting for next try"
+msgstr "Esperando el siguiente intento"
+
+#: includes/class-nhg-page.php:1091
+msgid "Release all (clear the list)"
+msgstr "Liberar todo (vaciar la lista)"
+
+#: includes/class-nhg-page.php:1101
+msgid "Direct PHP connections"
+msgstr "Conexiones PHP directas"
+
+#: includes/class-nhg-page.php:1102
+msgid "Connections that bypass the WordPress API and go through <code>file_get_contents('http…')</code> or <code>fopen</code> are also recorded in the same table and log (tag \"PHP-GET\"), and the blocking rules apply to them too."
+msgstr "Las conexiones que eluden la API de WordPress y pasan por <code>file_get_contents('http…')</code> o <code>fopen</code> también se registran en la misma tabla y registro (etiqueta «PHP-GET»), y las reglas de bloqueo también se les aplican."
+
+#: includes/class-nhg-page.php:1105
+msgid "Enable deep tracking"
+msgstr "Activar el seguimiento profundo"
+
+#: includes/class-nhg-page.php:1105
+msgid "Off by default. Try it on a test site first."
+msgstr "Desactivado por defecto. Pruébalo primero en un sitio de pruebas."
+
+#: includes/class-nhg-page.php:1106
+msgid "allow_url_fopen is disabled on this host; this section has no effect."
+msgstr "allow_url_fopen está desactivado en este host; esta sección no tiene efecto."
+
+#: includes/class-nhg-page.php:1107
+msgid "Limits: <code>curl_exec</code> and <code>fsockopen</code> cannot be intercepted live in plain PHP; the code scan finds them. If a plugin reads <code>$http_response_header</code> or <code>get_headers()</code>, it may not receive the header data while this option is on; if anything breaks, turn this switch off. Requests made by WordPress core itself (without a calling plugin) are left untouched."
+msgstr "Límites: <code>curl_exec</code> y <code>fsockopen</code> no se pueden interceptar en vivo en PHP puro; el análisis del código los encuentra. Si un plugin lee <code>$http_response_header</code> o <code>get_headers()</code>, puede que no reciba los datos de las cabeceras mientras esta opción esté activa; si algo falla, apaga este interruptor. Las peticiones del propio núcleo de WordPress (sin plugin que las llame) no se tocan."
+
+#: includes/class-nhg-page.php:1113
+msgid "mu-plugin loader"
+msgstr "Cargador mu-plugin"
+
+#: includes/class-nhg-page.php:1113
+msgid "Makes the plugin load before all the others so no connection escapes it."
+msgstr "Hace que el plugin se cargue antes que los demás para que no se escape ninguna conexión."
+
+#: includes/class-nhg-page.php:1116
+msgid "Load before other plugins (mu-plugin loader)"
+msgstr "Cargar antes que otros plugins (cargador mu-plugin)"
+
+#: includes/class-nhg-page.php:1116
+msgid "Creates one small file in wp-content/mu-plugins. Nothing is created outside the plugin folder until you turn this on and save."
+msgstr "Se crea un pequeño archivo en wp-content/mu-plugins. No se crea nada fuera de la carpeta del plugin hasta que lo actives y guardes."
+
+#: includes/class-nhg-page.php:1121
+msgid "Installed and active"
+msgstr "Instalado y activo"
+
+#: includes/class-nhg-page.php:1122
+msgid "Outdated"
+msgstr "Desactualizado"
+
+#: includes/class-nhg-page.php:1123
+msgid "The mu-plugins folder is not writable"
+msgstr "La carpeta mu-plugins no tiene permiso de escritura"
+
+#: includes/class-nhg-page.php:1128
+msgid "Install / repair again"
+msgstr "Instalar / reparar de nuevo"
+
+#: includes/class-nhg-page.php:1138
+msgid "Plugin code scan"
+msgstr "Análisis del código de los plugins"
+
+#: includes/class-nhg-page.php:1139
+msgid "Reads the PHP files of all plugins and themes and lists where <code>curl</code>, <code>fsockopen</code> or <code>file_get_contents('http…')</code> is written directly. It does not run or block anything; it only tells you which plugin has the “ability to connect silently”."
+msgstr "Lee los archivos PHP de todos los plugins y temas y enumera dónde está escrito directamente <code>curl</code>, <code>fsockopen</code> o <code>file_get_contents('http…')</code>. No ejecuta ni bloquea nada; solo te dice qué plugin tiene la «capacidad de conectarse en silencio»."
+
+#: includes/class-nhg-page.php:1153
+msgid "Scan plugin code"
+msgstr "Analizar el código de los plugins"
+
+#. translators: 1: date and time, 2: number of files
+#: includes/class-nhg-page.php:1154
+#, php-format
+msgid "Last scan: %1$s, %2$s files"
+msgstr "Último análisis: %1$s, %2$s archivos"
+
+#: includes/class-nhg-page.php:1157
+msgid "Nothing found."
+msgstr "No se encontró nada."
+
+#. translators: %s: number of places in the code
+#: includes/class-nhg-page.php:1169
+#, php-format
+msgid "Own code: %s"
+msgstr "Código propio: %s"
+
+#. translators: %s: number of places in the code
+#: includes/class-nhg-page.php:1170
+#, php-format
+msgid "Libraries: %s"
+msgstr "Bibliotecas: %s"
+
+#: includes/class-nhg-page.php:1174
+msgid "File"
+msgstr "Archivo"
+
+#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1182
+msgid "Line"
+msgstr "Línea"
+
+#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1183
+msgid "Site / fixed IP inside the file"
+msgstr "Sitio / IP fija dentro del archivo"
+
+#: includes/class-nhg-page.php:1180
+msgid "Library"
+msgstr "Biblioteca"
+
+#: includes/class-nhg-page.php:1183
+msgid "No fixed address — the destination comes from settings or input at run time"
+msgstr "Sin dirección fija — el destino viene de los ajustes o de la entrada en tiempo de ejecución"
+
+#: includes/class-nhg-page.php:1190
+msgid "A high count inside libraries is usually harmless. False positives are possible too (for example curl for a local address); to be sure, look for that plugin in the connections table."
+msgstr "Un número alto dentro de bibliotecas suele ser inofensivo. También son posibles los falsos positivos (por ejemplo curl para una dirección local); para estar seguro, busca ese plugin en la tabla de conexiones."
+
+#: includes/class-nhg-page.php:1205
+msgid "✓ Settings saved."
+msgstr "✓ Ajustes guardados."
+
+#: includes/class-nhg-page.php:1206
+msgid "✓ Connection report and log file cleared."
+msgstr "✓ Se borraron el informe de conexiones y el archivo de registro."
+
+#: includes/class-nhg-page.php:1207
+msgid "✓ The stored license answers were removed."
+msgstr "✓ Se han eliminado las respuestas de licencia guardadas."
+
+#: includes/class-nhg-page.php:1208
+msgid "✓ Skipped hosts were released."
+msgstr "✓ Se han liberado los servidores omitidos."
+
+#: includes/class-nhg-page.php:1216
+msgid "✓ The new blocks are on trial. If you do not keep them, they open again by themselves."
+msgstr "✓ Los bloqueos nuevos están a prueba. Si no los mantienes, se abren solos."
+
+#: includes/class-nhg-page.php:1217
+msgid "✓ The block stays."
+msgstr "✓ El bloqueo se mantiene."
+
+#: includes/class-nhg-page.php:1218
+msgid "✓ The connection is open."
+msgstr "✓ La conexión está abierta."
+
+#: includes/class-nhg-page.php:1226
+msgid "Payment, SMS and email services always keep their own time, so they got no limit."
+msgstr "Los servicios de pago, SMS y correo conservan siempre su propio tiempo, por eso no recibieron ningún límite."
+
+#: includes/class-nhg-page.php:1230
+msgid "The scan is not finished yet. Press “Scan plugin code” again to continue."
+msgstr "El análisis aún no ha terminado. Pulsa otra vez «Analizar el código de los plugins» para continuar."
+
+#: includes/class-nhg-page.php:1232
+msgid "✓ Plugin code scan completed."
+msgstr "✓ Análisis del código de los plugins completado."
+
+#: includes/class-nhg-page.php:1236
+msgid "✓ Loader installed."
+msgstr "✓ Cargador instalado."
+
+#: includes/class-nhg-page.php:1238
+msgid "✕ Loader installation failed (the mu-plugins folder is not writable)."
+msgstr "✕ Falló la instalación del cargador (la carpeta mu-plugins no tiene permiso de escritura)."
+
+#: includes/class-nhg-page.php:1245
+msgid ".htaccess is up to date (a backup was saved)."
+msgstr ".htaccess está actualizado (se guardó una copia de seguridad)."
+
+#: includes/class-nhg-page.php:1248
+msgid "The .htaccess block was removed."
+msgstr "Se eliminó el bloque de .htaccess."
+
+#: includes/class-nhg-page.php:1251
+msgid "404.html was regenerated."
+msgstr "Se regeneró 404.html."
+
+#: includes/class-nhg-page.php:1254
+msgid "This server uses Nginx, which does not use .htaccess. Use the Nginx snippet below."
+msgstr "Este servidor usa Nginx, que no usa .htaccess. Usa el fragmento de Nginx de abajo."
+
+#: includes/class-nhg-page.php:1257
+msgid "Enable Fast 404 and save first."
+msgstr "Activa primero «404 rápido» y guarda."
+
+#: includes/class-nhg-page.php:1260
+msgid "Could not write 404.html — download it and upload it to the site root."
+msgstr "No se pudo escribir 404.html — descárgalo y súbelo a la raíz del sitio."
+
+#: includes/class-nhg-page.php:1263
+msgid "The site returned a server error after the change, so .htaccess was restored and Fast 404 was switched off."
+msgstr "El sitio devolvió un error de servidor tras el cambio, así que se restauró .htaccess y se desactivó el 404 rápido."
+
+#: includes/class-nhg-page.php:1266
+msgid "Could not write .htaccess — download the snippet below and add it yourself."
+msgstr "No se pudo escribir .htaccess — descarga el fragmento de abajo y añádelo tú mismo."
+
+#: includes/class-nhg-page.php:1274
+msgid "DISABLE_WP_CRON is already defined in wp-config.php by you, so it was left untouched."
+msgstr "DISABLE_WP_CRON ya está definido por ti en wp-config.php, así que se dejó intacto."
+
+#: includes/class-nhg-page.php:1277
+msgid "The site returned a server error after the change, so wp-config.php was restored."
+msgstr "El sitio devolvió un error del servidor tras el cambio, así que se restauró wp-config.php."
+
+#: includes/class-nhg-page.php:1280
+msgid "Could not find the right place in wp-config.php — add the line shown in the cron card yourself."
+msgstr "No se encontró el lugar adecuado en wp-config.php: añade tú mismo la línea que se muestra en la tarjeta de cron."
+
+#: includes/class-nhg-page.php:1283
+msgid "wp-config.php could not be changed automatically — add the line shown in the cron card yourself."
+msgstr "No se pudo modificar wp-config.php automáticamente: añade tú mismo la línea que se muestra en la tarjeta de cron."
+
+#. translators: %s: number of blocks
+#: includes/class-nhg-page.php:1295
+#, php-format
+msgid "Trials that have ended: %s. These connections are open again."
+msgstr "Pruebas terminadas: %s. Estas conexiones están abiertas de nuevo."
+
+#: includes/class-nhg-page.php:1295
+msgid "Decide"
+msgstr "Decidir"
+
+#: includes/class-nhg-page.php:1346
+msgid "Copy"
+msgstr "Copiar"
+
+#. translators: %s: number of milliseconds
+#: includes/class-nhg-page.php:1390
+#, php-format
+msgid "%s ms"
+msgstr "%s ms"
+
+#. translators: %s: number of minutes
+#: includes/class-nhg-page.php:1394
+#, php-format
+msgid "%s min"
+msgstr "%s min"
+
+#. translators: %s: number of hours
+#: includes/class-nhg-page.php:1396
+#, php-format
+msgid "%s h"
+msgstr "%s h"
+
+#. translators: %s: theme name
+#: includes/class-nhg-page.php:1429
+#, php-format
+msgid "Theme: %s"
+msgstr "Tema: %s"
+
+#: includes/class-nhg-page.php:1438
+msgid "WordPress core"
+msgstr "Núcleo de WordPress"
+
+#: includes/class-nhg-report.php:540
+msgid "NIVA Guard — connection report"
+msgstr "NIVA Guard — informe de conexiones"
+
+#. translators: 1: site URL, 2: date and time, 3: plugin version
+#: includes/class-nhg-report.php:541
+#, php-format
+msgid "Site: %1$s | Date: %2$s UTC | Version: %3$s"
+msgstr "Sitio: %1$s | Fecha: %2$s UTC | Versión: %3$s"
+
+#: includes/class-nhg-report.php:544
+msgid "No connection has been recorded yet."
+msgstr "Todavía no se ha registrado ninguna conexión."
+
+#. translators: 1: number of connections, 2: number of addresses, 3: total wait in seconds, 4: errors
+#: includes/class-nhg-report.php:549
+#, php-format
+msgid "Connections: %1$d | Addresses: %2$d | Total wait: %3$.1f s | Errors / no response: %4$d"
+msgstr "Conexiones: %1$d | Direcciones: %2$d | Espera total: %3$.1f s | Errores / sin respuesta: %4$d"
+
+#. translators: 1: seconds visitors waited, 2: seconds in the dashboard, 3: seconds in background tasks
+#: includes/class-nhg-report.php:550
+#, php-format
+msgid "Who waited: visitors %1$.1f s | dashboard %2$.1f s | background %3$.1f s"
+msgstr "Quién esperó: visitantes %1$.1f s | escritorio %2$.1f s | segundo plano %3$.1f s"
+
+#. translators: 1: number of connections, 2: estimated seconds
+#: includes/class-nhg-report.php:551
+#, php-format
+msgid "Avoided connections: %1$d | Time saved (estimate): %2$.1f s"
+msgstr "Conexiones evitadas: %1$d | Tiempo ahorrado (estimación): %2$.1f s"
+
+#: includes/class-nhg-report.php:553
+msgid "— By plugin (total wait time):"
+msgstr "— Por plugin (tiempo total de espera):"
+
+#: includes/class-nhg-report.php:560
+msgid "— Slowest addresses:"
+msgstr "— Direcciones más lentas:"
+
+#. translators: 1: address, 2: number of requests, 3: total seconds, 4: longest seconds, 5: errors, 6: plugin
+#: includes/class-nhg-report.php:563
+#, php-format
+msgid "  %1$-60s  %2$d times  total %3$.1fs  max %4$.1fs  errors:%5$d  [%6$s]"
+msgstr "  %1$-60s  %2$d veces  total %3$.1fs  máx. %4$.1fs  errores:%5$d  [%6$s]"
+
+#: includes/class-nhg-rules.php:135 includes/class-nhg-rules.php:136
+msgid "Persian WooCommerce SMS"
+msgstr "SMS del WooCommerce persa"
+
+#: includes/class-nhg-rules.php:135
+msgid "Notices and ads (pwsms.json / pwsms.hash)"
+msgstr "Avisos y anuncios (pwsms.json / pwsms.hash)"
+
+#: includes/class-nhg-rules.php:136
+msgid "Notice signature"
+msgstr "Firma de los avisos"
+
+#: includes/class-nhg-rules.php:137
+msgid "Persian WooCommerce"
+msgstr "WooCommerce persa"
+
+#: includes/class-nhg-rules.php:137
+msgid "News feed on the dashboard"
+msgstr "Feed de noticias del escritorio"
+
+#: includes/class-nhg-rules.php:138
+msgid "Digits (Mersa Web)"
+msgstr "Digits (Mersa Web)"
+
+#: includes/class-nhg-rules.php:138
+msgid "Advertising panel (ads-api)"
+msgstr "Panel de anuncios (ads-api)"
+
+#: includes/class-nhg-rules.php:139
+msgid "RTL (RTL-CareUnit)"
+msgstr "RTL (RTL-CareUnit)"
+
+#: includes/class-nhg-rules.php:139
+msgid "Notices and ads"
+msgstr "Avisos y anuncios"
+
+#: includes/class-nhg-rules.php:140 includes/class-nhg-rules.php:141 includes/class-nhg-rules.php:142 includes/class-nhg-rules.php:143
+msgid "Mahdis Web theme"
+msgstr "Tema Mahdis Web"
+
+#: includes/class-nhg-rules.php:140
+msgid "License verification (every few seconds)"
+msgstr "Verificación de licencia (cada pocos segundos)"
+
+#: includes/class-nhg-rules.php:141
+msgid "Product authorization"
+msgstr "Autorización del producto"
+
+#: includes/class-nhg-rules.php:142
+msgid "News feed"
+msgstr "Feed de noticias"
+
+#: includes/class-nhg-rules.php:143
+msgid "Version notice (notifier.xml)"
+msgstr "Aviso de versión (notifier.xml)"
+
+#: includes/class-nhg-rules.php:144 includes/class-nhg-rules.php:145 includes/class-nhg-rules.php:146
+msgid "Buy with Digikala"
+msgstr "Comprar con Digikala"
+
+#: includes/class-nhg-rules.php:144
+msgid "Notices (notifications.json)"
+msgstr "Avisos (notifications.json)"
+
+#: includes/class-nhg-rules.php:145
+msgid "Version check (metadata.json)"
+msgstr "Comprobación de versión (metadata.json)"
+
+#: includes/class-nhg-rules.php:146
+msgid "Order registration and tracking (plugin function)"
+msgstr "Registro y seguimiento de pedidos (función del plugin)"
+
+#: includes/class-nhg-rules.php:147 includes/class-nhg-rules.php:153 includes/class-nhg-rules.php:154 includes/class-nhg-rules.php:155 includes/class-nhg-rules.php:156 includes/class-nhg-rules.php:167 includes/class-nhg-rules.php:168
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: includes/class-nhg-rules.php:147
+msgid "Promotional offers and suggested extensions (promotions / obw-free-extensions)"
+msgstr "Ofertas promocionales y extensiones sugeridas (promotions / obw-free-extensions)"
+
+#: includes/class-nhg-rules.php:148 includes/class-nhg-rules.php:149 includes/class-nhg-rules.php:150 includes/class-nhg-rules.php:151 includes/class-nhg-rules.php:152
+msgid "Jetpack / WordPress.com"
+msgstr "Jetpack / WordPress.com"
+
+#: includes/class-nhg-rules.php:148
+msgid "Connection to WordPress.com (public-api): account check, suggestions, payments"
+msgstr "Conexión con WordPress.com (public-api): comprobación de cuenta, sugerencias, pagos"
+
+#: includes/class-nhg-rules.php:149
+msgid "Jetpack server communication (jetpack.wordpress.com)"
+msgstr "Comunicación con el servidor de Jetpack (jetpack.wordpress.com)"
+
+#: includes/class-nhg-rules.php:150
+msgid "The jetpack.com site — product recommendations and ads"
+msgstr "El sitio jetpack.com — recomendaciones y anuncios de productos"
+
+#: includes/class-nhg-rules.php:151
+msgid "Visit statistics (stats.wp.com)"
+msgstr "Estadísticas de visitas (stats.wp.com)"
+
+#: includes/class-nhg-rules.php:152
+msgid "Tracking pixel (pixel.wp.com)"
+msgstr "Píxel de seguimiento (pixel.wp.com)"
+
+#: includes/class-nhg-rules.php:153
+msgid "WooPayments ads (incentives) — the “Set up WooPayments” banner; unrelated to your own payment gateways"
+msgstr "Anuncios de WooPayments (incentives) — el banner «Configura WooPayments»; no tiene relación con tus propias pasarelas de pago"
+
+#: includes/class-nhg-rules.php:154
+msgid "Sending usage statistics to WooCommerce (usage tracking), about half a second"
+msgstr "Envío de estadísticas de uso a WooCommerce (usage tracking), aproximadamente medio segundo"
+
+#: includes/class-nhg-rules.php:155
+msgid "PayPal (webscr): IPN validation and connecting to PayPal — can wait up to 15 seconds from servers that cannot reach PayPal"
+msgstr "PayPal (webscr): validación IPN y conexión con PayPal — puede esperar hasta 15 segundos en servidores que no alcanzan PayPal"
+
+#: includes/class-nhg-rules.php:156
+msgid "Product key check for WooCommerce.com products (product-key-api)"
+msgstr "Comprobación de la clave de producto de WooCommerce.com (product-key-api)"
+
+#: includes/class-nhg-rules.php:157 includes/class-nhg-rules.php:158 includes/class-nhg-rules.php:159 includes/class-nhg-rules.php:160
+msgid "WordPress — version and plugin updates"
+msgstr "WordPress — actualizaciones de versión y plugins"
+
+#: includes/class-nhg-rules.php:157
+msgid "WordPress version check from api.wordpress.org (“System status” page; up to 10 seconds on slow hosts)"
+msgstr "Comprobación de la versión de WordPress desde api.wordpress.org (página «Estado del sistema»; hasta 10 segundos en hostings lentos)"
+
+#: includes/class-nhg-rules.php:158
+msgid "Theme information from api.wordpress.org (“System status” page)"
+msgstr "Información del tema desde api.wordpress.org (página «Estado del sistema»)"
+
+#: includes/class-nhg-rules.php:159
+msgid "Plugin update check from api.wordpress.org (security plugins can repeat it several times per page)"
+msgstr "Comprobación de actualizaciones de plugins en api.wordpress.org (los plugins de seguridad pueden repetirla varias veces por página)"
+
+#: includes/class-nhg-rules.php:160
+msgid "Theme update check from api.wordpress.org"
+msgstr "Comprobación de actualizaciones de temas en api.wordpress.org"
+
+#: includes/class-nhg-rules.php:161 includes/class-nhg-rules.php:162 includes/class-nhg-rules.php:163
+msgid "LiteSpeed Cache"
+msgstr "LiteSpeed Cache"
+
+#: includes/class-nhg-rules.php:161
+msgid "QUIC.cloud news and notices (wpapi.quic.cloud/news)"
+msgstr "Noticias y avisos de QUIC.cloud (wpapi.quic.cloud/news)"
+
+#: includes/class-nhg-rules.php:162
+msgid "QUIC.cloud version check (ver_check)"
+msgstr "Comprobación de versión de QUIC.cloud (ver_check)"
+
+#: includes/class-nhg-rules.php:163
+msgid "QUIC.cloud dashboard (api.quic.cloud/d/dash): statistics and cloud service suggestions"
+msgstr "Escritorio de QUIC.cloud (api.quic.cloud/d/dash): estadísticas y sugerencias de servicios en la nube"
+
+#: includes/class-nhg-rules.php:164 includes/class-nhg-rules.php:165 includes/class-nhg-rules.php:178
+msgid "Better WP Security (Solid Security)"
+msgstr "Better WP Security (Solid Security)"
+
+#: includes/class-nhg-rules.php:164
+msgid "solidwp.com news and promotional posts (dashboard widget and notice), up to 10 seconds"
+msgstr "Noticias y publicaciones promocionales de solidwp.com (widget y aviso del escritorio), hasta 10 segundos"
+
+#: includes/class-nhg-rules.php:165
+msgid "File-change check: downloads the official file checksums of every plugin from wordpress.org (one request per plugin)"
+msgstr "Control de cambios en archivos: descarga de wordpress.org las sumas de verificación oficiales de cada plugin (una petición por plugin)"
+
+#: includes/class-nhg-rules.php:166
+msgid "Rank Math SEO"
+msgstr "Rank Math SEO"
+
+#: includes/class-nhg-rules.php:166
+msgid "rankmath.com blog news and posts (news widget and dashboard ad)"
+msgstr "Noticias y entradas del blog de rankmath.com (widget de noticias y anuncio del escritorio)"
+
+#: includes/class-nhg-rules.php:167
+msgid "Reading the readme from the WordPress svn (up to 10 seconds)"
+msgstr "Lectura del readme desde el svn de WordPress (hasta 10 segundos)"
+
+#: includes/class-nhg-rules.php:168
+msgid "Plugin version check"
+msgstr "Comprobación de versión de plugins"
+
+#: includes/class-nhg-rules.php:169 includes/class-nhg-rules.php:170
+msgid "Elementor"
+msgstr "Elementor"
+
+#: includes/class-nhg-rules.php:169
+msgid "Editor ads and notices: upgrade to Pro (free-to-pro-upsell), notifications and promotions — when the editor opens"
+msgstr "Anuncios y avisos del editor: actualizar a Pro (free-to-pro-upsell), notificaciones y promociones — al abrir el editor"
+
+#: includes/class-nhg-rules.php:170
+msgid "my.elementor.com connections (news, library, suggested plugins, and the license of Elementor Pro)"
+msgstr "Conexiones de my.elementor.com (noticias, biblioteca, plugins sugeridos y la licencia de Elementor Pro)"
+
+#: includes/class-nhg-rules.php:171 includes/class-nhg-rules.php:172
+msgid "WP Rocket"
+msgstr "WP Rocket"
+
+#: includes/class-nhg-rules.php:171
+msgid "Remove Unused CSS jobs sent to WP Rocket's own service (saas.wp-rocket.me)"
+msgstr "Tareas de «Eliminar CSS sin usar» enviadas al servicio propio de WP Rocket (saas.wp-rocket.me)"
+
+#: includes/class-nhg-rules.php:172
+msgid "Remove Unused CSS jobs sent to a third-party server (saas.gpltimes.com) instead of WP Rocket's own — your page addresses and CSS leave the site"
+msgstr "Tareas de «Eliminar CSS sin usar» enviadas a un servidor de terceros (saas.gpltimes.com) en lugar del de WP Rocket — las direcciones de tus páginas y el CSS salen del sitio"
+
+#: includes/class-nhg-rules.php:173 includes/class-nhg-rules.php:174 includes/class-nhg-rules.php:175 includes/class-nhg-rules.php:176 includes/class-nhg-rules.php:184 includes/class-nhg-rules.php:185 includes/class-nhg-rules.php:186
+msgid "Yoast"
+msgstr "Yoast"
+
+#: includes/class-nhg-rules.php:173
+msgid "Yoast SEO (free) translation packages (translationspress)"
+msgstr "Paquetes de traducción de Yoast SEO (gratuito) (translationspress)"
+
+#: includes/class-nhg-rules.php:174
+msgid "Yoast SEO Premium translation packages (translationspress)"
+msgstr "Paquetes de traducción de Yoast SEO Premium (translationspress)"
+
+#: includes/class-nhg-rules.php:175
+msgid "Yoast WooCommerce SEO translation packages (translationspress)"
+msgstr "Paquetes de traducción de Yoast WooCommerce SEO (translationspress)"
+
+#: includes/class-nhg-rules.php:176
+msgid "All Yoast translation packages in one (including News, Local, Video and others)"
+msgstr "Todos los paquetes de traducción de Yoast juntos (incluidos News, Local, Video y otros)"
+
+#: includes/class-nhg-rules.php:177
+msgid "VIP Theme"
+msgstr "VIP Theme"
+
+#: includes/class-nhg-rules.php:177
+msgid "vip-themes.com — a third-party server"
+msgstr "vip-themes.com — un servidor de terceros"
+
+#: includes/class-nhg-rules.php:178
+msgid "Visitor IP check (ipcheck) — also runs on site pages and can wait up to 10 seconds"
+msgstr "Comprobación de la IP del visitante (ipcheck) — también se ejecuta en las páginas del sitio y puede esperar hasta 10 segundos"
+
+#: includes/class-nhg-rules.php:179
+msgid "WPForms"
+msgstr "WPForms"
+
+#: includes/class-nhg-rules.php:179
+msgid "Add-ons list (addons) — up to 10 seconds"
+msgstr "Lista de complementos (addons) — hasta 10 segundos"
+
+#: includes/class-nhg-rules.php:180
+msgid "WP Mail SMTP"
+msgstr "WP Mail SMTP"
+
+#: includes/class-nhg-rules.php:180
+msgid "Notices (feeds/notifications)"
+msgstr "Avisos (feeds/notifications)"
+
+#: includes/class-nhg-rules.php:181 includes/class-nhg-rules.php:182
+msgid "ParsiDate"
+msgstr "ParsiDate"
+
+#: includes/class-nhg-rules.php:181
+msgid "Remote content list (sponsors.json from GitHub)"
+msgstr "Lista de contenido remoto (sponsors.json desde GitHub)"
+
+#: includes/class-nhg-rules.php:182
+msgid "News feed (wp-parsi.com)"
+msgstr "Feed de noticias (wp-parsi.com)"
+
+#: includes/class-nhg-rules.php:183
+msgid "Advanced Shipping (Ace Plugins)"
+msgstr "Advanced Shipping (Ace Plugins)"
+
+#: includes/class-nhg-rules.php:183
+msgid "Advertising page aceplugins.com"
+msgstr "Página publicitaria aceplugins.com"
+
+#: includes/class-nhg-rules.php:184
+msgid "IndexNow — notifying search engines about page changes (up to 10 seconds)"
+msgstr "IndexNow — avisar a los buscadores de cambios en las páginas (hasta 10 segundos)"
+
+#: includes/class-nhg-rules.php:185
+msgid "my.yoast.com — site information"
+msgstr "my.yoast.com — información del sitio"
+
+#: includes/class-nhg-rules.php:186
+msgid "tracking.yoast.com — usage statistics sent about once a week (can wait several seconds)"
+msgstr "tracking.yoast.com — estadísticas de uso enviadas más o menos una vez por semana (puede esperar varios segundos)"
+
+#: includes/class-nhg-rules.php:187 includes/class-nhg-rules.php:188
+msgid "Yoast ← Wincher"
+msgstr "Yoast ← Wincher"
+
+#: includes/class-nhg-rules.php:187
+msgid "Upgrade campaign (upgrade-campaign) — advertising; up to 10 seconds"
+msgstr "Campaña de mejora (upgrade-campaign) — publicidad; hasta 10 segundos"
+
+#: includes/class-nhg-rules.php:188
+msgid "The entire Wincher connection (keyword tracking: account and connect/token) — up to 10 seconds; block it if you do not use Wincher"
+msgstr "Toda la conexión de Wincher (seguimiento de palabras clave: account y connect/token) — hasta 10 segundos; bloquéala si no usas Wincher"
+
+#: includes/class-nhg-rules.php:189
+msgid "Code Snippets"
+msgstr "Code Snippets"
+
+#: includes/class-nhg-rules.php:189
+msgid "Welcome page and ad (cs_welcome.json)"
+msgstr "Página de bienvenida y anuncio (cs_welcome.json)"
+
+#: includes/class-nhg-rules.php:190
+msgid "Emalls"
+msgstr "Emalls"
+
+#: includes/class-nhg-rules.php:190
+msgid "Emalls product extraction service (plugin function)"
+msgstr "Servicio de extracción de productos de Emalls (función del plugin)"
+
+#: includes/class-nhg-rules.php:191
+msgid "Niva plugins"
+msgstr "Plugins de Niva"
+
+#: includes/class-nhg-rules.php:191
+msgid "Niva license server (validate)"
+msgstr "Servidor de licencias de Niva (validate)"
+
+#: includes/class-nhg-rules.php:192
+msgid "SMS"
+msgstr "SMS"
+
+#: includes/class-nhg-rules.php:192
+msgid "payamak-panel SMS gateway"
+msgstr "Pasarela SMS payamak-panel"
+
+#: includes/class-nhg-rules.php:193
+msgid "Torob"
+msgstr "Torob"
+
+#: includes/class-nhg-rules.php:193
+msgid "Price update webhook (Torob)"
+msgstr "Webhook de actualización de precios (Torob)"
+
+#: includes/class-nhg-rules.php:290
+msgid "Ad"
+msgstr "Anuncio"
+
+#: includes/class-nhg-rules.php:291
+msgid "Notice / news"
+msgstr "Aviso / noticias"
+
+#: includes/class-nhg-rules.php:292
+msgid "License"
+msgstr "Licencia"
+
+#: includes/class-nhg-rules.php:293
+msgid "Version check"
+msgstr "Comprobación de versión"
+
+#: includes/class-nhg-rules.php:294
+msgid "Payment / SMS"
+msgstr "Pago / SMS"
+
+#: includes/class-nhg-rules.php:295
+msgid "Plugin function"
+msgstr "Función del plugin"
+
+#: includes/class-nhg-rules.php:296
+msgid "Third party"
+msgstr "Terceros"
+
+#. translators: %s: folder path
+#: includes/class-nhg-setup.php:76
+#, php-format
+msgid "The mu-plugins folder could not be created: %s"
+msgstr "No se pudo crear la carpeta mu-plugins: %s"
+
+#: includes/class-nhg-setup.php:80
+msgid "The mu-plugins folder is not writable; the plugin works normally but loads later than the others."
+msgstr "La carpeta mu-plugins no tiene permiso de escritura; el plugin funciona con normalidad pero se carga después que los demás."
+
+#: includes/class-nhg-setup.php:84
+msgid "Writing the loader file failed."
+msgstr "Falló la escritura del archivo del cargador."
+
+#. translators: %s: file path
+#: includes/class-nhg-setup.php:87
+#, php-format
+msgid "Loader installed: %s"
+msgstr "Cargador instalado: %s"
+
+#. Description of the plugin
+#: niva-guard.php
+msgid "Control the outgoing connections of plugins and themes: log every connection with its timing (txt file and report), block ads, notices and news feeds, cache license responses (without cutting them off), limit how long a slow server may keep your site waiting, take chosen plugins offline, remove promotional dashboard widgets and notices, and skip failing hosts automatically. Every item has its own switch and setup is automatic on every new site."
+msgstr "Controla las conexiones salientes de plugins y temas: registra cada conexión con su tiempo (archivo txt e informe), bloquea anuncios, avisos y feeds de noticias, guarda en caché las respuestas de licencia (sin cortarlas), limita cuánto puede hacer esperar a tu sitio un servidor lento, pon plugins elegidos sin conexión, elimina los widgets y avisos promocionales del escritorio y omite automáticamente los hosts que fallan. Cada elemento tiene su propio interruptor y la instalación es automática en cada sitio nuevo."

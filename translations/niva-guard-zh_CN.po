@@ -1,1061 +1,1982 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: NIVA Guard 2.6.0\n"
+"Project-Id-Version: NIVA Guard 2.7.0\n"
 "Report-Msgid-Bugs-To: https://www.nivahost.net\n"
-"Language: zh_CN\n"
+"POT-Creation-Date: 2026-12-25T00:00:00+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: niva-guard\n"
 
-msgid "You do not have permission to do this."
-msgstr "您没有执行此操作的权限。"
-
-msgid "Installed and active"
-msgstr "已安装并启用"
-
-msgid "Not installed"
-msgstr "未安装"
-
-msgid "Outdated"
-msgstr "已过期"
-
-msgid "The mu-plugins folder is not writable"
-msgstr "mu-plugins 文件夹不可写"
-
-msgid "Active"
-msgstr "已启用"
-
-msgid "Inactive"
-msgstr "未启用"
-
-msgid "See which plugin and theme connects where, how much of your site's time it takes, and block every ad with one switch. Cache licenses without cutting them off."
-msgstr "查看哪个插件和主题连接到哪里、占用了站点多少时间，并用一个开关屏蔽所有广告。缓存许可证而不切断它们。"
-
-msgid "Connections recorded"
-msgstr "已记录的连接"
-
-msgid "Total wait"
-msgstr "总等待时间"
-
-msgid "Blocked"
-msgstr "已拦截"
-
-msgid "From cache"
-msgstr "来自缓存"
-
-msgid "✓ Settings saved."
-msgstr "✓ 设置已保存。"
-
-msgid "✓ Connection report and log file cleared."
-msgstr "✓ 连接报告和日志文件已清除。"
-
-msgid "✓ The list of skipped hosts was released."
-msgstr "✓ 已释放被跳过的主机列表。"
-
-msgid "✓ Plugin code scan completed."
-msgstr "✓ 插件代码扫描完成。"
-
-msgid "✓ Loader installed."
-msgstr "✓ 加载器已安装。"
-
-msgid "✕ Loader installation failed (the mu-plugins folder is not writable)."
-msgstr "✕ 加载器安装失败（mu-plugins 文件夹不可写）。"
-
-msgid "Overview"
-msgstr "概览"
-
-msgid "Known connections"
-msgstr "已知连接"
-
-msgid "Seen on your site"
-msgstr "您站点上发现的"
-
-msgid "Take a plugin offline"
-msgstr "让插件离线"
-
-msgid "Dashboard"
-msgstr "仪表盘"
-
-msgid "Auto circuit breaker"
-msgstr "自动熔断器"
-
-msgid "Deep tracking"
-msgstr "深度追踪"
-
-msgid "Manual"
-msgstr "手动"
-
-msgid "General status"
-msgstr "总体状态"
-
-msgid "The master switch turns all blocking and modules on or off at once."
-msgstr "总开关可一次性开启或关闭所有拦截和模块。"
-
-msgid "Plugin enabled"
-msgstr "插件已启用"
-
-msgid "Off = no connection is touched."
-msgstr "关闭 = 不触碰任何连接。"
-
-msgid "Log connections"
-msgstr "记录连接"
-
-msgid "A timed report, in a txt file and in the database."
-msgstr "带时间的报告，保存在 txt 文件和数据库中。"
-
-msgid "License response cache time"
-msgstr "许可证响应缓存时间"
-
-msgid "Less"
-msgstr "减少"
-
-msgid "hours"
-msgstr "小时"
-
-msgid "Cache time in hours"
-msgstr "缓存时间（小时）"
-
-msgid "More"
-msgstr "增加"
-
-msgid "Preset values"
-msgstr "预设值"
-
-msgid "1 hour"
-msgstr "1 小时"
-
-msgid "6 hours"
-msgstr "6 小时"
-
-msgid "12 hours"
-msgstr "12 小时"
-
-msgid "1 day"
-msgstr "1 天"
-
-msgid "3 days"
-msgstr "3 天"
-
-msgid "A successful license response is kept for this long so the server is not contacted every time."
-msgstr "成功的许可证响应会保存这么长时间，避免每次都联系服务器。"
-
-msgid "Automatic setup and log file"
-msgstr "自动安装和日志文件"
-
-msgid "It is created automatically on every new site."
-msgstr "在每个新站点上自动创建。"
-
-msgid "mu-plugin loader"
-msgstr "mu-plugin 加载器"
-
-msgid "Install / repair again"
-msgstr "重新安装 / 修复"
-
-msgid "Makes the plugin load before all the others so no connection escapes it."
-msgstr "让插件先于其他插件加载，确保没有连接漏网。"
-
-msgid "txt log file"
-msgstr "txt 日志文件"
-
-msgid "Download txt"
-msgstr "下载 txt"
-
-msgid "Download summary report"
-msgstr "下载摘要报告"
-
-msgid "It is created with the first connection"
-msgstr "首次连接时创建"
-
-msgid "Report from the txt file"
-msgstr "来自 txt 文件的报告"
-
-msgid "The slowest connections; you can copy this report and send it."
-msgstr "最慢的连接；您可以复制此报告并发送。"
-
-msgid "Address"
-msgstr "地址"
-
-msgid "Plugin / theme"
-msgstr "插件 / 主题"
-
-msgid "Count"
-msgstr "次数"
-
-msgid "Impact"
-msgstr "影响"
-
-msgid "Maximum"
-msgstr "最大值"
-
-msgid "Report text"
-msgstr "报告文本"
-
-msgid "Copy"
-msgstr "复制"
-
-msgid "The log file exists but no slow connection (over half a second) has been recorded yet."
-msgstr "日志文件存在，但尚未记录到慢连接（超过半秒）。"
-
-msgid "There is no report yet. Work with the site and the dashboard for a few minutes and check again."
-msgstr "目前还没有报告。请先使用站点和仪表盘几分钟，然后再查看。"
-
-msgid "“Block” closes the connection completely. “Cache” is for licenses: the same valid response is kept for a few hours and the license is not cut off."
-msgstr "“拦截”会完全关闭连接。“缓存”用于许可证：同一个有效响应会保存几个小时，许可证不会被切断。"
-
-msgid "Select recommended (ads and notices)"
-msgstr "选择推荐项（广告和通知）"
-
-msgid "Clear all"
-msgstr "全部取消"
-
-msgid "All"
-msgstr "全部"
-
-msgid "Search: plugin, domain or description…"
-msgstr "搜索：插件、域名或说明…"
-
-msgid "Seen only"
-msgstr "仅已发现的"
-
-msgid "Description and address"
-msgstr "说明和地址"
-
-msgid "Type"
-msgstr "类型"
-
-msgid "Impact on speed"
-msgstr "对速度的影响"
-
-msgid "Block"
-msgstr "拦截"
-
-msgid "Cache"
-msgstr "缓存"
-
-msgid "Not seen yet"
-msgstr "尚未发现"
-
-msgid "Blocking “license” and “plugin function” items may lock a theme or stop SMS and orders from working. For licenses, “cache” is safer. If you tick both “block” and “cache”, block wins."
-msgstr "拦截“许可证”和“插件功能”类项目可能会锁定主题，或导致短信和订单无法工作。对于许可证，“缓存”更安全。如果同时勾选“拦截”和“缓存”，则以拦截为准。"
-
-msgid "Connections seen on your site"
-msgstr "您站点上发现的连接"
-
-msgid "Items that are not in the known list, ordered by longest wait. Tick one to block that address."
-msgstr "不在已知列表中的项目，按等待时间从长到短排序。勾选即可拦截该地址。"
-
-msgid "No new connection has been recorded yet. Work with the site and the dashboard for a while and check again."
-msgstr "尚未记录到新连接。请先使用站点和仪表盘一段时间，然后再查看。"
-
-msgid "Type (guess)"
-msgstr "类型（推测）"
-
-msgid "Search the connections seen…"
-msgstr "在已发现的连接中搜索…"
-
-msgid "Take a whole plugin offline"
-msgstr "让整个插件离线"
-
-msgid "All external connections of the selected plugin are closed (only wordpress.org stays open). Use it only for plugins that do not need the internet or a license."
-msgstr "所选插件的所有外部连接都将关闭（仅保留 wordpress.org）。仅用于不需要联网或许可证的插件。"
-
-msgid "Search plugin…"
-msgstr "搜索插件…"
-
-msgid "Ready-made widgets and ads"
-msgstr "现成的小工具和广告"
-
-msgid "Each item is switched on separately."
-msgstr "每一项单独开启。"
-
-msgid "WordPress news widget"
-msgstr "WordPress 新闻小工具"
-
-msgid "“Events and News” and the planet news."
-msgstr "“活动和新闻”以及行星新闻。"
-
-msgid "ParsiDate: widget and ads"
-msgstr "ParsiDate：小工具和广告"
-
-msgid "The dashboard widget (sponsor banner such as Files.ir and the news feed) is removed and the sponsors.json and wp-parsi.com connections are closed. The Jalali calendar stays untouched."
-msgstr "将移除仪表盘小工具（如 Files.ir 的赞助商横幅和新闻源），并关闭 sponsors.json 和 wp-parsi.com 连接。波斯历（太阳历）保持不变。"
-
-msgid "Elementor news widget"
-msgstr "Elementor 新闻小工具"
-
-msgid "Version and tool ads."
-msgstr "版本和工具广告。"
-
-msgid "Yoast widget feed"
-msgstr "Yoast 小工具源"
-
-msgid "The SEO score stays; only the English feed is hidden."
-msgstr "SEO 评分保留；仅隐藏英文新闻源。"
-
-msgid "Jetpack: offline mode"
-msgstr "Jetpack：离线模式"
-
-msgid "The connection to WordPress.com and the Jetpack connections (including the bundle inside WooCommerce) are cut."
-msgstr "切断与 WordPress.com 的连接和 Jetpack 连接（包括 WooCommerce 内置的那一部分）。"
-
-msgid "Persian WooCommerce SMS ads"
-msgstr "波斯语 WooCommerce 短信广告"
-
-msgid "The national SMS banner and plugin install suggestions."
-msgstr "全国短信横幅和插件安装建议。"
-
-msgid "Hide promotional notices"
-msgstr "隐藏推广通知"
-
-msgid "Errors and “new version” notices always stay."
-msgstr "错误和“新版本”通知始终保留。"
-
-msgid "Enable the keyword filter for notices"
-msgstr "启用通知关键词过滤"
-
-msgid "One keyword per line, for example: Digits jacket"
-msgstr "每行一个关键词，例如：Digits jacket"
-
-msgid "Dashboard widgets of this site"
-msgstr "本站仪表盘小工具"
-
-msgid "(one switch each)"
-msgstr "（每个一个开关）"
-
-msgid "All the widgets that have been seen on this site's dashboard, with the name of the plugin that created them. A ticked widget is never created, so its feed and ad banner are not fetched from an external server either."
-msgstr "在本站仪表盘上发现的所有小工具，附带创建它们的插件名称。勾选的小工具根本不会被创建，因此它的新闻源和广告横幅也不会从外部服务器获取。"
-
-msgid "Admin menu (right side)"
-msgstr "管理菜单（侧边）"
-
-msgid "(only hidden, not removed)"
-msgstr "（仅隐藏，不删除）"
-
-msgid "Every ticked item is hidden from the side menu. The plugin stays active and its settings still open by direct address. “Dashboard”, “Settings” and “Plugins” are not in this list so you never lose access."
-msgstr "每个勾选的项目都会从侧边菜单中隐藏。插件保持启用，其设置仍可通过直接地址打开。“仪表盘”“设置”和“插件”不在此列表中，以免您失去访问权限。"
-
-msgid "There is no list yet. Open another admin page and come back here."
-msgstr "目前还没有列表。请打开另一个管理页面，然后回到这里。"
-
-msgid "Remove dashboard widgets of the selected plugins"
-msgstr "移除所选插件的仪表盘小工具"
-
-msgid "The widget code does not run and its feed and banner are not fetched from an external server."
-msgstr "小工具代码不会运行，其新闻源和横幅也不会从外部服务器获取。"
-
-msgid "Some servers sometimes cannot reach external services and wait 5 to 15 seconds every time. With this option, a host that keeps failing or is slow in a row is skipped for a while without waiting."
-msgstr "服务器有时无法访问外部服务，每次都要等待 5 到 15 秒。启用此选项后，连续出错或响应缓慢的主机会在一段时间内被直接跳过，无需等待。"
-
-msgid "Enable"
-msgstr "启用"
-
-msgid "Off by default. “License” addresses are always exempt."
-msgstr "默认关闭。“许可证”地址始终豁免。"
-
-msgid "How long a failing host is skipped (hours)"
-msgstr "故障主机的跳过时长（小时）"
-
-msgid "Consecutive failures before it activates"
-msgstr "连续失败多少次后启用"
-
-msgid "A response slower than this (seconds) also counts as a failure"
-msgstr "响应慢于此值（秒）也算作失败"
-
-msgid "Exempt hosts (one per line)"
-msgstr "豁免主机（每行一个）"
-
-msgid "These hosts (and their subdomains) are never skipped, even if they are slow or failing. You can also exempt hosts from the table beside this one."
-msgstr "这些主机（及其子域名）永远不会被跳过，即使它们缓慢或故障。您也可以在旁边的表格中豁免主机。"
-
-msgid "Hosts being watched"
-msgstr "受监视的主机"
-
-msgid "Only failures recorded since this option was switched on are shown. After the skip period ends it tries once more; if the host is healthy it is removed from the list."
-msgstr "仅显示自启用此选项以来记录的失败。跳过期结束后会再试一次；如果主机正常，则会从列表中移除。"
-
-msgid "No host has been recorded yet."
-msgstr "尚未记录任何主机。"
-
-msgid "Host"
-msgstr "主机"
-
-msgid "Status"
-msgstr "状态"
-
-msgid "Skip ends"
-msgstr "跳过结束时间"
-
-msgid "Times activated"
-msgstr "启用次数"
-
-msgid "Last error"
-msgstr "最近错误"
-
-msgid "Exempt from the breaker"
-msgstr "免于熔断"
-
-msgid "Release all (clear the list)"
-msgstr "全部释放（清空列表）"
-
-msgid "1) Intercept direct PHP connections"
-msgstr "1) 拦截直接的 PHP 连接"
-
-msgid "Enable deep tracking"
-msgstr "启用深度追踪"
-
-msgid "Off by default. Try it on a test site first."
-msgstr "默认关闭。请先在测试站点上试用。"
-
-msgid "2) Plugin code scan (static)"
-msgstr "2) 插件代码扫描（静态）"
-
-msgid "Scan plugin code"
-msgstr "扫描插件代码"
-
-msgid "Nothing found."
-msgstr "未发现任何内容。"
-
-msgid "Plugin's own code"
-msgstr "插件自身代码"
-
-msgid "Library (vendor)"
-msgstr "库（vendor）"
-
-msgid "Fixed destinations in code"
-msgstr "代码中的固定目标"
-
-msgid "File details were not saved in this scan; scan again."
-msgstr "此次扫描未保存文件详情；请重新扫描。"
-
-msgid "File"
-msgstr "文件"
-
-msgid "Line"
-msgstr "行"
-
-msgid "Site / fixed IP inside the file"
-msgstr "文件内的站点 / 固定 IP"
-
-msgid "Library"
-msgstr "库"
-
-msgid "Plugin code"
-msgstr "插件代码"
-
-msgid "“Plugin's own code” means outside the vendor folder. A high count inside libraries is usually harmless. False positives are possible too (for example curl for a local address); to be sure, follow that plugin in the “seen” table."
-msgstr "“插件自身代码”指 vendor 文件夹之外的代码。库中数量较多通常无害。也可能出现误报（例如针对本地地址的 curl）；为确认起见，请在“已发现”表中跟踪该插件。"
-
-msgid "Manual blocking"
-msgstr "手动拦截"
-
-msgid "Save settings"
-msgstr "保存设置"
-
-msgid "No changes made"
-msgstr "未做任何更改"
-
-msgid "Clear the connection report"
-msgstr "清除连接报告"
-
-msgid "The mu-plugins folder could not be created: %s"
-msgstr "无法创建 mu-plugins 文件夹：%s"
-
-msgid "The mu-plugins folder is not writable; the plugin works normally but loads later than the others."
-msgstr "mu-plugins 文件夹不可写；插件可正常工作，但加载时间晚于其他插件。"
-
-msgid "Writing the loader file failed."
-msgstr "写入加载器文件失败。"
-
-msgid "Loader installed: %s"
-msgstr "加载器已安装：%s"
-
-msgid "NIVA Guard — connection report"
-msgstr "NIVA Guard — 连接报告"
-
-msgid "Site: %1$s | Date: %2$s UTC | Version: %3$s"
-msgstr "站点：%1$s | 日期：%2$s UTC | 版本：%3$s"
-
-msgid "The log file has not been created yet."
-msgstr "日志文件尚未创建。"
-
-msgid "Unique connections: %1$d | Slow connections (over 0.5 s): %2$d | Total wait: %3$.1f s | Errors / no response: %4$d"
-msgstr "唯一连接：%1$d | 慢连接（超过 0.5 秒）：%2$d | 总等待：%3$.1f 秒 | 错误 / 无响应：%4$d"
-
-msgid "— By plugin (total wait time):"
-msgstr "— 按插件（总等待时间）："
-
-msgid "— Slowest addresses:"
-msgstr "— 最慢的地址："
-
-msgid "  %1$-60s  %2$d times  total %3$.1fs  max %4$.1fs  errors:%5$d  [%6$s]"
-msgstr "  %1$-60s  %2$d 次  共计 %3$.1fs  最大 %4$.1fs  错误:%5$d  [%6$s]"
-
-msgid "Persian WooCommerce SMS"
-msgstr "波斯语 WooCommerce 短信"
-
-msgid "Persian WooCommerce"
-msgstr "波斯语 WooCommerce"
-
-msgid "Digits (Mersa Web)"
-msgstr "Digits (Mersa Web)"
-
-msgid "RTL (RTL-CareUnit)"
-msgstr "RTL (RTL-CareUnit)"
-
-msgid "Mahdis Web theme"
-msgstr "Mahdis Web 主题"
-
-msgid "Buy with Digikala"
-msgstr "通过 Digikala 购买"
-
-msgid "WooCommerce"
-msgstr "WooCommerce"
-
-msgid "WordPress — version and plugin updates"
-msgstr "WordPress — 版本和插件更新"
-
-msgid "Elementor"
-msgstr "Elementor"
-
-msgid "VIP Theme"
-msgstr "VIP Theme"
-
-msgid "ParsiDate"
-msgstr "ParsiDate"
-
-msgid "Advanced Shipping (Ace Plugins)"
-msgstr "Advanced Shipping (Ace Plugins)"
-
-msgid "Emalls"
-msgstr "Emalls"
-
-msgid "Niva plugins"
-msgstr "Niva 插件"
-
-msgid "SMS"
-msgstr "短信"
-
-msgid "Torob"
-msgstr "Torob"
-
-msgid "Notices and ads (pwsms.json / pwsms.hash)"
-msgstr "通知和广告 (pwsms.json / pwsms.hash)"
-
-msgid "Notice signature"
-msgstr "通知签名"
-
-msgid "News feed on the dashboard"
-msgstr "仪表盘新闻源"
-
-msgid "Advertising panel (ads-api)"
-msgstr "广告面板 (ads-api)"
-
-msgid "Notices and ads"
-msgstr "通知和广告"
-
-msgid "License verification (every few seconds)"
-msgstr "许可证验证（每隔几秒）"
-
-msgid "Product authorization"
-msgstr "产品授权"
-
-msgid "News feed"
-msgstr "新闻源"
-
-msgid "Version notice (notifier.xml)"
-msgstr "版本通知 (notifier.xml)"
-
-msgid "Notices (notifications.json)"
-msgstr "通知 (notifications.json)"
-
-msgid "Version check (metadata.json)"
-msgstr "版本检查 (metadata.json)"
-
-msgid "Order registration and tracking (plugin function)"
-msgstr "订单登记与跟踪（插件功能）"
-
-msgid "Promotional offers and suggested extensions (promotions / obw-free-extensions)"
-msgstr "促销优惠和推荐扩展 (promotions / obw-free-extensions)"
-
-msgid "Connection to WordPress.com (public-api): account check, suggestions, payments"
-msgstr "连接 WordPress.com (public-api)：账户检查、建议、支付"
-
-msgid "Jetpack server communication (jetpack.wordpress.com)"
-msgstr "Jetpack 服务器通信 (jetpack.wordpress.com)"
-
-msgid "The jetpack.com site — product recommendations and ads"
-msgstr "jetpack.com 网站 — 产品推荐和广告"
-
-msgid "Visit statistics (stats.wp.com)"
-msgstr "访问统计 (stats.wp.com)"
-
-msgid "Tracking pixel (pixel.wp.com)"
-msgstr "跟踪像素 (pixel.wp.com)"
-
-msgid "WooPayments ads (incentives) — the “Set up WooPayments” banner; unrelated to your own payment gateways"
-msgstr "WooPayments 广告 (incentives) — “设置 WooPayments”横幅；与您自己的支付网关无关"
-
-msgid "Sending usage statistics to WooCommerce (usage tracking), about half a second"
-msgstr "向 WooCommerce 发送使用统计 (usage tracking)，约半秒"
-
-msgid "PayPal (webscr): IPN validation and connecting to PayPal — can wait up to 15 seconds from servers that cannot reach PayPal"
-msgstr "PayPal (webscr)：IPN 验证和连接 PayPal — 在无法访问 PayPal 的服务器上最多可能等待 15 秒"
-
-msgid "Product key check for WooCommerce.com products (product-key-api)"
-msgstr "WooCommerce.com 产品的产品密钥检查 (product-key-api)"
-
-msgid "WordPress version check from api.wordpress.org (“System status” page; up to 10 seconds on slow hosts)"
-msgstr "通过 api.wordpress.org 检查 WordPress 版本（“系统状态”页面；在较慢的主机上最长 10 秒）"
-
-msgid "Theme information from api.wordpress.org (“System status” page)"
-msgstr "通过 api.wordpress.org 获取主题信息（“系统状态”页面）"
-
-msgid "QUIC.cloud news and notices (wpapi.quic.cloud/news)"
-msgstr "QUIC.cloud 新闻和通知 (wpapi.quic.cloud/news)"
-
-msgid "QUIC.cloud version check (ver_check)"
-msgstr "QUIC.cloud 版本检查 (ver_check)"
-
-msgid "QUIC.cloud dashboard (api.quic.cloud/d/dash): statistics and cloud service suggestions"
-msgstr "QUIC.cloud 仪表盘 (api.quic.cloud/d/dash)：统计和云服务建议"
-
-msgid "solidwp.com news and promotional posts (dashboard widget and notice), up to 10 seconds"
-msgstr "solidwp.com 新闻和推广文章（仪表盘小工具和通知），最长 10 秒"
-
-msgid "rankmath.com blog news and posts (news widget and dashboard ad)"
-msgstr "rankmath.com 博客新闻和文章（新闻小工具和仪表盘广告）"
-
-msgid "Reading the readme from the WordPress svn (up to 10 seconds)"
-msgstr "从 WordPress svn 读取 readme（最长 10 秒）"
-
-msgid "Plugin version check"
-msgstr "插件版本检查"
-
-msgid "Editor ads and notices: upgrade to Pro (free-to-pro-upsell), notifications and promotions — when the editor opens"
-msgstr "编辑器广告和通知：升级到 Pro (free-to-pro-upsell)、通知和促销 — 打开编辑器时"
-
-msgid "my.elementor.com connections (news, library, suggested plugins)"
-msgstr "my.elementor.com 连接（新闻、库、推荐插件）"
-
-msgid "Yoast SEO (free) translation packages (translationspress)"
-msgstr "Yoast SEO（免费版）翻译包 (translationspress)"
-
-msgid "Yoast SEO Premium translation packages (translationspress)"
-msgstr "Yoast SEO Premium 翻译包 (translationspress)"
-
-msgid "Yoast WooCommerce SEO translation packages (translationspress)"
-msgstr "Yoast WooCommerce SEO 翻译包 (translationspress)"
-
-msgid "All Yoast translation packages in one (including News, Local, Video and others)"
-msgstr "所有 Yoast 翻译包合并（包括 News、Local、Video 等）"
-
-msgid "vip-themes.com — a third-party server"
-msgstr "vip-themes.com — 第三方服务器"
-
-msgid "Visitor IP check (ipcheck) — also runs on site pages and can wait up to 10 seconds"
-msgstr "访客 IP 检查 (ipcheck) — 也会在站点页面上运行，最长可能等待 10 秒"
-
-msgid "Add-ons list (addons) — up to 10 seconds"
-msgstr "附加组件列表 (addons) — 最长 10 秒"
-
-msgid "Notices (feeds/notifications)"
-msgstr "通知 (feeds/notifications)"
-
-msgid "Sponsors list (sponsors.json from GitHub)"
-msgstr "赞助商列表（来自 GitHub 的 sponsors.json）"
-
-msgid "News feed (wp-parsi.com)"
-msgstr "新闻源 (wp-parsi.com)"
-
-msgid "Advertising page aceplugins.com"
-msgstr "aceplugins.com 广告页面"
-
-msgid "IndexNow — notifying search engines about page changes (up to 10 seconds)"
-msgstr "IndexNow — 向搜索引擎通知页面变更（最长 10 秒）"
-
-msgid "my.yoast.com — site information"
-msgstr "my.yoast.com — 站点信息"
-
-msgid "Upgrade campaign (upgrade-campaign) — advertising; up to 10 seconds"
-msgstr "升级活动 (upgrade-campaign) — 广告；最长 10 秒"
-
-msgid "The entire Wincher connection (keyword tracking: account and connect/token) — up to 10 seconds; block it if you do not use Wincher"
-msgstr "整个 Wincher 连接（关键词追踪：account 和 connect/token）— 最长 10 秒；如果不使用 Wincher，请拦截"
-
-msgid "Welcome page and ad (cs_welcome.json)"
-msgstr "欢迎页面和广告 (cs_welcome.json)"
-
-msgid "Emalls product extraction service (plugin function)"
-msgstr "Emalls 产品提取服务（插件功能）"
-
-msgid "Niva license server (validate)"
-msgstr "Niva 许可证服务器 (validate)"
-
-msgid "payamak-panel SMS gateway"
-msgstr "短信网关 payamak-panel"
-
-msgid "Price update webhook (Torob)"
-msgstr "价格更新 Webhook (Torob)"
-
-msgid "Ad"
-msgstr "广告"
-
-msgid "Notice / news"
-msgstr "通知 / 新闻"
-
-msgid "License"
-msgstr "许可证"
-
-msgid "Version check"
-msgstr "版本检查"
-
-msgid "Plugin function"
-msgstr "插件功能"
-
-msgid "Third party"
-msgstr "第三方"
-
-msgid "Status summary: <b>%1$s</b> blocked, <b>%2$s</b> cached, <b>%3$s</b> plugins offline."
-msgstr "状态摘要：<b>%1$s</b> 个已拦截，<b>%2$s</b> 个已缓存，<b>%3$s</b> 个插件离线。"
-
-msgid "<b>%1$s</b> unique connections · <b>%2$s</b> slow · total wait <b>%3$s</b> · <b>%4$s</b> errors or no response"
-msgstr "<b>%1$s</b> 个唯一连接 · <b>%2$s</b> 个慢 · 总等待 <b>%3$s</b> · <b>%4$s</b> 个错误或无响应"
-
-msgid "Skipped"
-msgstr "已跳过"
-
-msgid "Counting (%s)"
-msgstr "计数中 (%s)"
-
-msgid "Waiting for next try"
-msgstr "等待下次尝试"
-
-msgid "Connections that bypass the WordPress API and go through <code>file_get_contents('http…')</code> or <code>fopen</code> are also recorded in the same table and log (tag \"PHP-GET\"), and the blocking rules apply to them too."
-msgstr "绕过 WordPress API、通过 <code>file_get_contents('http…')</code> 或 <code>fopen</code> 发出的连接，也会记录在同一个表格和日志中（标记为“PHP-GET”），拦截规则同样适用于它们。"
-
-msgid "Limits: <code>curl_exec</code> and <code>fsockopen</code> cannot be intercepted live in plain PHP (see section 2). Also, if a plugin reads <code>$http_response_header</code> or <code>get_headers()</code> directly, it may not receive the header data while this option is on; if anything breaks, turn this switch off. Requests made by WordPress core itself (without a calling plugin) are left untouched."
-msgstr "限制：<code>curl_exec</code> 和 <code>fsockopen</code> 在纯 PHP 中无法实时拦截（见第 2 部分）。此外，如果某个插件直接读取 <code>$http_response_header</code> 或 <code>get_headers()</code>，在此选项开启时可能拿不到响应头数据；如有异常，请关闭此开关。WordPress 核心自身的请求（没有调用它的插件）保持不变。"
-
-msgid "allow_url_fopen is disabled on this host; this section has no effect."
-msgstr "此主机已禁用 allow_url_fopen；本部分不起作用。"
-
-msgid "Reads the PHP files of all plugins and themes and lists where <code>curl</code>, <code>fsockopen</code> or <code>file_get_contents('http…')</code> is written directly. It does not run or block anything; it only tells you which plugin has the “ability to connect silently”."
-msgstr "读取所有插件和主题的 PHP 文件，并列出直接写有 <code>curl</code>、<code>fsockopen</code> 或 <code>file_get_contents('http…')</code> 的位置。它不会运行或拦截任何内容；只告诉您哪个插件具备“静默连接的能力”。"
-
-msgid "Last scan: %1$s · %2$s files"
-msgstr "上次扫描：%1$s · %2$s 个文件"
-
-msgid "· partial (time ran out)"
-msgstr "· 部分完成（时间已用完）"
-
-msgid "No fixed address — the destination comes from settings or input at run time"
-msgstr "没有固定地址 — 目标在运行时来自设置或输入"
-
-msgid "One address per line in the form <code>domain/path</code> (prefix); for example <code>example.com/ads/</code>"
-msgstr "每行一个地址，格式为 <code>域名/路径</code>（前缀）；例如 <code>example.com/ads/</code>"
-
-msgid "%s items"
-msgstr "%s 项"
-
-msgid "This item is of the “license” type. Blocking it may lock a theme or plugin. Turn on “cache” instead. Continue?"
-msgstr "此项属于“许可证”类型。拦截它可能会锁定主题或插件。请改为开启“缓存”。是否继续？"
-
-msgid "This item is needed for the plugin itself to work (SMS, orders, etc.). Continue?"
-msgstr "此项是插件自身运行所必需的（短信、订单等）。是否继续？"
-
-msgid "%s unsaved changes"
-msgstr "%s 项未保存的更改"
-
-msgid "Copied ✓"
-msgstr "已复制 ✓"
-
-msgid "Clear the connection report and log file?"
-msgstr "是否清除连接报告和日志文件？"
-
-msgid "%1$s times · %2$s ·"
-msgstr "%1$s 次 · %2$s ·"
-
-msgid "max %s"
-msgstr "最大 %s"
-
-msgid "WordPress core"
-msgstr "WordPress 核心"
-
-msgid "Theme: %s"
-msgstr "主题：%s"
-
-msgid "There is no list yet. Open the <a href=\"%s\">Dashboard</a> page once and come back here."
-msgstr "目前还没有列表。请打开一次<a href=\"%s\">仪表盘</a>页面，然后回到这里。"
-
-msgid "Control the outgoing connections of plugins and themes: log every connection with its timing (txt file and report), block ads, notices and news feeds, cache license responses (without cutting them off), take chosen plugins offline, remove promotional dashboard widgets and notices, and skip failing hosts automatically. Every item has its own switch and setup is automatic on every new site."
-msgstr "控制插件和主题的对外连接：记录每次连接及其耗时（txt 文件和报告），拦截广告、通知和新闻源，缓存许可证响应（不切断），让所选插件离线，移除仪表盘上的推广小工具和通知，并自动跳过故障主机。每一项都有独立开关，每个新站点上的安装都是自动的。"
-
+#: niva-guard.php:23
 msgid "The old “NIVA HTTP Guard” plugin is still active. Deactivate it so the new version can work. Your settings are migrated automatically and you can delete the old plugin after the first load."
 msgstr "旧的“NIVA HTTP Guard”插件仍处于启用状态。请先停用它，新版本才能工作。您的设置会自动迁移，首次加载后即可删除旧插件。"
 
-msgid "Relevant to this site"
-msgstr "与本站相关"
-
-msgid "All connections"
-msgstr "所有连接"
-
-msgid ".htaccess is up to date (a backup was saved)."
-msgstr ".htaccess 已是最新（已保存备份）。"
-
-msgid "The .htaccess block was removed."
-msgstr "已移除 .htaccess 代码块。"
-
-msgid "404.html was regenerated."
-msgstr "已重新生成 404.html。"
-
-msgid "Could not write 404.html — download it and upload it to the site root."
-msgstr "无法写入 404.html — 请下载后上传到站点根目录。"
-
-msgid "The site returned a server error after the change, so .htaccess was restored from the backup."
-msgstr "更改后站点返回了服务器错误，因此已从备份还原 .htaccess。"
-
-msgid "This server uses Nginx, which does not use .htaccess. Use the Nginx snippet below."
-msgstr "此服务器使用 Nginx，不使用 .htaccess。请使用下方的 Nginx 配置片段。"
-
-msgid "Enable Fast 404 and save first."
-msgstr "请先启用“快速 404”并保存。"
-
-msgid "Could not write .htaccess — download the snippet below and add it yourself."
-msgstr "无法写入 .htaccess — 请下载下方代码并自行添加。"
-
-msgid "Server and 404"
-msgstr "服务器与 404"
-
-msgid "Installed"
-msgstr "已安装"
-
-msgid "Outdated — it is updated when you save"
-msgstr "已过期 — 保存时会更新"
-
-msgid "Still present — it is removed when you save"
-msgstr "仍然存在 — 保存时会移除"
-
-msgid "Not writable"
-msgstr "不可写"
-
-msgid "Your own file (kept untouched)"
-msgstr "您自己的文件（保持不动）"
-
-msgid "Not used on Nginx"
-msgstr "Nginx 上不使用"
-
-msgid "Off"
-msgstr "关闭"
-
-msgid "WordPress default"
-msgstr "WordPress 默认"
-
-msgid "Slow down (use the interval)"
-msgstr "减速（使用间隔）"
-
-msgid "Turn off"
-msgstr "关闭"
-
-msgid "Post editor"
-msgstr "文章编辑器"
-
-msgid "Other admin pages"
-msgstr "其他管理页面"
-
-msgid "Front-end (visitors)"
-msgstr "前台（访客）"
-
-msgid "Heartbeat control"
-msgstr "Heartbeat 控制"
-
-msgid "WordPress sends a background request (Heartbeat) every 15–60 seconds for autosave, post locking and notices. On weak hosts this alone can overload the server. Control it separately for each part of the site."
-msgstr "WordPress 每 15–60 秒会发送一次后台请求（Heartbeat），用于自动保存、文章锁定和通知。在配置较弱的主机上，仅此一项就可能让服务器不堪重负。请针对站点的每个部分分别控制。"
-
-msgid "Enable heartbeat control"
-msgstr "启用 Heartbeat 控制"
-
-msgid "A separate mu-plugin file is created; off = default WordPress behavior."
-msgstr "会创建一个独立的 mu-plugin 文件；关闭 = WordPress 默认行为。"
-
-msgid "Interval when slowed (seconds)"
-msgstr "减速时的间隔（秒）"
-
-msgid "For example 300 = every 5 minutes, 600 = every 10 minutes."
-msgstr "例如 300 = 每 5 分钟，600 = 每 10 分钟。"
-
-msgid "Turning it off in the post editor disables autosave and post locking while editing."
-msgstr "在文章编辑器中关闭会在编辑期间禁用自动保存和文章锁定。"
-
-msgid "mu-plugin file"
-msgstr "mu-plugin 文件"
-
-msgid "Fast 404"
-msgstr "快速 404"
-
-msgid "Scanner bots probe hundreds of strange addresses (.env, backup files, fake PHP files). Instead of loading WordPress, the database, CSS and JS for each one, a light static 404 page is returned immediately."
-msgstr "扫描机器人会尝试数百个奇怪的地址（.env、备份文件、伪造的 PHP 文件）。无需为每个请求加载 WordPress、数据库、CSS 和 JS，而是立即返回一个轻量的静态 404 页面。"
-
-msgid "Enable fast 404"
-msgstr "启用快速 404"
-
-msgid "Creates a separate mu-plugin, a 404.html page in the site root and a block in .htaccess."
-msgstr "会创建一个独立的 mu-plugin、站点根目录下的 404.html 页面以及 .htaccess 中的一段代码。"
-
-msgid "Strict mode"
-msgstr "严格模式"
-
-msgid "Also blocks existing script files outside the WordPress core, plugins and themes folders. May break custom scripts placed in the site root."
-msgstr "同时会拦截 WordPress 核心、插件和主题目录之外已存在的脚本文件。可能会影响放在站点根目录的自定义脚本。"
-
-msgid "Installation status"
-msgstr "安装状态"
-
-msgid "404.html page"
-msgstr "404.html 页面"
-
-msgid ".htaccess block"
-msgstr ".htaccess 代码块"
-
-msgid "Install / repair .htaccess"
-msgstr "安装 / 修复 .htaccess"
-
-msgid "Regenerate 404.html"
-msgstr "重新生成 404.html"
-
-msgid "Remove .htaccess block"
-msgstr "移除 .htaccess 代码块"
-
-msgid "Download 404.html"
-msgstr "下载 404.html"
-
-msgid "Download Nginx snippet"
-msgstr "下载 Nginx 配置片段"
-
-msgid "Download .htaccess snippet"
-msgstr "下载 .htaccess 代码"
-
-msgid "Nginx configuration"
-msgstr "Nginx 配置"
-
-msgid "Code to add to .htaccess"
-msgstr "需添加到 .htaccess 的代码"
-
-msgid "Nginx does not use .htaccess; add this to your server configuration. Fake PHP files are handled by the mu-plugin."
-msgstr "Nginx 不使用 .htaccess；请将此添加到服务器配置中。伪造的 PHP 文件由 mu-plugin 处理。"
-
-msgid "If automatic installation is not possible, download the files and place them yourself: put 404.html in the site root (next to wp-config.php) and add this code to the top of .htaccess (before “# BEGIN WordPress”)."
-msgstr "如果无法自动安装，请下载文件并自行放置：将 404.html 放在站点根目录（wp-config.php 旁边），并把此代码添加到 .htaccess 顶部（“# BEGIN WordPress”之前）。"
-
-msgid "Load before other plugins (mu-plugin loader)"
-msgstr "先于其他插件加载（mu-plugin 加载器）"
-
-msgid "Creates one small file in wp-content/mu-plugins. Nothing is created outside the plugin folder until you turn this on and save."
-msgstr "会在 wp-content/mu-plugins 中创建一个小文件。在您开启并保存之前，不会在插件文件夹之外创建任何内容。"
-
-msgid "DISABLE_WP_CRON is already defined in wp-config.php by you, so it was left untouched."
-msgstr "您已在 wp-config.php 中自行定义了 DISABLE_WP_CRON，因此未作改动。"
-
-msgid "The site returned a server error after the change, so wp-config.php was restored."
-msgstr "更改后网站返回了服务器错误，因此已还原 wp-config.php。"
-
-msgid "Could not find the right place in wp-config.php — add the line shown in the cron card yourself."
-msgstr "在 wp-config.php 中找不到合适的位置——请自行添加 Cron 卡片中显示的那一行。"
-
-msgid "wp-config.php could not be changed automatically — add the line shown in the cron card yourself."
-msgstr "无法自动修改 wp-config.php——请自行添加 Cron 卡片中显示的那一行。"
-
-msgid "WordPress cron (wp-cron)"
-msgstr "WordPress 计划任务 (wp-cron)"
-
-msgid "By default WordPress runs its scheduled tasks (scheduled posts, emails, backups, WooCommerce jobs) during visitors’ page loads. This slows pages down and wastes resources. Turn it off here and let the server run it on a fixed schedule instead."
-msgstr "WordPress 默认在访客加载页面时运行计划任务（定时发布、邮件、备份、WooCommerce 任务）。这会拖慢页面并浪费资源。在此将其关闭，改由服务器按固定时间表运行。"
-
-msgid "Disable the built-in WordPress cron"
-msgstr "禁用 WordPress 内置计划任务"
-
-msgid "Adds DISABLE_WP_CRON to wp-config.php. Add the server cron job below first, otherwise scheduled tasks stop running."
-msgstr "向 wp-config.php 添加 DISABLE_WP_CRON。请先添加下方的服务器计划任务，否则计划任务将停止运行。"
-
-msgid "Run the server job every"
-msgstr "服务器任务运行间隔"
-
-msgid "%s minutes"
-msgstr "%s 分钟"
-
-msgid "5 minutes suits most sites and shops, 15 minutes is enough for a blog. Use 1 minute only if you need exact timing; more frequent runs only load the server."
-msgstr "多数网站和商店 5 分钟即可，博客 15 分钟足够。仅在需要精确时间时使用 1 分钟；更频繁只会增加服务器负担。"
-
-msgid "wp-config.php setting"
-msgstr "wp-config.php 设置"
-
-msgid "Scheduled tasks are %s minutes overdue. Check that the server cron job below exists."
-msgstr "计划任务已延迟 %s 分钟。请检查下方的服务器计划任务是否存在。"
-
-msgid "Cron job for cPanel"
-msgstr "cPanel 计划任务"
-
-msgid "In cPanel open “Cron Jobs” → “Add New Cron Job”. Enter the schedule (or choose the matching “Common Settings”), paste the command and save."
-msgstr "在 cPanel 中打开“Cron Jobs”→“Add New Cron Job”。填写时间表（或选择对应的“Common Settings”），粘贴命令并保存。"
-
-msgid "Schedule (minute, hour, day, month, weekday)"
-msgstr "时间表（分、时、日、月、星期）"
-
-msgid "Command (matches this site’s PHP %s)"
-msgstr "命令（与本站 PHP %s 匹配）"
-
-msgid "Other panels and alternative command"
-msgstr "其他面板与备用命令"
-
-msgid "The command uses the cPanel path for PHP %1$s (%2$s). On DirectAdmin or other panels replace that path with the PHP path your panel shows for the same version, for example /usr/local/php82/bin/php."
-msgstr "该命令使用 PHP %1$s 的 cPanel 路径（%2$s）。在 DirectAdmin 或其他面板中，请换成面板为同一版本显示的 PHP 路径，例如 /usr/local/php82/bin/php。"
-
-msgid "If the command above does not run, use this one. It calls the cron file through the web address."
-msgstr "如果上面的命令无法运行，请使用这一条；它通过网址调用计划任务文件。"
-
-msgid "If wp-config.php cannot be changed automatically, add this line above “That’s all, stop editing!”:"
-msgstr "如果无法自动修改 wp-config.php，请将此行添加到“That’s all, stop editing!”之上："
-
-msgid "%s hours"
-msgstr "%s 小时"
-
-msgid "Longer intervals (hours) lower the server load the most, but scheduled posts, emails and WooCommerce jobs then run later (up to that interval)."
-msgstr "较长的间隔（小时）最能减轻服务器负载，但定时发布、邮件和 WooCommerce 任务会更晚运行（最多延迟一个间隔）。"
-
-msgid "This is the full line (schedule + command), ready for crontab. In the cPanel form, enter the schedule in the time fields and paste only the part after it into the Command field."
-msgstr "这是可直接用于 crontab 的完整一行（时间表 + 命令）。在 cPanel 表单中，请把时间表填入时间字段，只将其后的部分粘贴到 Command 字段。"
-
+#: niva-guard.php:32
+msgid "Another copy of this plugin is already active. Deactivate the older one (folder “niva-wp-guard”); your settings are shared and nothing is lost."
+msgstr "此插件的另一个副本已启用。请停用较旧的副本（文件夹“niva-wp-guard”）；设置是共用的，不会丢失任何内容。"
+
+#: includes/class-nhg-admin.php:37
+msgid "Settings"
+msgstr "设置"
+
+#. translators: %s: number of items
+#: includes/class-nhg-admin.php:62
+#, php-format
+msgid "%s items"
+msgstr "%s 项"
+
+#. translators: %s: number of items that are not shown yet
+#: includes/class-nhg-admin.php:63
+#, php-format
+msgid "Show more (%s left)"
+msgstr "显示更多（还有 %s 项）"
+
+#: includes/class-nhg-admin.php:64
+msgid "This item is of the “license” type. Blocking it may lock a theme or plugin. Turn on “cache” instead. Continue?"
+msgstr "此项属于“许可证”类型。拦截它可能会锁定主题或插件。请改为开启“缓存”。是否继续？"
+
+#: includes/class-nhg-admin.php:65
+msgid "This item is needed for the plugin itself to work (SMS, orders, etc.). Continue?"
+msgstr "此项是插件自身运行所必需的（短信、订单等）。是否继续？"
+
+#: includes/class-nhg-admin.php:66
+msgid "This address belongs to a payment, SMS or email service. Blocking it can stop orders, login codes or emails. Continue?"
+msgstr "此地址属于支付、短信或邮件服务。拦截它可能导致订单、登录验证码或邮件中断。是否继续？"
+
+#. translators: %s: plugin name
+#: includes/class-nhg-admin.php:67
+#, php-format
+msgid "“%s” works with a payment, SMS or email service. Offline, your site can stop taking orders or sending codes. Continue?"
+msgstr "“%s”使用支付、短信或邮件服务。离线后，您的站点可能无法接收订单或发送验证码。是否继续？"
+
+#. translators: %s: plugin name
+#: includes/class-nhg-admin.php:68
+#, php-format
+msgid "“%s” checks its license online. Offline, it may lock itself after a while. Continue?"
+msgstr "“%s”会在线检查许可证。离线一段时间后，它可能会自行锁定。是否继续？"
+
+#. translators: %s: number of items
+#: includes/class-nhg-admin.php:69
+#, php-format
+msgid "%s ads and notices selected. Save to apply."
+msgstr "已选择 %s 项广告和通知。保存后生效。"
+
+#. translators: %s: number of unsaved changes
+#: includes/class-nhg-admin.php:70
+#, php-format
+msgid "%s unsaved changes"
+msgstr "%s 项未保存的更改"
+
+#: includes/class-nhg-admin.php:71 includes/class-nhg-page.php:90
+msgid "No changes made"
+msgstr "未做任何更改"
+
+#: includes/class-nhg-admin.php:72
+msgid "Copied ✓"
+msgstr "已复制 ✓"
+
+#. translators: 1: number of files, 2: finished plugins and themes, 3: all plugins and themes
+#: includes/class-nhg-admin.php:73
+#, php-format
+msgid "Reading… %1$s files, %2$s of %3$s plugins and themes"
+msgstr "正在读取… %1$s 个文件，%2$s / %3$s 个插件和主题"
+
+#: includes/class-nhg-admin.php:74
+msgid "The server stopped answering. Press the button again to continue from here."
+msgstr "服务器停止响应。请再次点击按钮，从此处继续。"
+
+#: includes/class-nhg-admin.php:91 includes/class-nhg-alerts.php:159
+msgid "You do not have permission to do this."
+msgstr "您没有执行此操作的权限。"
+
+#: includes/class-nhg-alerts.php:99
+msgid "Scheduled tasks are not running."
+msgstr "计划任务没有在运行。"
+
+#: includes/class-nhg-alerts.php:99
+msgid "Set up the server cron job"
+msgstr "设置服务器计划任务"
+
+#: includes/class-nhg-alerts.php:102
+msgid "The last run of the scheduled tasks broke off with an error."
+msgstr "计划任务最近一次运行因错误中断。"
+
+#: includes/class-nhg-alerts.php:103
+msgid "The tasks that were still waiting did not run. Give this message to the developer of the plugin it names:"
+msgstr "仍在等待的任务没有运行。请把这条消息交给其中提到的插件的开发者："
+
+#: includes/class-nhg-alerts.php:104 includes/class-nhg-page.php:986
 msgid "Cron activity"
 msgstr "计划任务活动"
 
-msgid "Last successful run"
-msgstr "上次成功运行"
+#: includes/class-nhg-alerts.php:108
+msgid "Some servers do not answer and are being skipped."
+msgstr "有些服务器没有响应，正在被跳过。"
 
-msgid "Not recorded yet"
-msgstr "尚无记录"
+#: includes/class-nhg-alerts.php:108
+msgid "Release or exempt a server"
+msgstr "解除或豁免服务器"
 
-msgid "Last failed run"
-msgstr "上次失败运行"
+#. translators: %s: time span such as 5 minutes
+#: includes/class-nhg-alerts.php:113
+#, php-format
+msgid "The oldest task should have run %s ago (scheduled posts, emails, backups, shop jobs)."
+msgstr "最早的任务本应在 %s前运行（定时文章、邮件、备份、商店任务）。"
 
-msgid "Next scheduled task"
-msgstr "下一个计划任务"
+#: includes/class-nhg-alerts.php:116
+msgid "WordPress starts them during visits, and that does not work on this site; often the host blocks requests of a site to itself. A server cron job solves this."
+msgstr "WordPress 在有人访问时启动这些任务，而这在本站点上不起作用；通常是主机禁止站点向自己发送请求。设置服务器计划任务即可解决。"
 
-msgid "Run by"
-msgstr "触发方式"
+#: includes/class-nhg-alerts.php:118
+msgid "The built-in cron is switched off, and no server cron job arrives. Check it in your hosting panel; the right command is in the settings."
+msgstr "内置 cron 已关闭，也没有服务器计划任务到达。请在主机面板中检查；正确的命令写在设置里。"
 
-msgid "Server cron command"
-msgstr "服务器 cron 命令"
+#: includes/class-nhg-alerts.php:120
+msgid "The built-in cron is switched off, and no server cron job arrives for this site. Tell the administrator of the network."
+msgstr "内置 cron 已关闭，也没有针对本站点的服务器计划任务到达。请告知网络管理员。"
 
-msgid "Web request (visitor or URL)"
-msgstr "Web 请求（访客或网址）"
+#. translators: 1: server name, 2: date and time
+#: includes/class-nhg-alerts.php:133
+#, php-format
+msgid "%1$s is skipped until %2$s."
+msgstr "%1$s 将被跳过至 %2$s。"
 
+#. translators: %s: names of plugins
+#: includes/class-nhg-alerts.php:136
+#, php-format
+msgid "Used by: %s"
+msgstr "使用者：%s"
+
+#. translators: %s: number of servers
+#: includes/class-nhg-alerts.php:143
+#, php-format
+msgid "And %s more."
+msgstr "还有 %s 个。"
+
+#: includes/class-nhg-alerts.php:153
+msgid "Hide for a week"
+msgstr "隐藏一周"
+
+#: includes/class-nhg-page.php:38
+msgid "Overview"
+msgstr "概览"
+
+#: includes/class-nhg-page.php:39 includes/class-nhg-page.php:473 includes/class-nhg-page.php:478
+msgid "Connections"
+msgstr "连接"
+
+#: includes/class-nhg-page.php:40 includes/class-nhg-page.php:151 includes/class-nhg-page.php:956
+msgid "Dashboard"
+msgstr "仪表盘"
+
+#: includes/class-nhg-page.php:41
+msgid "Server and 404"
+msgstr "服务器与 404"
+
+#: includes/class-nhg-page.php:42
+msgid "Advanced"
+msgstr "高级"
+
+#: includes/class-nhg-page.php:48
+msgid "Active"
+msgstr "已启用"
+
+#: includes/class-nhg-page.php:48
+msgid "Inactive"
+msgstr "未启用"
+
+#: includes/class-nhg-page.php:50
+msgid "Connections recorded"
+msgstr "已记录的连接"
+
+#: includes/class-nhg-page.php:51 includes/class-nhg-page.php:340 includes/class-nhg-page.php:348
+msgid "Total wait"
+msgstr "总等待时间"
+
+#: includes/class-nhg-page.php:52
+msgid "Avoided"
+msgstr "已避免"
+
+#: includes/class-nhg-page.php:53 includes/class-nhg-page.php:162
+msgid "Time saved"
+msgstr "节省的时间"
+
+#: includes/class-nhg-page.php:89
+msgid "Save settings"
+msgstr "保存设置"
+
+#: includes/class-nhg-page.php:91
+msgid "New blocks"
+msgstr "新的拦截"
+
+#: includes/class-nhg-page.php:93
+msgid "stay until I open them"
+msgstr "保留，直到我放行"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 1 hour"
+msgstr "试用 1 小时"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 1 day"
+msgstr "试用 1 天"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 3 days"
+msgstr "试用 3 天"
+
+#: includes/class-nhg-page.php:94
+msgid "on trial for 1 week"
+msgstr "试用 1 周"
+
+#: includes/class-nhg-page.php:125
+msgid "General status"
+msgstr "总体状态"
+
+#: includes/class-nhg-page.php:125
+msgid "The master switch turns all blocking and modules on or off at once."
+msgstr "总开关可一次性开启或关闭所有拦截和模块。"
+
+#: includes/class-nhg-page.php:129
+msgid "Plugin enabled"
+msgstr "插件已启用"
+
+#: includes/class-nhg-page.php:129
+msgid "Off = no connection is touched."
+msgstr "关闭 = 不触碰任何连接。"
+
+#: includes/class-nhg-page.php:130
+msgid "Log connections"
+msgstr "记录连接"
+
+#: includes/class-nhg-page.php:130
+msgid "A timed report, in a txt file and in the database."
+msgstr "带时间的报告，保存在 txt 文件和数据库中。"
+
+#: includes/class-nhg-page.php:131
+msgid "Warn me in the dashboard"
+msgstr "在仪表盘中提醒我"
+
+#: includes/class-nhg-page.php:131
+msgid "When the scheduled tasks stop running, or while the circuit breaker skips a server."
+msgstr "当计划任务停止运行，或熔断器正在跳过某个服务器时。"
+
+#. translators: 1: blocked count, 2: cached count, 3: offline plugins count, 4: number of servers with a time limit
+#: includes/class-nhg-page.php:137
+#, php-format
+msgid "Status summary: <b>%1$s</b> blocked, <b>%2$s</b> cached, <b>%3$s</b> plugins offline, <b>%4$s</b> servers with a time limit."
+msgstr "状态摘要：<b>%1$s</b> 个已拦截，<b>%2$s</b> 个已缓存，<b>%3$s</b> 个插件离线，<b>%4$s</b> 个服务器设有时间限制。"
+
+#: includes/class-nhg-page.php:151
+msgid "Visitors"
+msgstr "访客"
+
+#: includes/class-nhg-page.php:151
+msgid "Background"
+msgstr "后台任务"
+
+#: includes/class-nhg-page.php:162
+msgid "An estimate: every connection that was blocked, answered from the cache, skipped or cut short counts with the time its address usually took on this site."
+msgstr "这是估算值：每个被拦截、由缓存应答、被跳过或被截短的连接，都按其地址在本站点上通常花费的时间计算。"
+
+#: includes/class-nhg-page.php:165
+msgid "Nothing has been saved yet. Block, cache or limit the addresses that cost the most time; from then on the time saved is counted here."
+msgstr "目前还没有节省时间。请拦截、缓存或限制最耗时的地址；此后节省的时间会在这里累计。"
+
+#. translators: %s: date
+#: includes/class-nhg-page.php:169
+#, php-format
+msgid "less waiting since %s"
+msgstr "等待减少，自 %s 起"
+
+#: includes/class-nhg-page.php:169
+msgid "less waiting"
+msgstr "等待减少"
+
+#: includes/class-nhg-page.php:172
+msgid "Without NIVA Guard"
+msgstr "不使用 NIVA Guard"
+
+#: includes/class-nhg-page.php:173
+msgid "With NIVA Guard"
+msgstr "使用 NIVA Guard"
+
+#. translators: %s: list such as Visitors 5 min, Dashboard 12 min
+#: includes/class-nhg-page.php:186
+#, php-format
+msgid "Saved for: %s."
+msgstr "节省对象：%s。"
+
+#. translators: %s: number of connections
+#: includes/class-nhg-page.php:187
+#, php-format
+msgid "Connections avoided: %s."
+msgstr "已避免的连接：%s。"
+
+#. translators: %s: number of connections
+#: includes/class-nhg-page.php:188
+#, php-format
+msgid "Cut short by a time limit: %s."
+msgstr "因时间限制而截短：%s。"
+
+#. translators: %s: number of connections
+#: includes/class-nhg-page.php:189
+#, php-format
+msgid "For %s of them there was no earlier measurement, so their time is not included."
+msgstr "其中 %s 个没有先前的测量数据，因此未计入其时间。"
+
+#. translators: %s: number of days
+#: includes/class-nhg-page.php:216
+#, php-format
+msgid "Last %s days"
+msgstr "最近 %s 天"
+
+#: includes/class-nhg-page.php:217 includes/class-nhg-page.php:230
+msgid "Saved"
+msgstr "已节省"
+
+#: includes/class-nhg-page.php:217 includes/class-nhg-page.php:230
+msgid "Waited"
+msgstr "已等待"
+
+#. translators: %s: time
+#: includes/class-nhg-page.php:222
+#, php-format
+msgid "Saved: %s"
+msgstr "已节省：%s"
+
+#. translators: %s: time
+#: includes/class-nhg-page.php:222
+#, php-format
+msgid "Waited: %s"
+msgstr "已等待：%s"
+
+#: includes/class-nhg-page.php:225
+msgid "Today"
+msgstr "今天"
+
+#: includes/class-nhg-page.php:228
+msgid "Show as a table"
+msgstr "以表格显示"
+
+#: includes/class-nhg-page.php:230
+msgid "Day"
+msgstr "日期"
+
+#: includes/class-nhg-page.php:255
+msgid "Where the time goes"
+msgstr "时间花在哪里"
+
+#: includes/class-nhg-page.php:255
+msgid "How long your site waited for other servers, by plugin. Choose a plugin to see its addresses."
+msgstr "您的站点等待其他服务器的时间，按插件统计。选择一个插件即可查看它的地址。"
+
+#: includes/class-nhg-page.php:258
+msgid "The report table could not be created in the database, so connections are only written to the log file. Ask your host whether the database user may create tables."
+msgstr "无法在数据库中创建报告表，因此连接只写入日志文件。请询问主机商数据库用户是否有权创建表。"
+
+#: includes/class-nhg-page.php:261
+msgid "Recording is off, so this report does not grow. Turn on “Log connections” below."
+msgstr "记录已关闭，因此此报告不会增加。请在下方开启“记录连接”。"
+
+#: includes/class-nhg-page.php:265
+msgid "There is no report yet. Work with the site and the dashboard for a few minutes and check again."
+msgstr "目前还没有报告。请先使用站点和仪表盘几分钟，然后再查看。"
+
+#: includes/class-nhg-page.php:267 includes/class-nhg-page.php:482
+msgid "Who waited"
+msgstr "谁在等待"
+
+#: includes/class-nhg-page.php:268 includes/class-nhg-page.php:483
+msgid "Everyone"
+msgstr "所有人"
+
+#: includes/class-nhg-page.php:273
+msgid "Visitors: pages of the site. Dashboard: you and other users in wp-admin. Background: the cron and other work nobody waits for."
+msgstr "访客：站点页面。仪表盘：您和 wp-admin 中的其他用户。后台任务：cron 以及无人等待的其他工作。"
+
+#: includes/class-nhg-page.php:273
+msgid "Older records do not say who waited; they only count under “Everyone”."
+msgstr "较早的记录没有说明是谁在等待；它们只计入“所有人”。"
+
+#: includes/class-nhg-page.php:280
+msgid "Block or cache addresses"
+msgstr "拦截或缓存地址"
+
+#: includes/class-nhg-page.php:281
+msgid "Download summary report"
+msgstr "下载摘要报告"
+
+#: includes/class-nhg-page.php:282
+msgid "Download txt"
+msgstr "下载 txt"
+
+#: includes/class-nhg-page.php:283
+msgid "Clear the connection report, the time saved and the log file?"
+msgstr "是否清除连接报告、节省的时间和日志文件？"
+
+#: includes/class-nhg-page.php:283
+msgid "Clear the connection report"
+msgstr "清除连接报告"
+
+#: includes/class-nhg-page.php:286 includes/class-nhg-page.php:287
+msgid "Report text"
+msgstr "报告文本"
+
+#: includes/class-nhg-page.php:302
+msgid "No connection has been recorded for this group yet."
+msgstr "此分组尚无连接记录。"
+
+#: includes/class-nhg-page.php:331
+msgid "Others"
+msgstr "其他"
+
+#: includes/class-nhg-page.php:337
+msgid "Slowest addresses"
+msgstr "最慢的地址"
+
+#: includes/class-nhg-page.php:339 includes/class-nhg-page.php:720 includes/class-nhg-page.php:730
+msgid "Maximum"
+msgstr "最大值"
+
+#: includes/class-nhg-page.php:339
+msgid "Average"
+msgstr "平均"
+
+#: includes/class-nhg-page.php:340
+msgid "Address"
+msgstr "地址"
+
+#: includes/class-nhg-page.php:340 includes/class-nhg-page.php:346
+msgid "Plugin / theme"
+msgstr "插件 / 主题"
+
+#: includes/class-nhg-page.php:340 includes/class-nhg-page.php:347
+msgid "Count"
+msgstr "次数"
+
+#: includes/class-nhg-page.php:474
+msgid "“Block” closes the connection completely. “Cache” is for licenses: the same valid response is kept for a few hours and the license is not cut off."
+msgstr "“拦截”会完全关闭连接。“缓存”用于许可证：同一个有效响应会保存几个小时，许可证不会被切断。"
+
+#: includes/class-nhg-page.php:479
+msgid "Relevant to this site"
+msgstr "与本站相关"
+
+#: includes/class-nhg-page.php:480
+msgid "All connections"
+msgstr "所有连接"
+
+#. translators: %s: Visitors, Dashboard or Background
+#: includes/class-nhg-page.php:485
+#, php-format
+msgid "Only: %s"
+msgstr "仅：%s"
+
+#: includes/class-nhg-page.php:488 includes/class-nhg-page.php:488
+msgid "Search: plugin, domain or description…"
+msgstr "搜索：插件、域名或说明…"
+
+#: includes/class-nhg-page.php:489
+msgid "Select recommended (ads and notices)"
+msgstr "选择推荐项（广告和通知）"
+
+#: includes/class-nhg-page.php:490
+msgid "Clear all"
+msgstr "全部取消"
+
+#: includes/class-nhg-page.php:493 includes/class-nhg-page.php:506 includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1181
+msgid "Type"
+msgstr "类型"
+
+#: includes/class-nhg-page.php:494
+msgid "All"
+msgstr "全部"
+
+#: includes/class-nhg-page.php:498
+msgid "Seen only"
+msgstr "仅已发现的"
+
+#: includes/class-nhg-page.php:499
+msgid "Switched on"
+msgstr "已开启"
+
+#: includes/class-nhg-page.php:506
+msgid "Description and address"
+msgstr "说明和地址"
+
+#: includes/class-nhg-page.php:506
+msgid "Impact on speed"
+msgstr "对速度的影响"
+
+#: includes/class-nhg-page.php:506 includes/class-nhg-page.php:521 includes/class-nhg-page.php:655
+msgid "Block"
+msgstr "拦截"
+
+#: includes/class-nhg-page.php:506 includes/class-nhg-page.php:522
+msgid "Cache"
+msgstr "缓存"
+
+#. translators: %s: time span such as 5 hours
+#: includes/class-nhg-page.php:517
+#, php-format
+msgid "On trial, opens again in %s"
+msgstr "试用中，%s后重新放行"
+
+#: includes/class-nhg-page.php:527
+msgid "Nothing matches. Change the filter or the search."
+msgstr "没有匹配项。请更改筛选条件或搜索词。"
+
+#: includes/class-nhg-page.php:529
+msgid "Blocking “license”, “payment / SMS” and “plugin function” items can lock a theme or stop orders, login codes and emails. For licenses, “cache” is safer. If both are on, block wins."
+msgstr "拦截“许可证”“支付 / 短信”和“插件功能”项可能会锁定主题，或使订单、登录验证码和邮件中断。对于许可证，“缓存”更安全。如果两者都开启，则以拦截为准。"
+
+#: includes/class-nhg-page.php:535
+msgid "Take a whole plugin offline"
+msgstr "让整个插件离线"
+
+#: includes/class-nhg-page.php:535
+msgid "All external connections of the selected plugin are closed (only wordpress.org stays open). Use it only for plugins that do not need the internet or a license."
+msgstr "所选插件的所有外部连接都将关闭（仅保留 wordpress.org）。仅用于不需要联网或许可证的插件。"
+
+#: includes/class-nhg-page.php:536 includes/class-nhg-page.php:536
+msgid "Search plugin…"
+msgstr "搜索插件…"
+
+#: includes/class-nhg-page.php:548
+msgid "License response cache time"
+msgstr "许可证响应缓存时间"
+
+#: includes/class-nhg-page.php:548
+msgid "A successful license response is kept for this long so the server is not contacted every time."
+msgstr "成功的许可证响应会保存这么长时间，避免每次都联系服务器。"
+
+#: includes/class-nhg-page.php:551
+msgid "Less"
+msgstr "减少"
+
+#: includes/class-nhg-page.php:552
+msgid "Cache time in hours"
+msgstr "缓存时间（小时）"
+
+#: includes/class-nhg-page.php:553
+msgid "More"
+msgstr "增加"
+
+#: includes/class-nhg-page.php:554
+msgid "hours"
+msgstr "小时"
+
+#: includes/class-nhg-page.php:555
+msgid "Preset values"
+msgstr "预设值"
+
+#: includes/class-nhg-page.php:556 includes/class-nhg-page.php:1012
+msgid "1 hour"
+msgstr "1 小时"
+
+#: includes/class-nhg-page.php:556
+msgid "6 hours"
+msgstr "6 小时"
+
+#: includes/class-nhg-page.php:556
+msgid "12 hours"
+msgstr "12 小时"
+
+#: includes/class-nhg-page.php:556
+msgid "1 day"
+msgstr "1 天"
+
+#: includes/class-nhg-page.php:556
+msgid "3 days"
+msgstr "3 天"
+
+#. translators: %s: number of stored answers
+#: includes/class-nhg-page.php:562
+#, php-format
+msgid "Forget the stored answers (%s)"
+msgstr "清除已保存的响应（%s）"
+
+#: includes/class-nhg-page.php:563
+msgid "Use this after you renew or change a license, so the new answer is read at once."
+msgstr "续订或更换许可证后使用此功能，以便立即读取新的响应。"
+
+#: includes/class-nhg-page.php:569
+msgid "Manual blocking"
+msgstr "手动拦截"
+
+#: includes/class-nhg-page.php:570
+msgid "One address per line in the form <code>domain/path</code> (prefix); for example <code>example.com/ads/</code>"
+msgstr "每行一个地址，格式为 <code>域名/路径</code>（前缀）；例如 <code>example.com/ads/</code>"
+
+#: includes/class-nhg-page.php:574
+msgid "Write <code>{id}</code> for a part that changes, such as an order number: <code>example.com/orders/{id}/</code>"
+msgstr "会变化的部分（例如订单号）请写成 <code>{id}</code>：<code>example.com/orders/{id}/</code>"
+
+#: includes/class-nhg-page.php:584
+msgid "Not seen yet"
+msgstr "尚未发现"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:589
+#, php-format
+msgid "%s times"
+msgstr "%s 次"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591
+#, php-format
+msgid "%s blocked"
+msgstr "%s 次被拦截"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591
+#, php-format
+msgid "%s from cache"
+msgstr "%s 次来自缓存"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591
+#, php-format
+msgid "%s failed"
+msgstr "%s 次失败"
+
+#. translators: %s: number of requests
+#: includes/class-nhg-page.php:591 includes/class-nhg-page.php:739
+#, php-format
+msgid "%s cut short"
+msgstr "%s 次被截短"
+
+#. translators: %s: longest wait time
+#: includes/class-nhg-page.php:601
+#, php-format
+msgid "max %s"
+msgstr "最大 %s"
+
+#. translators: %s: time
+#: includes/class-nhg-page.php:614
+#, php-format
+msgid "saved about %s"
+msgstr "节省约 %s"
+
+#: includes/class-nhg-page.php:629
+msgid "The whole plugin is offline"
+msgstr "整个插件处于离线状态"
+
+#: includes/class-nhg-page.php:652
+msgid "Blocks on trial"
+msgstr "试用中的拦截"
+
+#: includes/class-nhg-page.php:652
+msgid "Check whether the site, orders and logins still work. If you do not decide, a block opens again by itself when its time is over."
+msgstr "请检查站点、订单和登录是否仍然正常。如果您不做决定，拦截会在到期后自动解除。"
+
+#: includes/class-nhg-page.php:655 includes/class-nhg-page.php:662 includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1076
+msgid "Status"
+msgstr "状态"
+
+#: includes/class-nhg-page.php:655
+msgid "Your decision"
+msgstr "您的决定"
+
+#. translators: %s: time span such as 5 hours
+#: includes/class-nhg-page.php:663
+#, php-format
+msgid "Blocked, opens again in %s"
+msgstr "已拦截，%s后重新放行"
+
+#. translators: %s: date and time
+#: includes/class-nhg-page.php:664
+#, php-format
+msgid "Trial ended, open again since %s"
+msgstr "试用已结束，自 %s 起重新放行"
+
+#: includes/class-nhg-page.php:666
+msgid "Keep the block"
+msgstr "保留拦截"
+
+#: includes/class-nhg-page.php:666
+msgid "Block for good"
+msgstr "永久拦截"
+
+#: includes/class-nhg-page.php:667
+msgid "Open now"
+msgstr "立即放行"
+
+#: includes/class-nhg-page.php:667
+msgid "Leave it open"
+msgstr "保持放行"
+
+#: includes/class-nhg-page.php:676
+msgid "Keep all blocks"
+msgstr "保留所有拦截"
+
+#: includes/class-nhg-page.php:677
+msgid "Open all now"
+msgstr "立即全部放行"
+
+#. translators: %s: server name
+#: includes/class-nhg-page.php:712
+#, php-format
+msgid "Time limit for %s"
+msgstr "%s 的时间限制"
+
+#: includes/class-nhg-page.php:716
+msgid "Time limit per server"
+msgstr "每个服务器的时间限制"
+
+#: includes/class-nhg-page.php:716
+msgid "Plugins decide themselves how long they wait for a server, often 10 to 30 seconds. With a limit the server is still asked, but nobody waits longer than this."
+msgstr "插件自行决定等待服务器多久，通常为 10 到 30 秒。设置限制后仍会向服务器发出请求，但任何人都不会等待超过这个时间。"
+
+#: includes/class-nhg-page.php:720
+msgid "Server"
+msgstr "服务器"
+
+#: includes/class-nhg-page.php:720 includes/class-nhg-page.php:729
+msgid "Usual time"
+msgstr "通常耗时"
+
+#: includes/class-nhg-page.php:720 includes/class-nhg-page.php:731
+msgid "Wait at most"
+msgstr "最长等待"
+
+#: includes/class-nhg-page.php:733
+msgid "Payment, SMS or email: keeps its own time"
+msgstr "支付、短信或邮件：保持自己的时间"
+
+#. translators: %s: domain name
+#: includes/class-nhg-page.php:736
+#, php-format
+msgid "Like %s"
+msgstr "与 %s 相同"
+
+#: includes/class-nhg-page.php:736 includes/class-nhg-page.php:758
+msgid "No limit"
+msgstr "无限制"
+
+#: includes/class-nhg-page.php:743
+msgid "This server usually needs longer"
+msgstr "该服务器通常需要更长时间"
+
+#: includes/class-nhg-page.php:753
+msgid "No server has made your site wait for a second or longer yet."
+msgstr "目前还没有服务器让您的站点等待一秒或更久。"
+
+#: includes/class-nhg-page.php:756
+msgid "Another server"
+msgstr "其他服务器"
+
+#: includes/class-nhg-page.php:758
+msgid "Time limit for this server"
+msgstr "此服务器的时间限制"
+
+#: includes/class-nhg-page.php:760
+msgid "Choose more than the usual time: a plugin that is cut off gets no answer that time. A limit also covers the subdomains. Downloads and payment, SMS and email services always keep their own time. If the circuit breaker is on, reaching the limit counts as a failure."
+msgstr "请选择大于通常耗时的值：被中断的插件这一次得不到响应。限制也适用于子域名。下载以及支付、短信和邮件服务始终保持自己的时间。如果熔断器已开启，达到限制会计为一次失败。"
+
+#. translators: %s: number of seconds
+#: includes/class-nhg-page.php:770 includes/class-nhg-page.php:1392
+#, php-format
+msgid "%s s"
+msgstr "%s 秒"
+
+#: includes/class-nhg-page.php:814
+msgid "Ready-made widgets and ads"
+msgstr "现成的小工具和广告"
+
+#: includes/class-nhg-page.php:814
+msgid "Each item is switched on separately."
+msgstr "每一项单独开启。"
+
+#: includes/class-nhg-page.php:817
+msgid "WordPress news widget"
+msgstr "WordPress 新闻小工具"
+
+#: includes/class-nhg-page.php:817
+msgid "“Events and News” and the planet news."
+msgstr "“活动和新闻”以及行星新闻。"
+
+#: includes/class-nhg-page.php:818
+msgid "ParsiDate: external widget and feed"
+msgstr "ParsiDate：外部小工具和新闻源"
+
+#: includes/class-nhg-page.php:818
+msgid "Hides the ParsiDate dashboard widget (external banner and news feed) and closes its sponsors.json and wp-parsi.com connections. The Jalali calendar stays untouched."
+msgstr "隐藏 ParsiDate 仪表盘小工具（外部横幅和新闻源），并关闭其 sponsors.json 和 wp-parsi.com 连接。波斯历（太阳历）保持不变。"
+
+#: includes/class-nhg-page.php:819
+msgid "Elementor news widget"
+msgstr "Elementor 新闻小工具"
+
+#: includes/class-nhg-page.php:819
+msgid "Version and tool ads."
+msgstr "版本和工具广告。"
+
+#: includes/class-nhg-page.php:820
+msgid "Yoast widget feed"
+msgstr "Yoast 小工具源"
+
+#: includes/class-nhg-page.php:820
+msgid "The SEO score stays; only the English feed is hidden."
+msgstr "SEO 评分保留；仅隐藏英文新闻源。"
+
+#: includes/class-nhg-page.php:821
+msgid "Jetpack: offline mode"
+msgstr "Jetpack：离线模式"
+
+#: includes/class-nhg-page.php:821
+msgid "The connection to WordPress.com and the Jetpack connections (including the bundle inside WooCommerce) are cut."
+msgstr "切断与 WordPress.com 的连接和 Jetpack 连接（包括 WooCommerce 内置的那一部分）。"
+
+#: includes/class-nhg-page.php:822
+msgid "Persian WooCommerce SMS ads"
+msgstr "波斯语 WooCommerce 短信广告"
+
+#: includes/class-nhg-page.php:822
+msgid "The national SMS banner and plugin install suggestions."
+msgstr "全国短信横幅和插件安装建议。"
+
+#: includes/class-nhg-page.php:827
+msgid "Hide promotional notices"
+msgstr "隐藏推广通知"
+
+#: includes/class-nhg-page.php:827
+msgid "Errors and “new version” notices always stay."
+msgstr "错误和“新版本”通知始终保留。"
+
+#: includes/class-nhg-page.php:829
+msgid "Enable the keyword filter for notices"
+msgstr "启用通知关键词过滤"
+
+#: includes/class-nhg-page.php:830 includes/class-nhg-page.php:830
+msgid "One keyword per line, for example: Digits jacket"
+msgstr "每行一个关键词，例如：Digits jacket"
+
+#: includes/class-nhg-page.php:831
+msgid "The filter looks at the text of a notice. To match its links as well, write a part of their address, such as example.com/offer."
+msgstr "筛选器检查通知的文字。如需同时匹配其中的链接，请写上链接地址的一部分，例如 example.com/offer。"
+
+#: includes/class-nhg-page.php:837
+msgid "Dashboard widgets of this site"
+msgstr "本站仪表盘小工具"
+
+#: includes/class-nhg-page.php:837
+msgid "All the widgets that have been seen on this site's dashboard, with the name of the plugin that created them. A ticked widget is never created, so its feed and ad banner are not fetched from an external server either."
+msgstr "在本站仪表盘上发现的所有小工具，附带创建它们的插件名称。勾选的小工具根本不会被创建，因此它的新闻源和广告横幅也不会从外部服务器获取。"
+
+#. translators: %s: URL of the Dashboard page
+#: includes/class-nhg-page.php:840
+#, php-format
+msgid "There is no list yet. Open the <a href=\"%s\">Dashboard</a> page once and come back here."
+msgstr "目前还没有列表。请打开一次<a href=\"%s\">仪表盘</a>页面，然后回到这里。"
+
+#: includes/class-nhg-page.php:853
+msgid "Admin menu"
+msgstr "管理菜单"
+
+#: includes/class-nhg-page.php:853
+msgid "Every ticked item is hidden from the side menu. The plugin stays active and its settings still open by direct address. “Dashboard”, “Settings” and “Plugins” are not in this list so you never lose access."
+msgstr "每个勾选的项目都会从侧边菜单中隐藏。插件保持启用，其设置仍可通过直接地址打开。“仪表盘”“设置”和“插件”不在此列表中，以免您失去访问权限。"
+
+#: includes/class-nhg-page.php:856
+msgid "There is no list yet. Open another admin page and come back here."
+msgstr "目前还没有列表。请打开另一个管理页面，然后回到这里。"
+
+#: includes/class-nhg-page.php:869
+msgid "Remove dashboard widgets of the selected plugins"
+msgstr "移除所选插件的仪表盘小工具"
+
+#: includes/class-nhg-page.php:869
+msgid "The widget code does not run and its feed and banner are not fetched from an external server."
+msgstr "小工具代码不会运行，其新闻源和横幅也不会从外部服务器获取。"
+
+#: includes/class-nhg-page.php:886
+msgid "These tools change files that every site of the network shares. The network administrator can use them in the settings of the main site."
+msgstr "这些工具会更改网络中所有站点共用的文件。网络管理员可以在主站点的设置中使用它们。"
+
+#: includes/class-nhg-page.php:893
+msgid "Installed"
+msgstr "已安装"
+
+#: includes/class-nhg-page.php:894 includes/class-nhg-page.php:1124
+msgid "Not installed"
+msgstr "未安装"
+
+#: includes/class-nhg-page.php:895
+msgid "Outdated — it is updated when you save"
+msgstr "已过期 — 保存时会更新"
+
+#: includes/class-nhg-page.php:896
+msgid "Still present — it is removed when you save"
+msgstr "仍然存在 — 保存时会移除"
+
+#: includes/class-nhg-page.php:897
+msgid "Not writable"
+msgstr "不可写"
+
+#: includes/class-nhg-page.php:898
+msgid "Your own file (kept untouched)"
+msgstr "您自己的文件（保持不动）"
+
+#: includes/class-nhg-page.php:899
+msgid "Off by your own line (kept untouched)"
+msgstr "已由您自己的代码行关闭（保持不动）"
+
+#: includes/class-nhg-page.php:900
+msgid "On by your own line (kept untouched)"
+msgstr "已由您自己的代码行开启（保持不动）"
+
+#: includes/class-nhg-page.php:901
+msgid "Not used on Nginx"
+msgstr "Nginx 上不使用"
+
+#: includes/class-nhg-page.php:902
+msgid "Off"
+msgstr "关闭"
+
+#: includes/class-nhg-page.php:910
+msgid "WordPress default"
+msgstr "WordPress 默认"
+
+#: includes/class-nhg-page.php:910
+msgid "Slow down (use the interval)"
+msgstr "减速（使用间隔）"
+
+#: includes/class-nhg-page.php:910
+msgid "Turn off"
+msgstr "关闭"
+
+#: includes/class-nhg-page.php:914
+msgid "Fast 404"
+msgstr "快速 404"
+
+#: includes/class-nhg-page.php:914
+msgid "Scanner bots probe hundreds of strange addresses (.env, backup files, fake PHP files). Instead of loading WordPress, the database, CSS and JS for each one, a light static 404 page is returned immediately."
+msgstr "扫描机器人会尝试数百个奇怪的地址（.env、备份文件、伪造的 PHP 文件）。无需为每个请求加载 WordPress、数据库、CSS 和 JS，而是立即返回一个轻量的静态 404 页面。"
+
+#: includes/class-nhg-page.php:918
+msgid "Enable fast 404"
+msgstr "启用快速 404"
+
+#: includes/class-nhg-page.php:918
+msgid "Every address that does not exist gets one light page instead of the 404 page of your theme. Files that do exist, such as wp-comments-post.php and wp-signup.php, keep working."
+msgstr "每个不存在的地址都会得到一个轻量页面，而不是主题的 404 页面。已存在的文件（如 wp-comments-post.php 和 wp-signup.php）照常工作。"
+
+#: includes/class-nhg-page.php:919
+msgid "Strict mode"
+msgstr "严格模式"
+
+#: includes/class-nhg-page.php:919
+msgid "Also blocks existing script files outside the WordPress core, plugins and themes folders. May break custom scripts placed in the site root."
+msgstr "同时会拦截 WordPress 核心、插件和主题目录之外已存在的脚本文件。可能会影响放在站点根目录的自定义脚本。"
+
+#: includes/class-nhg-page.php:923
+msgid "Addresses that WordPress should answer itself (one per line)"
+msgstr "应由 WordPress 自行响应的地址（每行一个）"
+
+#: includes/class-nhg-page.php:925
+msgid "For old addresses that you redirect, such as <code>/old-product.php</code>. An asterisk stands for anything: <code>/old-shop/*</code>"
+msgstr "用于您已重定向的旧地址，例如 <code>/old-product.php</code>。星号代表任意内容：<code>/old-shop/*</code>"
+
+#: includes/class-nhg-page.php:927
+msgid "Installation status"
+msgstr "安装状态"
+
+#: includes/class-nhg-page.php:929 includes/class-nhg-page.php:966 includes/class-nhg-page.php:1120
+msgid "mu-plugin file"
+msgstr "mu-plugin 文件"
+
+#: includes/class-nhg-page.php:930
+msgid "404.html page"
+msgstr "404.html 页面"
+
+#: includes/class-nhg-page.php:931
+msgid ".htaccess block"
+msgstr ".htaccess 代码块"
+
+#: includes/class-nhg-page.php:934
+msgid "Install / repair .htaccess"
+msgstr "安装 / 修复 .htaccess"
+
+#: includes/class-nhg-page.php:935
+msgid "Regenerate 404.html"
+msgstr "重新生成 404.html"
+
+#: includes/class-nhg-page.php:936
+msgid "Remove .htaccess block"
+msgstr "移除 .htaccess 代码块"
+
+#: includes/class-nhg-page.php:939 includes/class-nhg-page.php:941
+msgid "Nginx configuration"
+msgstr "Nginx 配置"
+
+#: includes/class-nhg-page.php:939
+msgid "Install by hand"
+msgstr "手动安装"
+
+#: includes/class-nhg-page.php:940
+msgid "Nginx does not use .htaccess; add this to your server configuration. Fake PHP files are handled by the mu-plugin."
+msgstr "Nginx 不使用 .htaccess；请将此添加到服务器配置中。伪造的 PHP 文件由 mu-plugin 处理。"
+
+#: includes/class-nhg-page.php:940
+msgid "If automatic installation is not possible, put 404.html in the main folder of your site (where .htaccess is) and add this code to the top of .htaccess (before “# BEGIN WordPress”)."
+msgstr "如果无法自动安装，请将 404.html 放在站点主文件夹中（.htaccess 所在位置），并把此代码添加到 .htaccess 顶部（“# BEGIN WordPress”之前）。"
+
+#: includes/class-nhg-page.php:941
+msgid "Code to add to .htaccess"
+msgstr "需添加到 .htaccess 的代码"
+
+#: includes/class-nhg-page.php:944
+msgid "Download Nginx snippet"
+msgstr "下载 Nginx 配置片段"
+
+#: includes/class-nhg-page.php:944
+msgid "Download .htaccess snippet"
+msgstr "下载 .htaccess 代码"
+
+#: includes/class-nhg-page.php:945
+msgid "Download 404.html"
+msgstr "下载 404.html"
+
+#: includes/class-nhg-page.php:952
+msgid "Heartbeat control"
+msgstr "Heartbeat 控制"
+
+#: includes/class-nhg-page.php:952
+msgid "WordPress sends a background request (Heartbeat) every 15–60 seconds for autosave, post locking and notices. On weak hosts this alone can overload the server. Control it separately for each part of the site."
+msgstr "WordPress 每 15–60 秒会发送一次后台请求（Heartbeat），用于自动保存、文章锁定和通知。在配置较弱的主机上，仅此一项就可能让服务器不堪重负。请针对站点的每个部分分别控制。"
+
+#: includes/class-nhg-page.php:954
+msgid "Enable heartbeat control"
+msgstr "启用 Heartbeat 控制"
+
+#: includes/class-nhg-page.php:954
+msgid "A separate mu-plugin file is created; off = default WordPress behavior."
+msgstr "会创建一个独立的 mu-plugin 文件；关闭 = WordPress 默认行为。"
+
+#: includes/class-nhg-page.php:956
+msgid "Post editor"
+msgstr "文章编辑器"
+
+#: includes/class-nhg-page.php:956
+msgid "Other admin pages"
+msgstr "其他管理页面"
+
+#: includes/class-nhg-page.php:956
+msgid "Front-end (visitors)"
+msgstr "前台（访客）"
+
+#: includes/class-nhg-page.php:963
+msgid "Interval when slowed (seconds)"
+msgstr "减速时的间隔（秒）"
+
+#: includes/class-nhg-page.php:963
+msgid "For example 300 = every 5 minutes, 600 = every 10 minutes. The post editor never waits longer than 120 seconds, so that autosave and post locking keep working."
+msgstr "例如 300 = 每 5 分钟，600 = 每 10 分钟。文章编辑器的等待时间绝不超过 120 秒，以便自动保存和文章锁定继续工作。"
+
+#: includes/class-nhg-page.php:965
+msgid "Turning it off in the post editor disables autosave and post locking while editing."
+msgstr "在文章编辑器中关闭会在编辑期间禁用自动保存和文章锁定。"
+
+#. translators: %s: time span such as 5 minutes
+#: includes/class-nhg-page.php:979
+#, php-format
 msgid "%s ago"
 msgstr "%s前"
 
+#: includes/class-nhg-page.php:982
+msgid "WordPress cron (wp-cron)"
+msgstr "WordPress 计划任务 (wp-cron)"
+
+#: includes/class-nhg-page.php:982
+msgid "By default WordPress runs its scheduled tasks (scheduled posts, emails, backups, WooCommerce jobs) during visitors’ page loads. This slows pages down and wastes resources. Turn it off here and let the server run it on a fixed schedule instead."
+msgstr "WordPress 默认在访客加载页面时运行计划任务（定时发布、邮件、备份、WooCommerce 任务）。这会拖慢页面并浪费资源。在此将其关闭，改由服务器按固定时间表运行。"
+
+#: includes/class-nhg-page.php:985
+msgid "Disable the built-in WordPress cron"
+msgstr "禁用 WordPress 内置计划任务"
+
+#: includes/class-nhg-page.php:985
+msgid "Adds DISABLE_WP_CRON to wp-config.php. Add the server cron job below first, otherwise scheduled tasks stop running."
+msgstr "向 wp-config.php 添加 DISABLE_WP_CRON。请先添加下方的服务器计划任务，否则计划任务将停止运行。"
+
+#: includes/class-nhg-page.php:988
+msgid "wp-config.php setting"
+msgstr "wp-config.php 设置"
+
+#: includes/class-nhg-page.php:989
+msgid "Last successful run"
+msgstr "上次成功运行"
+
+#: includes/class-nhg-page.php:989
+msgid "Not recorded yet"
+msgstr "尚无记录"
+
+#: includes/class-nhg-page.php:992
+msgid "Run by"
+msgstr "触发方式"
+
+#: includes/class-nhg-page.php:992
+msgid "Server cron command"
+msgstr "服务器 cron 命令"
+
+#: includes/class-nhg-page.php:992
+msgid "Web request (visitor or URL)"
+msgstr "Web 请求（访客或网址）"
+
+#: includes/class-nhg-page.php:996
+msgid "Last failed run"
+msgstr "上次失败运行"
+
+#: includes/class-nhg-page.php:1000
+msgid "Next scheduled task"
+msgstr "下一个计划任务"
+
+#. translators: %s: time span such as 5 minutes
+#: includes/class-nhg-page.php:1000
+#, php-format
 msgid "in %s"
 msgstr "%s后"
 
+#. translators: %s: number of minutes
+#: includes/class-nhg-page.php:1004
+#, php-format
+msgid "Scheduled tasks are %s minutes overdue. Check that the server cron job below exists."
+msgstr "计划任务已延迟 %s 分钟。请检查下方的服务器计划任务是否存在。"
+
+#: includes/class-nhg-page.php:1009
+msgid "Run the server job every"
+msgstr "服务器任务运行间隔"
+
+#. translators: %s: number of minutes
+#: includes/class-nhg-page.php:1012
+#, php-format
+msgid "%s minutes"
+msgstr "%s 分钟"
+
+#. translators: %s: number of hours
+#: includes/class-nhg-page.php:1012
+#, php-format
+msgid "%s hours"
+msgstr "%s 小时"
+
+#: includes/class-nhg-page.php:1016
+msgid "5 minutes suits most sites and shops, 15 minutes is enough for a blog. Use 1 minute only if you need exact timing; more frequent runs only load the server."
+msgstr "多数网站和商店 5 分钟即可，博客 15 分钟足够。仅在需要精确时间时使用 1 分钟；更频繁只会增加服务器负担。"
+
+#: includes/class-nhg-page.php:1016
+msgid "Longer intervals (hours) lower the server load the most, but scheduled posts, emails and WooCommerce jobs then run later (up to that interval)."
+msgstr "较长的间隔（小时）最能减轻服务器负载，但定时发布、邮件和 WooCommerce 任务会更晚运行（最多延迟一个间隔）。"
+
+#: includes/class-nhg-page.php:1017
+msgid "Cron job for cPanel"
+msgstr "cPanel 计划任务"
+
+#: includes/class-nhg-page.php:1018
+msgid "In cPanel open “Cron Jobs” → “Add New Cron Job”. Enter the schedule (or choose the matching “Common Settings”), paste the command and save."
+msgstr "在 cPanel 中打开“Cron Jobs”→“Add New Cron Job”。填写时间表（或选择对应的“Common Settings”），粘贴命令并保存。"
+
+#. translators: %s: PHP version such as 8.2
+#: includes/class-nhg-page.php:1019
+#, php-format
+msgid "Command (matches this site’s PHP %s)"
+msgstr "命令（与本站 PHP %s 匹配）"
+
+#: includes/class-nhg-page.php:1021
 msgid "Copy command only"
 msgstr "仅复制命令"
 
+#: includes/class-nhg-page.php:1022
+msgid "This is the full line (schedule + command), ready for crontab. In the cPanel form, enter the schedule in the time fields and paste only the part after it into the Command field."
+msgstr "这是可直接用于 crontab 的完整一行（时间表 + 命令）。在 cPanel 表单中，请把时间表填入时间字段，只将其后的部分粘贴到 Command 字段。"
+
+#: includes/class-nhg-page.php:1024
+msgid "Other panels and alternative command"
+msgstr "其他面板与备用命令"
+
+#: includes/class-nhg-page.php:1030
+msgid "If wp-config.php cannot be changed automatically, add this line above “That’s all, stop editing!”:"
+msgstr "如果无法自动修改 wp-config.php，请将此行添加到“That’s all, stop editing!”之上："
+
+#: includes/class-nhg-page.php:1047
+msgid "Auto circuit breaker"
+msgstr "自动熔断器"
+
+#: includes/class-nhg-page.php:1047
+msgid "Some servers sometimes cannot reach external services and wait 5 to 15 seconds every time. With this option, a host that keeps failing or is slow in a row is skipped for a while without waiting."
+msgstr "服务器有时无法访问外部服务，每次都要等待 5 到 15 秒。启用此选项后，连续出错或响应缓慢的主机会在一段时间内被直接跳过，无需等待。"
+
+#: includes/class-nhg-page.php:1050
+msgid "Enable"
+msgstr "启用"
+
+#: includes/class-nhg-page.php:1050
+msgid "Off by default. License, payment, SMS and email services are never skipped."
+msgstr "默认关闭。许可证、支付、短信和邮件服务绝不会被跳过。"
+
+#: includes/class-nhg-page.php:1051
+msgid "How long a failing host is skipped (hours)"
+msgstr "故障主机的跳过时长（小时）"
+
+#: includes/class-nhg-page.php:1052
+msgid "Consecutive failures before it activates"
+msgstr "连续失败多少次后启用"
+
+#: includes/class-nhg-page.php:1053
+msgid "A response slower than this (seconds) also counts as a failure"
+msgstr "响应慢于此值（秒）也算作失败"
+
+#: includes/class-nhg-page.php:1056
+msgid "Exempt hosts (one per line)"
+msgstr "豁免主机（每行一个）"
+
+#: includes/class-nhg-page.php:1058
+msgid "These hosts (and their subdomains) are never skipped, even if they are slow or failing. You can also exempt hosts from the table beside this one."
+msgstr "这些主机（及其子域名）永远不会被跳过，即使它们缓慢或故障。您也可以在旁边的表格中豁免主机。"
+
+#: includes/class-nhg-page.php:1063
+msgid "Hosts being watched"
+msgstr "受监视的主机"
+
+#: includes/class-nhg-page.php:1063
+msgid "Only failures recorded since this option was switched on are shown. After the skip period ends it tries once more; if the host is healthy it is removed from the list."
+msgstr "仅显示自启用此选项以来记录的失败。跳过期结束后会再试一次；如果主机正常，则会从列表中移除。"
+
+#: includes/class-nhg-page.php:1066
+msgid "No host has been recorded yet."
+msgstr "尚未记录任何主机。"
+
+#: includes/class-nhg-page.php:1069
+msgid "Host"
+msgstr "主机"
+
+#: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1084
+msgid "Times activated"
+msgstr "启用次数"
+
+#: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1085
+msgid "Last error"
+msgstr "最近错误"
+
+#: includes/class-nhg-page.php:1069 includes/class-nhg-page.php:1086 includes/class-nhg-page.php:1086
+msgid "Exempt from the breaker"
+msgstr "免于熔断"
+
+#. translators: %s: date and time
+#: includes/class-nhg-page.php:1078
+#, php-format
+msgid "Skipped until %s"
+msgstr "跳过至 %s"
+
+#: includes/class-nhg-page.php:1079
+msgid "Release"
+msgstr "释放"
+
+#. translators: %s: number of consecutive failures so far
+#: includes/class-nhg-page.php:1081
+#, php-format
+msgid "Counting (%s)"
+msgstr "计数中 (%s)"
+
+#: includes/class-nhg-page.php:1081
+msgid "Waiting for next try"
+msgstr "等待下次尝试"
+
+#: includes/class-nhg-page.php:1091
+msgid "Release all (clear the list)"
+msgstr "全部释放（清空列表）"
+
+#: includes/class-nhg-page.php:1101
+msgid "Direct PHP connections"
+msgstr "PHP 直接连接"
+
+#: includes/class-nhg-page.php:1102
+msgid "Connections that bypass the WordPress API and go through <code>file_get_contents('http…')</code> or <code>fopen</code> are also recorded in the same table and log (tag \"PHP-GET\"), and the blocking rules apply to them too."
+msgstr "绕过 WordPress API、通过 <code>file_get_contents('http…')</code> 或 <code>fopen</code> 发出的连接，也会记录在同一个表格和日志中（标记为“PHP-GET”），拦截规则同样适用于它们。"
+
+#: includes/class-nhg-page.php:1105
+msgid "Enable deep tracking"
+msgstr "启用深度追踪"
+
+#: includes/class-nhg-page.php:1105
+msgid "Off by default. Try it on a test site first."
+msgstr "默认关闭。请先在测试站点上试用。"
+
+#: includes/class-nhg-page.php:1106
+msgid "allow_url_fopen is disabled on this host; this section has no effect."
+msgstr "此主机已禁用 allow_url_fopen；本部分不起作用。"
+
+#: includes/class-nhg-page.php:1107
+msgid "Limits: <code>curl_exec</code> and <code>fsockopen</code> cannot be intercepted live in plain PHP; the code scan finds them. If a plugin reads <code>$http_response_header</code> or <code>get_headers()</code>, it may not receive the header data while this option is on; if anything breaks, turn this switch off. Requests made by WordPress core itself (without a calling plugin) are left untouched."
+msgstr "限制：<code>curl_exec</code> 和 <code>fsockopen</code> 在纯 PHP 中无法实时拦截；代码扫描可以找到它们。如果某个插件读取 <code>$http_response_header</code> 或 <code>get_headers()</code>，在此选项开启时可能拿不到响应头数据；如有异常，请关闭此开关。WordPress 核心自身的请求（没有调用它的插件）保持不变。"
+
+#: includes/class-nhg-page.php:1113
+msgid "mu-plugin loader"
+msgstr "mu-plugin 加载器"
+
+#: includes/class-nhg-page.php:1113
+msgid "Makes the plugin load before all the others so no connection escapes it."
+msgstr "让插件先于其他插件加载，确保没有连接漏网。"
+
+#: includes/class-nhg-page.php:1116
+msgid "Load before other plugins (mu-plugin loader)"
+msgstr "先于其他插件加载（mu-plugin 加载器）"
+
+#: includes/class-nhg-page.php:1116
+msgid "Creates one small file in wp-content/mu-plugins. Nothing is created outside the plugin folder until you turn this on and save."
+msgstr "会在 wp-content/mu-plugins 中创建一个小文件。在您开启并保存之前，不会在插件文件夹之外创建任何内容。"
+
+#: includes/class-nhg-page.php:1121
+msgid "Installed and active"
+msgstr "已安装并启用"
+
+#: includes/class-nhg-page.php:1122
+msgid "Outdated"
+msgstr "已过期"
+
+#: includes/class-nhg-page.php:1123
+msgid "The mu-plugins folder is not writable"
+msgstr "mu-plugins 文件夹不可写"
+
+#: includes/class-nhg-page.php:1128
+msgid "Install / repair again"
+msgstr "重新安装 / 修复"
+
+#: includes/class-nhg-page.php:1138
+msgid "Plugin code scan"
+msgstr "插件代码扫描"
+
+#: includes/class-nhg-page.php:1139
+msgid "Reads the PHP files of all plugins and themes and lists where <code>curl</code>, <code>fsockopen</code> or <code>file_get_contents('http…')</code> is written directly. It does not run or block anything; it only tells you which plugin has the “ability to connect silently”."
+msgstr "读取所有插件和主题的 PHP 文件，并列出直接写有 <code>curl</code>、<code>fsockopen</code> 或 <code>file_get_contents('http…')</code> 的位置。它不会运行或拦截任何内容；只告诉您哪个插件具备“静默连接的能力”。"
+
+#: includes/class-nhg-page.php:1153
+msgid "Scan plugin code"
+msgstr "扫描插件代码"
+
+#. translators: 1: date and time, 2: number of files
+#: includes/class-nhg-page.php:1154
+#, php-format
+msgid "Last scan: %1$s, %2$s files"
+msgstr "上次扫描：%1$s，%2$s 个文件"
+
+#: includes/class-nhg-page.php:1157
+msgid "Nothing found."
+msgstr "未发现任何内容。"
+
+#. translators: %s: number of places in the code
+#: includes/class-nhg-page.php:1169
+#, php-format
+msgid "Own code: %s"
+msgstr "自身代码：%s"
+
+#. translators: %s: number of places in the code
+#: includes/class-nhg-page.php:1170
+#, php-format
+msgid "Libraries: %s"
+msgstr "库：%s"
+
+#: includes/class-nhg-page.php:1174
+msgid "File"
+msgstr "文件"
+
+#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1182
+msgid "Line"
+msgstr "行"
+
+#: includes/class-nhg-page.php:1174 includes/class-nhg-page.php:1183
+msgid "Site / fixed IP inside the file"
+msgstr "文件内的站点 / 固定 IP"
+
+#: includes/class-nhg-page.php:1180
+msgid "Library"
+msgstr "库"
+
+#: includes/class-nhg-page.php:1183
+msgid "No fixed address — the destination comes from settings or input at run time"
+msgstr "没有固定地址 — 目标在运行时来自设置或输入"
+
+#: includes/class-nhg-page.php:1190
+msgid "A high count inside libraries is usually harmless. False positives are possible too (for example curl for a local address); to be sure, look for that plugin in the connections table."
+msgstr "库中数量较多通常无害。也可能出现误报（例如针对本地地址的 curl）；为确认起见，请在连接表中查找该插件。"
+
+#: includes/class-nhg-page.php:1205
+msgid "✓ Settings saved."
+msgstr "✓ 设置已保存。"
+
+#: includes/class-nhg-page.php:1206
+msgid "✓ Connection report and log file cleared."
+msgstr "✓ 连接报告和日志文件已清除。"
+
+#: includes/class-nhg-page.php:1207
+msgid "✓ The stored license answers were removed."
+msgstr "✓ 已清除保存的许可证响应。"
+
+#: includes/class-nhg-page.php:1208
+msgid "✓ Skipped hosts were released."
+msgstr "✓ 已释放被跳过的主机。"
+
+#: includes/class-nhg-page.php:1216
+msgid "✓ The new blocks are on trial. If you do not keep them, they open again by themselves."
+msgstr "✓ 新的拦截处于试用中。如果您不保留，它们会自动解除。"
+
+#: includes/class-nhg-page.php:1217
+msgid "✓ The block stays."
+msgstr "✓ 拦截已保留。"
+
+#: includes/class-nhg-page.php:1218
+msgid "✓ The connection is open."
+msgstr "✓ 连接已放行。"
+
+#: includes/class-nhg-page.php:1226
+msgid "Payment, SMS and email services always keep their own time, so they got no limit."
+msgstr "支付、短信和邮件服务始终保持自己的时间，因此没有为它们设置限制。"
+
+#: includes/class-nhg-page.php:1230
+msgid "The scan is not finished yet. Press “Scan plugin code” again to continue."
+msgstr "扫描尚未完成。请再次点击“扫描插件代码”以继续。"
+
+#: includes/class-nhg-page.php:1232
+msgid "✓ Plugin code scan completed."
+msgstr "✓ 插件代码扫描完成。"
+
+#: includes/class-nhg-page.php:1236
+msgid "✓ Loader installed."
+msgstr "✓ 加载器已安装。"
+
+#: includes/class-nhg-page.php:1238
+msgid "✕ Loader installation failed (the mu-plugins folder is not writable)."
+msgstr "✕ 加载器安装失败（mu-plugins 文件夹不可写）。"
+
+#: includes/class-nhg-page.php:1245
+msgid ".htaccess is up to date (a backup was saved)."
+msgstr ".htaccess 已是最新（已保存备份）。"
+
+#: includes/class-nhg-page.php:1248
+msgid "The .htaccess block was removed."
+msgstr "已移除 .htaccess 代码块。"
+
+#: includes/class-nhg-page.php:1251
+msgid "404.html was regenerated."
+msgstr "已重新生成 404.html。"
+
+#: includes/class-nhg-page.php:1254
+msgid "This server uses Nginx, which does not use .htaccess. Use the Nginx snippet below."
+msgstr "此服务器使用 Nginx，不使用 .htaccess。请使用下方的 Nginx 配置片段。"
+
+#: includes/class-nhg-page.php:1257
+msgid "Enable Fast 404 and save first."
+msgstr "请先启用“快速 404”并保存。"
+
+#: includes/class-nhg-page.php:1260
+msgid "Could not write 404.html — download it and upload it to the site root."
+msgstr "无法写入 404.html — 请下载后上传到站点根目录。"
+
+#: includes/class-nhg-page.php:1263
+msgid "The site returned a server error after the change, so .htaccess was restored and Fast 404 was switched off."
+msgstr "更改后站点返回服务器错误，因此已恢复 .htaccess 并关闭快速 404。"
+
+#: includes/class-nhg-page.php:1266
+msgid "Could not write .htaccess — download the snippet below and add it yourself."
+msgstr "无法写入 .htaccess — 请下载下方代码并自行添加。"
+
+#: includes/class-nhg-page.php:1274
+msgid "DISABLE_WP_CRON is already defined in wp-config.php by you, so it was left untouched."
+msgstr "您已在 wp-config.php 中自行定义了 DISABLE_WP_CRON，因此未作改动。"
+
+#: includes/class-nhg-page.php:1277
+msgid "The site returned a server error after the change, so wp-config.php was restored."
+msgstr "更改后网站返回了服务器错误，因此已还原 wp-config.php。"
+
+#: includes/class-nhg-page.php:1280
+msgid "Could not find the right place in wp-config.php — add the line shown in the cron card yourself."
+msgstr "在 wp-config.php 中找不到合适的位置——请自行添加 Cron 卡片中显示的那一行。"
+
+#: includes/class-nhg-page.php:1283
+msgid "wp-config.php could not be changed automatically — add the line shown in the cron card yourself."
+msgstr "无法自动修改 wp-config.php——请自行添加 Cron 卡片中显示的那一行。"
+
+#. translators: %s: number of blocks
+#: includes/class-nhg-page.php:1295
+#, php-format
+msgid "Trials that have ended: %s. These connections are open again."
+msgstr "已结束的试用：%s。这些连接已重新放行。"
+
+#: includes/class-nhg-page.php:1295
+msgid "Decide"
+msgstr "去决定"
+
+#: includes/class-nhg-page.php:1346
+msgid "Copy"
+msgstr "复制"
+
+#. translators: %s: number of milliseconds
+#: includes/class-nhg-page.php:1390
+#, php-format
+msgid "%s ms"
+msgstr "%s 毫秒"
+
+#. translators: %s: number of minutes
+#: includes/class-nhg-page.php:1394
+#, php-format
+msgid "%s min"
+msgstr "%s 分钟"
+
+#. translators: %s: number of hours
+#: includes/class-nhg-page.php:1396
+#, php-format
+msgid "%s h"
+msgstr "%s 小时"
+
+#. translators: %s: theme name
+#: includes/class-nhg-page.php:1429
+#, php-format
+msgid "Theme: %s"
+msgstr "主题：%s"
+
+#: includes/class-nhg-page.php:1438
+msgid "WordPress core"
+msgstr "WordPress 核心"
+
+#: includes/class-nhg-report.php:540
+msgid "NIVA Guard — connection report"
+msgstr "NIVA Guard — 连接报告"
+
+#. translators: 1: site URL, 2: date and time, 3: plugin version
+#: includes/class-nhg-report.php:541
+#, php-format
+msgid "Site: %1$s | Date: %2$s UTC | Version: %3$s"
+msgstr "站点：%1$s | 日期：%2$s UTC | 版本：%3$s"
+
+#: includes/class-nhg-report.php:544
+msgid "No connection has been recorded yet."
+msgstr "尚未记录任何连接。"
+
+#. translators: 1: number of connections, 2: number of addresses, 3: total wait in seconds, 4: errors
+#: includes/class-nhg-report.php:549
+#, php-format
+msgid "Connections: %1$d | Addresses: %2$d | Total wait: %3$.1f s | Errors / no response: %4$d"
+msgstr "连接：%1$d | 地址：%2$d | 总等待：%3$.1f 秒 | 错误 / 无响应：%4$d"
+
+#. translators: 1: seconds visitors waited, 2: seconds in the dashboard, 3: seconds in background tasks
+#: includes/class-nhg-report.php:550
+#, php-format
+msgid "Who waited: visitors %1$.1f s | dashboard %2$.1f s | background %3$.1f s"
+msgstr "谁在等待：访客 %1$.1f 秒 | 仪表盘 %2$.1f 秒 | 后台任务 %3$.1f 秒"
+
+#. translators: 1: number of connections, 2: estimated seconds
+#: includes/class-nhg-report.php:551
+#, php-format
+msgid "Avoided connections: %1$d | Time saved (estimate): %2$.1f s"
+msgstr "已避免的连接：%1$d | 节省的时间（估算）：%2$.1f 秒"
+
+#: includes/class-nhg-report.php:553
+msgid "— By plugin (total wait time):"
+msgstr "— 按插件（总等待时间）："
+
+#: includes/class-nhg-report.php:560
+msgid "— Slowest addresses:"
+msgstr "— 最慢的地址："
+
+#. translators: 1: address, 2: number of requests, 3: total seconds, 4: longest seconds, 5: errors, 6: plugin
+#: includes/class-nhg-report.php:563
+#, php-format
+msgid "  %1$-60s  %2$d times  total %3$.1fs  max %4$.1fs  errors:%5$d  [%6$s]"
+msgstr "  %1$-60s  %2$d 次  共计 %3$.1fs  最大 %4$.1fs  错误:%5$d  [%6$s]"
+
+#: includes/class-nhg-rules.php:135 includes/class-nhg-rules.php:136
+msgid "Persian WooCommerce SMS"
+msgstr "波斯语 WooCommerce 短信"
+
+#: includes/class-nhg-rules.php:135
+msgid "Notices and ads (pwsms.json / pwsms.hash)"
+msgstr "通知和广告 (pwsms.json / pwsms.hash)"
+
+#: includes/class-nhg-rules.php:136
+msgid "Notice signature"
+msgstr "通知签名"
+
+#: includes/class-nhg-rules.php:137
+msgid "Persian WooCommerce"
+msgstr "波斯语 WooCommerce"
+
+#: includes/class-nhg-rules.php:137
+msgid "News feed on the dashboard"
+msgstr "仪表盘新闻源"
+
+#: includes/class-nhg-rules.php:138
+msgid "Digits (Mersa Web)"
+msgstr "Digits (Mersa Web)"
+
+#: includes/class-nhg-rules.php:138
+msgid "Advertising panel (ads-api)"
+msgstr "广告面板 (ads-api)"
+
+#: includes/class-nhg-rules.php:139
+msgid "RTL (RTL-CareUnit)"
+msgstr "RTL (RTL-CareUnit)"
+
+#: includes/class-nhg-rules.php:139
+msgid "Notices and ads"
+msgstr "通知和广告"
+
+#: includes/class-nhg-rules.php:140 includes/class-nhg-rules.php:141 includes/class-nhg-rules.php:142 includes/class-nhg-rules.php:143
+msgid "Mahdis Web theme"
+msgstr "Mahdis Web 主题"
+
+#: includes/class-nhg-rules.php:140
+msgid "License verification (every few seconds)"
+msgstr "许可证验证（每隔几秒）"
+
+#: includes/class-nhg-rules.php:141
+msgid "Product authorization"
+msgstr "产品授权"
+
+#: includes/class-nhg-rules.php:142
+msgid "News feed"
+msgstr "新闻源"
+
+#: includes/class-nhg-rules.php:143
+msgid "Version notice (notifier.xml)"
+msgstr "版本通知 (notifier.xml)"
+
+#: includes/class-nhg-rules.php:144 includes/class-nhg-rules.php:145 includes/class-nhg-rules.php:146
+msgid "Buy with Digikala"
+msgstr "通过 Digikala 购买"
+
+#: includes/class-nhg-rules.php:144
+msgid "Notices (notifications.json)"
+msgstr "通知 (notifications.json)"
+
+#: includes/class-nhg-rules.php:145
+msgid "Version check (metadata.json)"
+msgstr "版本检查 (metadata.json)"
+
+#: includes/class-nhg-rules.php:146
+msgid "Order registration and tracking (plugin function)"
+msgstr "订单登记与跟踪（插件功能）"
+
+#: includes/class-nhg-rules.php:147 includes/class-nhg-rules.php:153 includes/class-nhg-rules.php:154 includes/class-nhg-rules.php:155 includes/class-nhg-rules.php:156 includes/class-nhg-rules.php:167 includes/class-nhg-rules.php:168
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: includes/class-nhg-rules.php:147
+msgid "Promotional offers and suggested extensions (promotions / obw-free-extensions)"
+msgstr "促销优惠和推荐扩展 (promotions / obw-free-extensions)"
+
+#: includes/class-nhg-rules.php:148 includes/class-nhg-rules.php:149 includes/class-nhg-rules.php:150 includes/class-nhg-rules.php:151 includes/class-nhg-rules.php:152
+msgid "Jetpack / WordPress.com"
+msgstr "Jetpack / WordPress.com"
+
+#: includes/class-nhg-rules.php:148
+msgid "Connection to WordPress.com (public-api): account check, suggestions, payments"
+msgstr "连接 WordPress.com (public-api)：账户检查、建议、支付"
+
+#: includes/class-nhg-rules.php:149
+msgid "Jetpack server communication (jetpack.wordpress.com)"
+msgstr "Jetpack 服务器通信 (jetpack.wordpress.com)"
+
+#: includes/class-nhg-rules.php:150
+msgid "The jetpack.com site — product recommendations and ads"
+msgstr "jetpack.com 网站 — 产品推荐和广告"
+
+#: includes/class-nhg-rules.php:151
+msgid "Visit statistics (stats.wp.com)"
+msgstr "访问统计 (stats.wp.com)"
+
+#: includes/class-nhg-rules.php:152
+msgid "Tracking pixel (pixel.wp.com)"
+msgstr "跟踪像素 (pixel.wp.com)"
+
+#: includes/class-nhg-rules.php:153
+msgid "WooPayments ads (incentives) — the “Set up WooPayments” banner; unrelated to your own payment gateways"
+msgstr "WooPayments 广告 (incentives) — “设置 WooPayments”横幅；与您自己的支付网关无关"
+
+#: includes/class-nhg-rules.php:154
+msgid "Sending usage statistics to WooCommerce (usage tracking), about half a second"
+msgstr "向 WooCommerce 发送使用统计 (usage tracking)，约半秒"
+
+#: includes/class-nhg-rules.php:155
+msgid "PayPal (webscr): IPN validation and connecting to PayPal — can wait up to 15 seconds from servers that cannot reach PayPal"
+msgstr "PayPal (webscr)：IPN 验证和连接 PayPal — 在无法访问 PayPal 的服务器上最多可能等待 15 秒"
+
+#: includes/class-nhg-rules.php:156
+msgid "Product key check for WooCommerce.com products (product-key-api)"
+msgstr "WooCommerce.com 产品的产品密钥检查 (product-key-api)"
+
+#: includes/class-nhg-rules.php:157 includes/class-nhg-rules.php:158 includes/class-nhg-rules.php:159 includes/class-nhg-rules.php:160
+msgid "WordPress — version and plugin updates"
+msgstr "WordPress — 版本和插件更新"
+
+#: includes/class-nhg-rules.php:157
+msgid "WordPress version check from api.wordpress.org (“System status” page; up to 10 seconds on slow hosts)"
+msgstr "通过 api.wordpress.org 检查 WordPress 版本（“系统状态”页面；在较慢的主机上最长 10 秒）"
+
+#: includes/class-nhg-rules.php:158
+msgid "Theme information from api.wordpress.org (“System status” page)"
+msgstr "通过 api.wordpress.org 获取主题信息（“系统状态”页面）"
+
+#: includes/class-nhg-rules.php:159
+msgid "Plugin update check from api.wordpress.org (security plugins can repeat it several times per page)"
+msgstr "从 api.wordpress.org 检查插件更新（安全插件可能在每个页面重复多次）"
+
+#: includes/class-nhg-rules.php:160
+msgid "Theme update check from api.wordpress.org"
+msgstr "从 api.wordpress.org 检查主题更新"
+
+#: includes/class-nhg-rules.php:161 includes/class-nhg-rules.php:162 includes/class-nhg-rules.php:163
+msgid "LiteSpeed Cache"
+msgstr "LiteSpeed Cache"
+
+#: includes/class-nhg-rules.php:161
+msgid "QUIC.cloud news and notices (wpapi.quic.cloud/news)"
+msgstr "QUIC.cloud 新闻和通知 (wpapi.quic.cloud/news)"
+
+#: includes/class-nhg-rules.php:162
+msgid "QUIC.cloud version check (ver_check)"
+msgstr "QUIC.cloud 版本检查 (ver_check)"
+
+#: includes/class-nhg-rules.php:163
+msgid "QUIC.cloud dashboard (api.quic.cloud/d/dash): statistics and cloud service suggestions"
+msgstr "QUIC.cloud 仪表盘 (api.quic.cloud/d/dash)：统计和云服务建议"
+
+#: includes/class-nhg-rules.php:164 includes/class-nhg-rules.php:165 includes/class-nhg-rules.php:178
+msgid "Better WP Security (Solid Security)"
+msgstr "Better WP Security (Solid Security)"
+
+#: includes/class-nhg-rules.php:164
+msgid "solidwp.com news and promotional posts (dashboard widget and notice), up to 10 seconds"
+msgstr "solidwp.com 新闻和推广文章（仪表盘小工具和通知），最长 10 秒"
+
+#: includes/class-nhg-rules.php:165
+msgid "File-change check: downloads the official file checksums of every plugin from wordpress.org (one request per plugin)"
+msgstr "文件变更检查：从 wordpress.org 下载每个插件的官方文件校验和（每个插件一次请求）"
+
+#: includes/class-nhg-rules.php:166
+msgid "Rank Math SEO"
+msgstr "Rank Math SEO"
+
+#: includes/class-nhg-rules.php:166
+msgid "rankmath.com blog news and posts (news widget and dashboard ad)"
+msgstr "rankmath.com 博客新闻和文章（新闻小工具和仪表盘广告）"
+
+#: includes/class-nhg-rules.php:167
+msgid "Reading the readme from the WordPress svn (up to 10 seconds)"
+msgstr "从 WordPress svn 读取 readme（最长 10 秒）"
+
+#: includes/class-nhg-rules.php:168
+msgid "Plugin version check"
+msgstr "插件版本检查"
+
+#: includes/class-nhg-rules.php:169 includes/class-nhg-rules.php:170
+msgid "Elementor"
+msgstr "Elementor"
+
+#: includes/class-nhg-rules.php:169
+msgid "Editor ads and notices: upgrade to Pro (free-to-pro-upsell), notifications and promotions — when the editor opens"
+msgstr "编辑器广告和通知：升级到 Pro (free-to-pro-upsell)、通知和促销 — 打开编辑器时"
+
+#: includes/class-nhg-rules.php:170
+msgid "my.elementor.com connections (news, library, suggested plugins, and the license of Elementor Pro)"
+msgstr "my.elementor.com 连接（新闻、库、推荐插件以及 Elementor Pro 的许可证）"
+
+#: includes/class-nhg-rules.php:171 includes/class-nhg-rules.php:172
+msgid "WP Rocket"
+msgstr "WP Rocket"
+
+#: includes/class-nhg-rules.php:171
+msgid "Remove Unused CSS jobs sent to WP Rocket's own service (saas.wp-rocket.me)"
+msgstr "发送到 WP Rocket 自有服务（saas.wp-rocket.me）的“移除未使用的 CSS”任务"
+
+#: includes/class-nhg-rules.php:172
+msgid "Remove Unused CSS jobs sent to a third-party server (saas.gpltimes.com) instead of WP Rocket's own — your page addresses and CSS leave the site"
+msgstr "发送到第三方服务器（saas.gpltimes.com）而非 WP Rocket 自有服务的“移除未使用的 CSS”任务 — 您的页面地址和 CSS 会离开站点"
+
+#: includes/class-nhg-rules.php:173 includes/class-nhg-rules.php:174 includes/class-nhg-rules.php:175 includes/class-nhg-rules.php:176 includes/class-nhg-rules.php:184 includes/class-nhg-rules.php:185 includes/class-nhg-rules.php:186
+msgid "Yoast"
+msgstr "Yoast"
+
+#: includes/class-nhg-rules.php:173
+msgid "Yoast SEO (free) translation packages (translationspress)"
+msgstr "Yoast SEO（免费版）翻译包 (translationspress)"
+
+#: includes/class-nhg-rules.php:174
+msgid "Yoast SEO Premium translation packages (translationspress)"
+msgstr "Yoast SEO Premium 翻译包 (translationspress)"
+
+#: includes/class-nhg-rules.php:175
+msgid "Yoast WooCommerce SEO translation packages (translationspress)"
+msgstr "Yoast WooCommerce SEO 翻译包 (translationspress)"
+
+#: includes/class-nhg-rules.php:176
+msgid "All Yoast translation packages in one (including News, Local, Video and others)"
+msgstr "所有 Yoast 翻译包合并（包括 News、Local、Video 等）"
+
+#: includes/class-nhg-rules.php:177
+msgid "VIP Theme"
+msgstr "VIP Theme"
+
+#: includes/class-nhg-rules.php:177
+msgid "vip-themes.com — a third-party server"
+msgstr "vip-themes.com — 第三方服务器"
+
+#: includes/class-nhg-rules.php:178
+msgid "Visitor IP check (ipcheck) — also runs on site pages and can wait up to 10 seconds"
+msgstr "访客 IP 检查 (ipcheck) — 也会在站点页面上运行，最长可能等待 10 秒"
+
+#: includes/class-nhg-rules.php:179
+msgid "WPForms"
+msgstr "WPForms"
+
+#: includes/class-nhg-rules.php:179
+msgid "Add-ons list (addons) — up to 10 seconds"
+msgstr "附加组件列表 (addons) — 最长 10 秒"
+
+#: includes/class-nhg-rules.php:180
+msgid "WP Mail SMTP"
+msgstr "WP Mail SMTP"
+
+#: includes/class-nhg-rules.php:180
+msgid "Notices (feeds/notifications)"
+msgstr "通知 (feeds/notifications)"
+
+#: includes/class-nhg-rules.php:181 includes/class-nhg-rules.php:182
+msgid "ParsiDate"
+msgstr "ParsiDate"
+
+#: includes/class-nhg-rules.php:181
+msgid "Remote content list (sponsors.json from GitHub)"
+msgstr "远程内容列表（来自 GitHub 的 sponsors.json）"
+
+#: includes/class-nhg-rules.php:182
+msgid "News feed (wp-parsi.com)"
+msgstr "新闻源 (wp-parsi.com)"
+
+#: includes/class-nhg-rules.php:183
+msgid "Advanced Shipping (Ace Plugins)"
+msgstr "Advanced Shipping (Ace Plugins)"
+
+#: includes/class-nhg-rules.php:183
+msgid "Advertising page aceplugins.com"
+msgstr "aceplugins.com 广告页面"
+
+#: includes/class-nhg-rules.php:184
+msgid "IndexNow — notifying search engines about page changes (up to 10 seconds)"
+msgstr "IndexNow — 向搜索引擎通知页面变更（最长 10 秒）"
+
+#: includes/class-nhg-rules.php:185
+msgid "my.yoast.com — site information"
+msgstr "my.yoast.com — 站点信息"
+
+#: includes/class-nhg-rules.php:186
+msgid "tracking.yoast.com — usage statistics sent about once a week (can wait several seconds)"
+msgstr "tracking.yoast.com — 使用统计，大约每周发送一次（可能等待数秒）"
+
+#: includes/class-nhg-rules.php:187 includes/class-nhg-rules.php:188
+msgid "Yoast ← Wincher"
+msgstr "Yoast ← Wincher"
+
+#: includes/class-nhg-rules.php:187
+msgid "Upgrade campaign (upgrade-campaign) — advertising; up to 10 seconds"
+msgstr "升级活动 (upgrade-campaign) — 广告；最长 10 秒"
+
+#: includes/class-nhg-rules.php:188
+msgid "The entire Wincher connection (keyword tracking: account and connect/token) — up to 10 seconds; block it if you do not use Wincher"
+msgstr "整个 Wincher 连接（关键词追踪：account 和 connect/token）— 最长 10 秒；如果不使用 Wincher，请拦截"
+
+#: includes/class-nhg-rules.php:189
+msgid "Code Snippets"
+msgstr "Code Snippets"
+
+#: includes/class-nhg-rules.php:189
+msgid "Welcome page and ad (cs_welcome.json)"
+msgstr "欢迎页面和广告 (cs_welcome.json)"
+
+#: includes/class-nhg-rules.php:190
+msgid "Emalls"
+msgstr "Emalls"
+
+#: includes/class-nhg-rules.php:190
+msgid "Emalls product extraction service (plugin function)"
+msgstr "Emalls 产品提取服务（插件功能）"
+
+#: includes/class-nhg-rules.php:191
+msgid "Niva plugins"
+msgstr "Niva 插件"
+
+#: includes/class-nhg-rules.php:191
+msgid "Niva license server (validate)"
+msgstr "Niva 许可证服务器 (validate)"
+
+#: includes/class-nhg-rules.php:192
+msgid "SMS"
+msgstr "短信"
+
+#: includes/class-nhg-rules.php:192
+msgid "payamak-panel SMS gateway"
+msgstr "短信网关 payamak-panel"
+
+#: includes/class-nhg-rules.php:193
+msgid "Torob"
+msgstr "Torob"
+
+#: includes/class-nhg-rules.php:193
+msgid "Price update webhook (Torob)"
+msgstr "价格更新 Webhook (Torob)"
+
+#: includes/class-nhg-rules.php:290
+msgid "Ad"
+msgstr "广告"
+
+#: includes/class-nhg-rules.php:291
+msgid "Notice / news"
+msgstr "通知 / 新闻"
+
+#: includes/class-nhg-rules.php:292
+msgid "License"
+msgstr "许可证"
+
+#: includes/class-nhg-rules.php:293
+msgid "Version check"
+msgstr "版本检查"
+
+#: includes/class-nhg-rules.php:294
+msgid "Payment / SMS"
+msgstr "支付 / 短信"
+
+#: includes/class-nhg-rules.php:295
+msgid "Plugin function"
+msgstr "插件功能"
+
+#: includes/class-nhg-rules.php:296
+msgid "Third party"
+msgstr "第三方"
+
+#. translators: %s: folder path
+#: includes/class-nhg-setup.php:76
+#, php-format
+msgid "The mu-plugins folder could not be created: %s"
+msgstr "无法创建 mu-plugins 文件夹：%s"
+
+#: includes/class-nhg-setup.php:80
+msgid "The mu-plugins folder is not writable; the plugin works normally but loads later than the others."
+msgstr "mu-plugins 文件夹不可写；插件可正常工作，但加载时间晚于其他插件。"
+
+#: includes/class-nhg-setup.php:84
+msgid "Writing the loader file failed."
+msgstr "写入加载器文件失败。"
+
+#. translators: %s: file path
+#: includes/class-nhg-setup.php:87
+#, php-format
+msgid "Loader installed: %s"
+msgstr "加载器已安装：%s"
+
+#. Description of the plugin
+#: niva-guard.php
+msgid "Control the outgoing connections of plugins and themes: log every connection with its timing (txt file and report), block ads, notices and news feeds, cache license responses (without cutting them off), limit how long a slow server may keep your site waiting, take chosen plugins offline, remove promotional dashboard widgets and notices, and skip failing hosts automatically. Every item has its own switch and setup is automatic on every new site."
+msgstr "控制插件和主题的对外连接：记录每次连接及其耗时（txt 文件和报告），拦截广告、通知和新闻源，缓存许可证响应（不切断），限制缓慢的服务器让站点等待的时间，让所选插件离线，移除仪表盘上的推广小工具和通知，并自动跳过故障主机。每一项都有独立开关，每个新站点上的安装都是自动的。"

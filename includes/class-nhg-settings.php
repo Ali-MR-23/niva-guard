@@ -5,20 +5,32 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Stores and reads the settings (a single option) and the report of the connections seen.
+ * Stores and reads the settings (a single option), the small internal state and the lists collected from this site.
  */
 class NIVAWPG_Settings {
 
     public const OPTION = 'nivawpg_settings';
-    public const SEEN = 'nivawpg_seen';
+    public const STATE = 'nivawpg_state';
     public const WIDGETS = 'nivawpg_widgets';
     public const MENUS = 'nivawpg_menus';
     public const BREAKER = 'nivawpg_breaker';
 
+    /** Kinds of blocks that can be on trial, the lengths a trial can have (hours), and how long an ended one stays in the list (seconds). */
+    private const BLOCKS = ['block', 'custom', 'offline'];
+    public const TRIAL_HOURS = [1, 24, 72, 168];
+    private const TRIAL_MEMORY = 14 * DAY_IN_SECONDS;
+
+    /** Longest waits that can be chosen for a host (seconds). */
+    public const LIMITS = [1, 2, 3, 5, 8, 10, 15];
+
     /** Menus that can never be hidden, so the way to these settings stays open. */
     public const PROTECTED_MENUS = ['index.php', 'options-general.php', 'plugins.php'];
 
-    private static ?array $cache = null;
+    /** Settings of the tools that write files shared by the whole installation (on a network: main site and network administrator only). */
+    public const FILE_KEYS = ['loader_on', 'files_ok', 'hb_on', 'hb_interval', 'hb_dash', 'hb_editor', 'hb_admin', 'hb_front', 'f404_on', 'f404_strict', 'f404_skip', 'cron_off', 'cron_every'];
+
+    /** @var array<int,array> Settings per site id (a network can switch sites within one request). */
+    private static array $cache = [];
 
     public static function defaults(): array {
         return [
@@ -27,7 +39,11 @@ class NIVAWPG_Settings {
             'block'         => [],  // known rule id => 1 (blocked)
             'cache'         => [],  // known rule id => 1 (response cached)
             'custom'        => [],  // custom addresses (host/path) to block
+            'custom_cache'  => [],  // addresses seen on this site (host/path) whose answer is cached
             'offline'       => [],  // slugs of plugins taken fully offline
+            'trial'         => [],  // blocks on trial: "block:rule id", "custom:address" or "offline:slug" => the time at which it opens again
+            'limits'        => [],  // host => longest wait in seconds
+            'warn'          => 1,   // warn in the dashboard when the scheduled tasks stop or a host is being skipped
             'ui_core_news'  => 0,   // WordPress core news widgets
             'ui_elementor'  => 0,   // Elementor news widget
             'ui_widget_dirs' => [], // remove dashboard widgets coded by these plugins
@@ -55,6 +71,7 @@ class NIVAWPG_Settings {
             'hb_front'      => 'off',
             'f404_on'       => 0,   // fast 404 (mu-plugin + 404.html + .htaccess)
             'f404_strict'   => 0,   // also close existing script files outside core/plugins/themes
+            'f404_skip'     => [],  // addresses fast 404 leaves to WordPress (for example old .php addresses that are redirected)
             'cron_off'      => 0,   // DISABLE_WP_CRON in wp-config.php (a real server cron takes over)
             'cron_every'    => 5,   // interval of the server cron (minutes)
             'cache_hours'   => 6,
@@ -62,33 +79,127 @@ class NIVAWPG_Settings {
     }
 
     public static function get(): array {
-        if (self::$cache === null) {
+        $blog = get_current_blog_id();
+
+        if (!isset(self::$cache[$blog])) {
             $saved = get_option(self::OPTION, null);
 
             if ($saved === null) {
                 $saved = self::migrate_legacy();
+                add_option(self::OPTION, $saved); // Stored once, so an unsaved installation does not look for it on every page
             }
+
             $saved = is_array($saved) ? $saved : [];
-            self::$cache = array_merge(self::defaults(), $saved);
+            $s = array_merge(self::defaults(), $saved);
 
             // Older installs that already have the loader or mu files keep that state
             if (!array_key_exists('loader_on', $saved) && class_exists('NIVAWPG_Setup') && is_file(NIVAWPG_Setup::loader_path())) {
-                self::$cache['loader_on'] = 1;
+                $s['loader_on'] = 1;
             }
 
             if (!array_key_exists('files_ok', $saved) && class_exists('NIVAWPG_Server')) {
                 foreach (array_keys(NIVAWPG_Server::MU) as $k) {
                     if (is_file(NIVAWPG_Server::mu_path($k))) {
-                        self::$cache['files_ok'] = 1;
+                        $s['files_ok'] = 1;
                     }
                 }
             }
+
+            self::$cache[$blog] = self::settle($s);
         }
 
-        return self::$cache;
+        return self::$cache[$blog];
     }
 
-    /** One-time copy of settings and reports from the earlier option names: nwg_* (2.x) or nhg_* (NIVA HTTP Guard). */
+    /* ───────────── Blocks on trial ───────────── */
+
+    /** The settings as they count now: a block whose trial has ended is open again, without anybody having to do anything. */
+    private static function settle(array $s): array {
+        foreach (is_array($s['trial']) ? $s['trial'] : [] as $key => $until) {
+            if ((int) $until <= time()) {
+                $s = self::with_block($s, (string) $key, false);
+            }
+        }
+
+        return $s;
+    }
+
+    /** Turns one block ("kind:name") on or off in the given settings. */
+    public static function with_block(array $s, string $key, bool $on): array {
+        [$kind, $name] = array_pad(explode(':', $key, 2), 2, '');
+
+        if ($name === '' || !in_array($kind, self::BLOCKS, true)) {
+            return $s;
+        }
+
+        if ($kind === 'block') {
+            unset($s['block'][$name]);
+            $s['block'] += $on ? [$name => 1] : [];
+
+            return $s;
+        }
+
+        $s[$kind] = array_values(array_diff((array) $s[$kind], [$name]));
+
+        if ($on) {
+            $s[$kind][] = $name;
+        }
+
+        return $s;
+    }
+
+    /** @return array<string,bool> Everything that is blocked in the given settings, as "kind:name" => true. */
+    public static function blocks(array $s): array {
+        $out = [];
+
+        foreach (self::BLOCKS as $kind) {
+            foreach ($kind === 'block' ? array_keys(array_filter((array) $s[$kind])) : (array) $s[$kind] as $name) {
+                $out[$kind . ':' . $name] = true;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Brings the trials up to date when the settings are saved.
+     *
+     * @param array    $new   New settings. A block whose trial ended while the page was open is taken out of them.
+     * @param array    $old   Settings before.
+     * @param string[] $shown Trials that were running when the page was drawn.
+     * @param int      $hours Length of the trial for blocks that are new in this save (0 = no trial).
+     */
+    public static function trials(array $new, array $old, array $shown, int $hours): array {
+        $now = time();
+        $before = self::blocks($old);
+        $trial = array_filter((array) $old['trial'], static fn($until) => (int) $until > $now - self::TRIAL_MEMORY);
+
+        foreach (array_keys(self::blocks($new)) as $key) {
+            $until = (int) ($trial[$key] ?? 0);
+
+            if ($until > $now) {
+                continue; // Still running
+            }
+
+            if ($until && in_array($key, $shown, true)) {
+                $new = self::with_block($new, $key, false); // The old page still showed it as blocked
+                continue;
+            }
+
+            unset($trial[$key]);
+
+            if ($hours > 0 && !isset($before[$key])) {
+                $trial[$key] = $now + $hours * HOUR_IN_SECONDS;
+            }
+        }
+
+        $on = self::blocks($new);
+        $new['trial'] = array_filter($trial, static fn($until, $key) => (int) $until <= $now || isset($on[$key]), ARRAY_FILTER_USE_BOTH);
+
+        return $new;
+    }
+
+    /** One-time copy of settings and lists from the earlier option names: nwg_* (2.x) or nhg_* (NIVA HTTP Guard). */
     private static function migrate_legacy(): array {
         foreach (['nwg_', 'nhg_'] as $old_prefix) {
             $old = get_option($old_prefix . 'settings', null);
@@ -97,9 +208,7 @@ class NIVAWPG_Settings {
                 continue;
             }
 
-            update_option(self::OPTION, $old);
-
-            foreach (['seen' => self::SEEN, 'widgets' => self::WIDGETS, 'menus' => self::MENUS, 'breaker' => self::BREAKER, 'scan' => 'nivawpg_scan'] as $k => $new) {
+            foreach (['seen' => 'nivawpg_seen', 'widgets' => self::WIDGETS, 'menus' => self::MENUS, 'breaker' => self::BREAKER, 'scan' => 'nivawpg_scan'] as $k => $new) {
                 $v = get_option($old_prefix . $k, null);
 
                 if ($v !== null && get_option($new, null) === null) {
@@ -112,10 +221,27 @@ class NIVAWPG_Settings {
 
         return [];
     }
+
     public static function save(array $new): void {
         update_option(self::OPTION, array_merge(self::defaults(), $new));
-        self::$cache = null;
+        unset(self::$cache[get_current_blog_id()]);
     }
+
+    /* ───────────── Internal state (versions and times, one autoloaded option) ───────────── */
+
+    /** @return mixed */
+    public static function state(string $key, $default = null) {
+        $s = get_option(self::STATE, []);
+
+        return is_array($s) && array_key_exists($key, $s) ? $s[$key] : $default;
+    }
+
+    public static function set_state(array $values): void {
+        $s = get_option(self::STATE, []);
+        update_option(self::STATE, array_merge(is_array($s) ? $s : [], $values), true);
+    }
+
+    /* ───────────── Lists collected from this site ───────────── */
 
     /** @return array<string,array{title:string,source:string,context:string}> Widgets seen on this site's dashboard. */
     public static function widgets(): array {
@@ -136,26 +262,5 @@ class NIVAWPG_Settings {
         $b = get_option(self::BREAKER, []);
 
         return is_array($b) ? $b : [];
-    }
-
-    /** @return array<string,array> Report of the connections seen; key = md5(plugin|host|path). */
-    public static function seen(): array {
-        $s = get_option(self::SEEN, []);
-
-        if (!is_array($s)) {
-            return [];
-        }
-
-        // Entries written by older versions (or damaged ones) are dropped or completed so the report never breaks
-        $def = ['plugin' => '', 'host' => '', 'path' => '', 'count' => 0, 'blocked' => 0, 'cached' => 0, 'total' => 0.0, 'max' => 0.0, 'status' => '', 'ctx' => '', 'method' => 'GET', 'last' => 0];
-        $out = [];
-
-        foreach ($s as $id => $e) {
-            if (is_array($e) && !empty($e['host']) && is_string($e['host'])) {
-                $out[$id] = array_merge($def, $e);
-            }
-        }
-
-        return $out;
     }
 }

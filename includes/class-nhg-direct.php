@@ -82,6 +82,9 @@ final class NIVAWPG_Stream {
             return false;
         }
 
+        $limit = (float) ($info['limit'] ?? 0);
+        $undo = $limit > 0 ? $this->shorten($limit) : null;
+        $limit = $undo ? $limit : 0.0;
         $t0 = microtime(true);
         self::native();
 
@@ -89,13 +92,47 @@ final class NIVAWPG_Stream {
             $this->fh = is_resource($this->context) ? fopen($path, $mode, false, $this->context) : fopen($path, $mode);
         } finally {
             self::mine();
+
+            if ($undo) {
+                $undo();
+            }
         }
 
         if ($info) {
-            NIVAWPG_Engine::direct_done($info['id'], microtime(true) - $t0, $this->fh !== false);
+            NIVAWPG_Engine::direct_done($info['id'], microtime(true) - $t0, $this->fh !== false, $limit);
         }
 
         return $this->fh !== false;
+    }
+
+    /** Sets a shorter time limit for the connection that is opened next; the returned function puts the earlier value back. Null = it does not wait longer anyway. */
+    private function shorten(float $limit): ?\Closure {
+        $context = $this->context;
+        $own = is_resource($context) ? (stream_context_get_options($context)['http']['timeout'] ?? null) : null;
+
+        if ($own !== null) { // The plugin's own limit goes before the one of PHP
+            if ((float) $own <= $limit) {
+                return null;
+            }
+
+            stream_context_set_option($context, 'http', 'timeout', $limit);
+
+            return static function () use ($context, $own): void {
+                stream_context_set_option($context, 'http', 'timeout', $own);
+            };
+        }
+
+        $php = (string) ini_get('default_socket_timeout');
+
+        if ((float) $php <= $limit || !function_exists('ini_set')) {
+            return null;
+        }
+
+        ini_set('default_socket_timeout', (string) (int) ceil($limit)); // phpcs:ignore WordPress.PHP.IniSet -- only while this one connection is opened
+
+        return static function () use ($php): void {
+            ini_set('default_socket_timeout', $php); // phpcs:ignore WordPress.PHP.IniSet -- back to the value of the server
+        };
     }
 
     public function stream_read($count) {
@@ -157,13 +194,22 @@ final class NIVAWPG_Stream {
 
 /**
  * Static scan: it only reads files and neither runs nor blocks anything. The result is a possibility, not a connection that happened.
+ * It works in short steps (the page asks for the next one), so a site with many plugins never runs into the time limit of the server.
  */
 final class NIVAWPG_Scan {
 
     public const OPTION = 'nivawpg_scan';
+    public const JOB = 'nivawpg_scan_job';
 
     private const MAX_FILE = 2097152; // 2 MB
     private const MAX_FILES = 40;
+    private const SKIP_DIRS = ['node_modules', '.git', 'tests', 'test', 'languages'];
+
+    private const CALLS = [
+        'curl'  => '\b(?:curl_init|curl_exec|curl_multi_exec)\s*\(',
+        'sock'  => '\b(?:fsockopen|pfsockopen|stream_socket_client)\s*\(',
+        'fopen' => '\b(?:file_get_contents|fopen|readfile|copy|get_headers|simplexml_load_file)\s*\(\s*[\'"]https?:\/\/',
+    ];
 
     /** @return array{time:int,partial:bool,files:int,plugins:array<string,array>} */
     public static function get(): array {
@@ -172,111 +218,136 @@ final class NIVAWPG_Scan {
         return is_array($r) && isset($r['plugins']) ? $r : ['time' => 0, 'partial' => false, 'files' => 0, 'plugins' => []];
     }
 
-    public static function run(): array {
-        $deadline = microtime(true) + 60;
-        $out = ['time' => time(), 'partial' => false, 'files' => 0, 'plugins' => []];
-        $roots = [
-            dirname(untrailingslashit(plugin_dir_path(NIVAWPG_FILE))) => '',
-            WPMU_PLUGIN_DIR => 'mu:',
-            get_theme_root() => 'theme:',
-        ];
+    /** Is there a scan that was started but not finished? */
+    public static function pending(): bool {
+        return is_array(get_option(self::JOB, null));
+    }
 
-        foreach ($roots as $root => $prefix) {
-            if (!is_dir($root)) {
-                continue;
-            }
+    /** Starts a new scan: a list of all plugins, mu-plugins and themes; their folders are then read step by step. */
+    public static function start(): void {
+        $stack = [];
 
-            foreach ((array) scandir($root) as $name) {
-                if ($name === '.' || $name === '..' || $name === 'index.php' || $name === 'niva-guard' || $name === 'niva-wp-guard' || $name === 'niva-http-guard' || $name === 'niva-guard-loader.php' || $name === 'niva-wp-guard-loader.php' || $name === 'niva-http-guard-loader.php') {
+        foreach ([WP_PLUGIN_DIR => '', WPMU_PLUGIN_DIR => 'mu:', get_theme_root() => 'theme:'] as $root => $prefix) {
+            foreach (is_dir($root) ? (array) scandir($root) : [] as $name) {
+                $name = (string) $name;
+                $path = $root . '/' . $name;
+
+                // Not this plugin itself, its loader and its server tools
+                if ($name === '' || $name[0] === '.' || $name === 'index.php' || $name === basename(dirname(NIVAWPG_FILE)) || preg_match('/^niva-(?:wp-|http-)?guard/', $name)) {
                     continue;
                 }
 
-                if (strpos((string) $name, 'nhg-') === 0) {
-                    continue; // the plugin's own loader
-                }
-
-                $path = $root . '/' . $name;
-                $slug = $prefix . preg_replace('/\.php$/', '', $name);
-
-                if (is_dir($path)) {
-                    self::scan_dir($path, $slug, $out, $deadline);
-                } elseif (substr($name, -4) === '.php') {
-                    self::scan_file($path, $slug, $out, false);
-                }
-
-                if (microtime(true) > $deadline) {
-                    $out['partial'] = true;
-                    break 2;
+                if (is_dir($path) || substr($name, -4) === '.php') {
+                    $stack[] = ['path' => $path, 'slug' => $prefix . preg_replace('/\.php$/', '', $name), 'top' => $path, 'from' => 0];
                 }
             }
         }
 
-        // Only plugins with findings, own code first
-        uasort($out['plugins'], static fn($a, $b) => [$b['own_n'], $b['lib_n']] <=> [$a['own_n'], $a['lib_n']]);
-        update_option(self::OPTION, $out, false);
-
-        return $out;
+        update_option(self::JOB, ['stack' => array_reverse($stack), 'total' => count($stack), 'files' => 0, 'plugins' => []], false);
     }
 
-    private static function scan_dir(string $dir, string $slug, array &$out, float $deadline): void {
-        try {
-            $it = new RecursiveIteratorIterator(
-                new RecursiveCallbackFilterIterator(
-                    new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS),
-                    static function ($cur) {
-                        $n = $cur->getFilename();
+    /**
+     * Continues the scan for a few seconds.
+     *
+     * @return array{done:bool,files:int,checked:int,total:int}
+     */
+    public static function step(float $seconds): array {
+        $job = get_option(self::JOB, null);
 
-                        return !($cur->isDir() && in_array($n, ['node_modules', '.git', 'tests', 'test', 'languages'], true));
-                    }
-                )
-            );
-        } catch (\Throwable $e) {
-            return;
+        if (!is_array($job) || !isset($job['stack'])) {
+            self::start();
+            $job = get_option(self::JOB, []);
         }
 
-        foreach ($it as $f) {
-            if (!$f->isFile() || strtolower($f->getExtension()) !== 'php' || $f->getSize() > self::MAX_FILE) {
+        $end = microtime(true) + $seconds;
+
+        while ($job['stack'] && microtime(true) < $end) {
+            $item = array_pop($job['stack']);
+
+            if (is_file($item['path'])) {
+                self::scan_file($item['path'], $item['slug'], $job, false);
+            } elseif (is_dir($item['path'])) {
+                self::scan_dir($item, $job, $end);
+            }
+        }
+
+        // Folders of one plugin follow each other on the list, so the entries that still wait are the ones that were not opened yet
+        $left = count(array_filter($job['stack'], static fn($i) => $i['path'] === $i['top'] && $i['from'] === 0));
+        $progress = ['done' => !$job['stack'], 'files' => $job['files'], 'checked' => $job['total'] - $left, 'total' => $job['total']];
+
+        if ($job['stack']) {
+            update_option(self::JOB, $job, false);
+
+            return $progress;
+        }
+
+        // Finished: only plugins with findings, own code first
+        uasort($job['plugins'], static fn($a, $b) => [$b['own_n'], $b['lib_n']] <=> [$a['own_n'], $a['lib_n']]);
+        update_option(self::OPTION, ['time' => time(), 'partial' => false, 'files' => $job['files'], 'plugins' => $job['plugins']], false);
+        delete_option(self::JOB);
+
+        return $progress;
+    }
+
+    /** Reads the PHP files of one folder and puts its subfolders on the list. If the time is up, the folder goes back to continue from there. */
+    private static function scan_dir(array $item, array &$job, float $end): void {
+        $names = array_values((array) scandir($item['path']));
+        $dirs = [];
+
+        for ($i = $item['from'], $n = count($names); $i < $n; $i++) {
+            $name = (string) $names[$i];
+            $path = $item['path'] . '/' . $name;
+
+            if ($name === '' || $name === '.' || $name === '..') {
                 continue;
             }
 
-            $p = str_replace('\\', '/', $f->getPathname());
-            // Bundled libraries (Composer, Guzzle, nusoap …) are counted apart from the plugin's own code
-            $is_lib = (bool) preg_match('#/(?:vendor|vendor_prefixed|vendors|libs?|libraries|third[-_]?party|sdk)/|nusoap|guzzle|phpseclib|/requests/#i', substr($p, strlen($dir)));
-            self::scan_file($p, $slug, $out, $is_lib);
+            if (is_dir($path)) {
+                if (!is_link($path) && !in_array($name, self::SKIP_DIRS, true)) {
+                    $dirs[] = ['path' => $path, 'from' => 0] + $item;
+                }
 
-            if (microtime(true) > $deadline) {
-                return;
+                continue;
+            }
+
+            if (strtolower(substr($name, -4)) !== '.php' || (int) filesize($path) > self::MAX_FILE) {
+                continue;
+            }
+
+            // Bundled libraries (Composer, Guzzle, nusoap …) are counted apart from the plugin's own code
+            $lib = (bool) preg_match('#/(?:vendor|vendor_prefixed|vendors|libs?|libraries|third[-_]?party|sdk)/|nusoap|guzzle|phpseclib|/requests/#i', substr($path, strlen($item['top'])));
+            self::scan_file($path, $item['slug'], $job, $lib);
+
+            if (microtime(true) > $end) {
+                $dirs[] = ['from' => $i + 1] + $item;
+                break;
             }
         }
+
+        array_push($job['stack'], ...array_reverse($dirs));
     }
 
-    private static function scan_file(string $file, string $slug, array &$out, bool $lib): void {
-        $out['files']++;
-        $lines = is_readable($file) ? file($file, FILE_IGNORE_NEW_LINES) : false;
+    private static function scan_file(string $file, string $slug, array &$job, bool $lib): void {
+        $job['files']++;
+        $code = NIVAWPG_Fs::get($file);
 
-        if (!$lines) {
+        // Most files contain none of these calls; one look at the whole file is much faster than going through its lines
+        if ($code === '' || !preg_match('/' . implode('|', self::CALLS) . '/i', $code)) {
             return;
         }
 
-        $pats = [
-            'curl'  => '/\b(?:curl_init|curl_exec|curl_multi_exec)\s*\(/',
-            'sock'  => '/\b(?:fsockopen|pfsockopen|stream_socket_client)\s*\(/',
-            'fopen' => '/\b(?:file_get_contents|fopen|readfile|copy|get_headers|simplexml_load_file)\s*\(\s*[\'"]https?:\/\//i',
-        ];
-        $content_root = wp_normalize_path(dirname(untrailingslashit(plugin_dir_path(NIVAWPG_FILE)), 2));
-        $rel = ltrim(str_replace($content_root, '', wp_normalize_path($file)), '/');
-
+        $lines = preg_split('/\R/', $code) ?: [];
         $hits = [];
 
         foreach ($lines as $i => $line) {
-            $t = ltrim($line);
+            if (self::is_comment($line)) {
+                $lines[$i] = '';
 
-            if ($t === '' || $t[0] === '*' || $t[0] === '#' || substr($t, 0, 2) === '//' || substr($t, 0, 2) === '/*') {
                 continue;
             }
 
-            foreach ($pats as $kind => $re) {
-                if (preg_match($re, $line)) {
+            foreach (self::CALLS as $kind => $re) {
+                if (preg_match('/' . $re . '/i', $line)) {
                     $hits[$kind][] = $i + 1;
                 }
             }
@@ -286,54 +357,49 @@ final class NIVAWPG_Scan {
             return;
         }
 
-        $e = &$out['plugins'][$slug];
-        $e ??= ['own_n' => 0, 'lib_n' => 0, 'kinds' => [], 'files' => []];
+        $e = $job['plugins'][$slug] ?? ['own_n' => 0, 'lib_n' => 0, 'kinds' => [], 'files' => []];
         $n = 0;
 
-        foreach ($hits as $kind => $ls) {
-            $n += count($ls);
+        foreach ($hits as $kind => $at) {
+            $n += count($at);
             $e['kinds'][$kind] = true;
         }
 
         $e[$lib ? 'lib_n' : 'own_n'] += $n;
 
         if (count($e['files']) < self::MAX_FILES) {
-            $e['files'][] = ['f' => $rel, 'lib' => $lib, 'k' => array_map(static fn($ls) => array_slice($ls, 0, 4), $hits), 'n' => $n, 'h' => self::hosts(implode("\n", $lines))];
+            $rel = ltrim(str_replace(wp_normalize_path(WP_CONTENT_DIR), '', wp_normalize_path($file)), '/');
+            $e['files'][] = ['f' => $rel, 'lib' => $lib, 'k' => array_map(static fn($at) => array_slice($at, 0, 4), $hits), 'n' => $n, 'h' => self::hosts(implode("\n", $lines))];
         }
 
-        unset($e);
+        $job['plugins'][$slug] = $e;
     }
 
-    /** Fixed addresses and IPs written in the file (possible destinations, not connections that happened). */
+    private static function is_comment(string $line): bool {
+        $t = ltrim($line);
+
+        return $t === '' || $t[0] === '*' || $t[0] === '#' || strncmp($t, '//', 2) === 0 || strncmp($t, '/*', 2) === 0;
+    }
+
+    /** Fixed addresses and IPs written in the code (possible destinations, not connections that happened). */
     private static function hosts(string $code): array {
-        $found = [];
-
-        // Comment lines (documentation links …) are not real destinations
-        $code = implode("\n", array_filter(explode("\n", $code), static function ($l) {
-            $t = ltrim($l);
-
-            return $t !== '' && $t[0] !== '*' && $t[0] !== '#' && substr($t, 0, 2) !== '//' && substr($t, 0, 2) !== '/*';
-        }));
-
         $hosts = [];
+        $found = [];
 
         if (preg_match_all('#https?://([a-z0-9][a-z0-9.-]*\.[a-z]{2,}|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?#i', $code, $m)) {
             $hosts = $m[1];
         }
 
         // A domain without http inside a quoted string (like 'api.mixpanel.com')
-        if (preg_match_all('#[\'"]((?:[a-z0-9-]+\.)+(?:com|net|org|io|ir|co|ai|me|app|dev|cloud))(?::\d+)?(?:/[^\'"\s]*)?[\'"]#i', $code, $m2)) {
-            $hosts = array_merge($hosts, $m2[1]);
+        if (preg_match_all('#[\'"]((?:[a-z0-9-]+\.)+(?:com|net|org|io|ir|co|ai|me|app|dev|cloud))(?::\d+)?(?:/[^\'"\s]*)?[\'"]#i', $code, $m)) {
+            $hosts = array_merge($hosts, $m[1]);
         }
 
-        {
-            foreach ($hosts as $h) {
-                $h = strtolower($h);
+        foreach ($hosts as $h) {
+            $h = strtolower($h);
 
-                if (preg_match('#(^|\.)(w3\.org|php\.net|example\.(com|org)|schemas?\.|xmlsoap\.org|xmlns|apache\.org|gnu\.org|github\.com|wordpress\.org|localhost|127\.0\.0\.1|0\.0\.0\.0)$#', $h) || strpos($h, 'schemas.') === 0) {
-                    continue;
-                }
-
+            // Documentation and standards, not destinations
+            if (!preg_match('#(^|\.)(w3\.org|php\.net|example\.(com|org)|schemas?\.|xmlsoap\.org|xmlns|apache\.org|gnu\.org|github\.com|wordpress\.org|localhost|127\.0\.0\.1|0\.0\.0\.0)$#', $h) && strpos($h, 'schemas.') !== 0) {
                 $found[$h] = true;
             }
         }

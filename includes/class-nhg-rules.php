@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 /**
  * Registry of known connections. Every item has its own switch in the settings.
  *
- * type:  ad | news (notice/feed) | license | update (version check) | service (plugin function) | third (third party)
+ * type:  ad | news (notice/feed) | license | update (version check) | pay (payment, SMS or e-mail service) | service (plugin function) | third (third party)
  * cache: true = a successful response can be cached instead of blocking the address (the license is not cut off).
  */
 class NIVAWPG_Rules {
@@ -17,12 +17,12 @@ class NIVAWPG_Rules {
 
     /**
      * Rule => fragments of a plugin or theme folder name (lower case). When an active plugin or theme contains one of them, the rule is "relevant".
-     * '*' = always (like WordPress's own version check). A rule that is not listed here is always relevant.
+     * '*' = always (like WordPress's own version check); '^' = the name must start with it. A rule that is not listed here is always relevant.
      */
     private const FOR = [
         'pwsms_notice' => ['persian-woocommerce-sms', 'pwsms'], 'pwsms_hash' => ['persian-woocommerce-sms', 'pwsms'],
         'pw_feed' => ['persian-woocommerce'],
-        'digits_ads' => ['digits'], 'rtl_ads' => ['rtl'],
+        'digits_ads' => ['digits'], 'rtl_ads' => ['^rtl'],
         'mweb_license' => ['milano', 'mahdis'], 'mweb_auth' => ['milano', 'mahdis'], 'mweb_feed' => ['milano', 'mahdis'], 'mweb_notifier' => ['milano', 'mahdis'],
         'bwdk_notice' => ['digikala', 'bwdk', 'buy-with'], 'bwdk_meta' => ['digikala', 'bwdk', 'buy-with'], 'bwdk_orders' => ['digikala', 'bwdk', 'buy-with'],
         'wc_promo' => ['woocommerce'], 'wc_wcpay' => ['woocommerce'], 'wc_tracking' => ['woocommerce'], 'wc_paypal' => ['woocommerce'],
@@ -36,21 +36,50 @@ class NIVAWPG_Rules {
         'el_assets' => ['elementor'], 'el_remote' => ['elementor'],
         'wprocket_saas' => ['wp-rocket'], 'wprocket_gpl' => ['wp-rocket'],
         'yoast_trans_free' => ['wordpress-seo'], 'yoast_trans_prem' => ['wordpress-seo'], 'yoast_trans_woo' => ['wpseo-woocommerce', 'yoast-woo'],
-        'yoast_trans' => ['wordpress-seo', 'wpseo'], 'yoast_third' => ['wordpress-seo'], 'yoast_indexnow' => ['wordpress-seo'], 'yoast_site' => ['wordpress-seo'],
+        'yoast_trans' => ['wordpress-seo', 'wpseo'], 'yoast_third' => ['wordpress-seo'], 'yoast_indexnow' => ['wordpress-seo'], 'yoast_site' => ['wordpress-seo'], 'yoast_tracking' => ['wordpress-seo'],
         'wincher_ads' => ['wordpress-seo'], 'wincher_all' => ['wordpress-seo'],
         'wpforms_addons' => ['wpforms'], 'smtp_notice' => ['wp-mail-smtp'],
         'parsi_sponsors' => ['parsidate'], 'parsi_feed' => ['parsidate'],
         'ace_ads' => ['advanced-shipping'], 'codesnip_ad' => ['code-snippets'],
-        'emalls' => ['emalls'], 'nv_license' => ['niva'], 'sms_payamak' => ['payamak'], 'torob' => ['torob'],
+        'emalls' => ['emalls'], 'nv_license' => ['^niva'], 'sms_payamak' => ['payamak'], 'torob' => ['torob'],
     ];
 
-    /** @var string[]|null */
-    private static ?array $active = null;
+    /**
+     * Services that take part in a sale or a login: payment gateways, SMS and one-time codes, e-mail sending. The circuit breaker never skips them,
+     * and the settings page warns before one of them is blocked. A name also covers its subdomains.
+     */
+    private const VITAL = [
+        // Payment: Iran
+        'shaparak.ir', 'zarinpal.com', 'zarinp.al', 'zibal.ir', 'idpay.ir', 'payping.ir', 'pay.ir', 'nextpay.org', 'nextpay.ir', 'vandar.io', 'sadad.co', 'sep.ir', 'pec.ir', 'asanpardakht.ir', 'irankish.com',
+        'mydigipay.com', 'digipay.ir', 'snapppay.ir', 'tara360.ir', 'tara-club.ir', 'torobpay.com', 'azkivam.com', 'jibit.ir', 'jibit.cloud', 'jibimo.com', 'poolam.ir', 'bitpay.ir', 'aqayepardakht.ir', 'payfa.com',
+        'parspal.com', 'sizpay.ir', 'novinpal.ir', 'rayanpay.com', 'paystar.ir', 'toman.ir', 'omidpay.ir', 'keepa.ir', 'zify.ir', 'lendtech.ir', 'bahamta.com',
+        // Payment: international
+        'paypal.com', 'stripe.com', 'braintreegateway.com', 'braintree-api.com', 'adyen.com', 'adyenpayments.com', 'checkout.com', 'squareup.com', 'squareupsandbox.com', 'authorize.net', 'mollie.com', 'klarna.com', 'razorpay.com',
+        'payu.com', 'payu.in', 'iyzipay.com', 'paytr.com', '2checkout.com', 'worldpay.com', 'opayo.eu.elavon.com', 'paystack.co', 'flutterwave.com', 'mercadopago.com', 'payfast.co.za', 'paddle.com', 'coingate.com', 'nowpayments.io',
+        'affirm.com', 'afterpay.com', 'przelewy24.pl', 'tpay.com', 'ccavenue.com', 'paytm.in', 'phonepe.com', 'paytabs.com', 'tap.company', 'moyasar.com', 'tabby.ai', 'tamara.co', 'oppwa.com', 'telr.com', 'myfatoorah.com',
+        // SMS and one-time codes
+        'kavenegar.com', 'payamak-panel.com', 'melipayamak.com', 'melipayamak.ir', 'ippanel.com', 'farazsms.com', 'sms.ir', 'ghasedak.me', 'ghasedaksms.com', 'raygansms.com', '0098sms.com', 'panizsms.com', 'niksms.com', 'sabanovin.com',
+        'asanak.com', 'magfa.com', 'rahyab.ir', 'limosms.com', 'amootsms.com', 'farapayamak.ir', 'payam-resan.com', 'msgway.com', 'tsms.ir', 'parsgreen.com', 'trez.ir', 'sunwaysms.com', 'candoosms.com', 'avanak.ir', 'mediana.ir', 'signalads.com',
+        'twilio.com', 'nexmo.com', 'vonage.com', 'messagebird.com', 'plivo.com', 'clicksend.com', 'textlocal.in', 'msg91.com', 'infobip.com', 'sinch.com', 'bulksms.com', 'smsapi.com',
+        // Sending e-mail
+        'sendgrid.com', 'mailgun.net', 'postmarkapp.com', 'sendinblue.com', 'brevo.com', 'sparkpost.com', 'mailjet.com', 'smtp2go.com', 'resend.com', 'mandrillapp.com', 'elasticemail.com', 'mailersend.com', 'gmail.googleapis.com', 'graph.microsoft.com',
+    ];
+
+    /** @var array<int,string[]> */
+    private static array $active = [];
+
+    /** @var array<int,array>|null */
+    private static ?array $all = null;
+
+    /** @var array<string,string> Compiled patterns of the addresses that contain a placeholder. */
+    private static array $patterns = [];
 
     /** @return string[] Folder names of the active plugins (normal, network, mu) and themes, lower case. */
     public static function active_slugs(): array {
-        if (self::$active !== null) {
-            return self::$active;
+        $blog = get_current_blog_id();
+
+        if (isset(self::$active[$blog])) {
+            return self::$active[$blog];
         }
 
         $files = (array) get_option('active_plugins', []);
@@ -73,7 +102,10 @@ class NIVAWPG_Rules {
         $slugs[] = strtolower((string) get_template());
         $slugs[] = strtolower((string) get_stylesheet());
 
-        return self::$active = array_values(array_unique(array_filter($slugs)));
+        // This plugin itself (and the files it generates) says nothing about what is installed here
+        $slugs = array_filter($slugs, static fn($s) => $s !== '' && !preg_match('/^niva-(?:wp-|http-)?guard/', $s));
+
+        return self::$active[$blog] = array_values(array_unique($slugs));
     }
 
     /** Is the plugin or theme of this rule active on this site? */
@@ -88,7 +120,7 @@ class NIVAWPG_Rules {
             }
 
             foreach (self::active_slugs() as $slug) {
-                if (strpos($slug, $token) !== false) {
+                if ($token[0] === '^' ? strpos($slug, substr($token, 1)) === 0 : strpos($slug, $token) !== false) {
                     return true;
                 }
             }
@@ -135,7 +167,7 @@ class NIVAWPG_Rules {
             'wc_readme' => [__('WooCommerce', 'niva-guard'), __('Reading the readme from the WordPress svn (up to 10 seconds)', 'niva-guard')],
             'wc_update' => [__('WooCommerce', 'niva-guard'), __('Plugin version check', 'niva-guard')],
             'el_assets' => [__('Elementor', 'niva-guard'), __('Editor ads and notices: upgrade to Pro (free-to-pro-upsell), notifications and promotions — when the editor opens', 'niva-guard')],
-            'el_remote' => [__('Elementor', 'niva-guard'), __('my.elementor.com connections (news, library, suggested plugins)', 'niva-guard')],
+            'el_remote' => [__('Elementor', 'niva-guard'), __('my.elementor.com connections (news, library, suggested plugins, and the license of Elementor Pro)', 'niva-guard')],
             'wprocket_saas' => [__('WP Rocket', 'niva-guard'), __('Remove Unused CSS jobs sent to WP Rocket\'s own service (saas.wp-rocket.me)', 'niva-guard')],
             'wprocket_gpl' => [__('WP Rocket', 'niva-guard'), __('Remove Unused CSS jobs sent to a third-party server (saas.gpltimes.com) instead of WP Rocket\'s own — your page addresses and CSS leave the site', 'niva-guard')],
             'yoast_trans_free' => [__('Yoast', 'niva-guard'), __('Yoast SEO (free) translation packages (translationspress)', 'niva-guard')],
@@ -151,6 +183,7 @@ class NIVAWPG_Rules {
             'ace_ads' => [__('Advanced Shipping (Ace Plugins)', 'niva-guard'), __('Advertising page aceplugins.com', 'niva-guard')],
             'yoast_indexnow' => [__('Yoast', 'niva-guard'), __('IndexNow — notifying search engines about page changes (up to 10 seconds)', 'niva-guard')],
             'yoast_site' => [__('Yoast', 'niva-guard'), __('my.yoast.com — site information', 'niva-guard')],
+            'yoast_tracking' => [__('Yoast', 'niva-guard'), __('tracking.yoast.com — usage statistics sent about once a week (can wait several seconds)', 'niva-guard')],
             'wincher_ads' => [__('Yoast ← Wincher', 'niva-guard'), __('Upgrade campaign (upgrade-campaign) — advertising; up to 10 seconds', 'niva-guard')],
             'wincher_all' => [__('Yoast ← Wincher', 'niva-guard'), __('The entire Wincher connection (keyword tracking: account and connect/token) — up to 10 seconds; block it if you do not use Wincher', 'niva-guard')],
             'codesnip_ad' => [__('Code Snippets', 'niva-guard'), __('Welcome page and ad (cs_welcome.json)', 'niva-guard')],
@@ -161,8 +194,16 @@ class NIVAWPG_Rules {
         ];
     }
 
+    /** @return array<int,array{id:string,match:string,type:string,cache?:bool}> */
     public static function all(): array {
-        return [
+        if (self::$all !== null) {
+            return self::$all;
+        }
+
+        // With Elementor Pro the same address also checks the license, so it is no longer one to block without a thought
+        $elementor_pro = in_array('elementor-pro', self::active_slugs(), true);
+
+        return self::$all = [
             // ── Persian WooCommerce SMS and Persian WooCommerce
             ['id' => 'pwsms_notice', 'match' => 'woonotice.ir/', 'type' => 'ad'],
             ['id' => 'pwsms_hash', 'match' => 'woohash.ir/', 'type' => 'ad'],
@@ -193,7 +234,7 @@ class NIVAWPG_Rules {
             ['id' => 'jp_pixel', 'match' => 'pixel.wp.com/', 'type' => 'service'],
             ['id' => 'wc_wcpay', 'match' => 'public-api.wordpress.com/wpcom/v2/wcpay/', 'type' => 'ad'],
             ['id' => 'wc_tracking', 'match' => 'tracking.woocommerce.com/', 'type' => 'service'],
-            ['id' => 'wc_paypal', 'match' => 'www.paypal.com/cgi-bin/webscr', 'type' => 'service'],
+            ['id' => 'wc_paypal', 'match' => 'www.paypal.com/cgi-bin/webscr', 'type' => 'pay'],
             ['id' => 'wc_productkey', 'match' => 'woocommerce.com/wc-api/product-key-api', 'type' => 'license', 'cache' => true],
             ['id' => 'wc_wporg_core', 'match' => 'api.wordpress.org/core/version-check/', 'type' => 'update', 'cache' => true],
             ['id' => 'wc_wporg_theme', 'match' => 'api.wordpress.org/themes/info/', 'type' => 'update', 'cache' => true],
@@ -208,7 +249,7 @@ class NIVAWPG_Rules {
             ['id' => 'wc_readme', 'match' => 'plugins.svn.wordpress.org/woocommerce/', 'type' => 'update'],
             ['id' => 'wc_update', 'match' => 'woocommerce.com/wp-json/helper/', 'type' => 'update'],
             ['id' => 'el_assets', 'match' => 'assets.elementor.com/', 'type' => 'ad'],
-            ['id' => 'el_remote', 'match' => 'my.elementor.com/', 'type' => 'ad'],
+            ['id' => 'el_remote', 'match' => 'my.elementor.com/', 'type' => $elementor_pro ? 'license' : 'ad', 'cache' => $elementor_pro],
             ['id' => 'wprocket_saas', 'match' => 'saas.wp-rocket.me/', 'type' => 'service'],
             ['id' => 'wprocket_gpl', 'match' => 'saas.gpltimes.com/', 'type' => 'third'],
 
@@ -228,6 +269,7 @@ class NIVAWPG_Rules {
             ['id' => 'ace_ads', 'match' => 'aceplugins.com/', 'type' => 'ad'],
             ['id' => 'yoast_indexnow', 'match' => 'api.indexnow.org/', 'type' => 'service'],
             ['id' => 'yoast_site', 'match' => 'my.yoast.com/', 'type' => 'license'],
+            ['id' => 'yoast_tracking', 'match' => 'tracking.yoast.com/', 'type' => 'service'],
 
             // ── Wincher (inside Yoast), Code Snippets, Emalls
             ['id' => 'wincher_ads', 'match' => 'api.wincher.com/v1/yoast/upgrade-campaign', 'type' => 'ad'],
@@ -237,55 +279,111 @@ class NIVAWPG_Rules {
 
             // ── Plugin functions (shown for information; open by default)
             ['id' => 'nv_license', 'match' => 'license.nivahost.com/', 'type' => 'license', 'cache' => true],
-            ['id' => 'sms_payamak', 'match' => 'rest.payamak-panel.com/', 'type' => 'service'],
+            ['id' => 'sms_payamak', 'match' => 'rest.payamak-panel.com/', 'type' => 'pay'],
             ['id' => 'torob', 'match' => 'api.torob.com/', 'type' => 'service'],
         ];
     }
 
+    /** @return array<string,array{0:string,1:string,2:bool}> type => [label, badge colour (readable with white text), recommended to block]. */
     public static function types(): array {
         return [
-            'ad'      => [__('Ad', 'niva-guard'), '#c0282a', true],
-            'news'    => [__('Notice / news', 'niva-guard'), '#d98a00', true],
+            'ad'      => [__('Ad', 'niva-guard'), '#b3261e', true],
+            'news'    => [__('Notice / news', 'niva-guard'), '#8f5200', true],
             'license' => [__('License', 'niva-guard'), '#6d3fa8', false],
-            'update'  => [__('Version check', 'niva-guard'), '#168591', false],
-            'service' => [__('Plugin function', 'niva-guard'), '#0b8a3e', false],
-            'third'   => [__('Third party', 'niva-guard'), '#555', false],
+            'update'  => [__('Version check', 'niva-guard'), '#0f6b76', false],
+            'pay'     => [__('Payment / SMS', 'niva-guard'), '#8a1c5b', false],
+            'service' => [__('Plugin function', 'niva-guard'), '#1f6b3a', false],
+            'third'   => [__('Third party', 'niva-guard'), '#4b5563', false],
         ];
     }
 
-    /** Does host+path start with this prefix? (A bare domain also matches its subdomains.) */
-    public static function matches(string $needle, string $hostpath): bool {
-        // Normalise: lower case, drop www., collapse repeated slashes; a bare domain equals "domain/"
-        $norm = static function (string $s): string {
-            $s = strtolower(trim($s));
-            $s = (string) preg_replace('#/{2,}#', '/', $s);
-            $s = (string) preg_replace('#^www\.#', '', $s);
+    /* ───────────── Addresses ───────────── */
 
-            return strpos($s, '/') === false ? $s . '/' : $s;
-        };
-        $needle = $norm($needle);
-        $hostpath = $norm($hostpath);
-        if (strpos($hostpath, $needle) === 0) {
+    /** Normal form of an address: lower case, without www., single slashes; a bare domain equals "domain/". */
+    public static function norm(string $s): string {
+        static $memo = [];
+
+        if (isset($memo[$s])) {
+            return $memo[$s];
+        }
+
+        if (count($memo) > 3000) {
+            $memo = [];
+        }
+
+        $n = strtolower(trim($s));
+        $n = (string) preg_replace('#/{2,}#', '/', $n);
+        $n = (string) preg_replace('#^www\.#', '', $n);
+
+        return $memo[$s] = strpos($n, '/') === false ? $n . '/' : $n;
+    }
+
+    /**
+     * Does host+path start with this address? A bare domain also matches its subdomains, and a placeholder such as {id} or {key}
+     * stands for any single part of the path.
+     */
+    public static function matches(string $needle, string $hostpath): bool {
+        $needle = self::norm($needle);
+        $hostpath = self::norm($hostpath);
+
+        if (strpos($needle, '{') !== false) {
+            if (!isset(self::$patterns[$needle])) {
+                self::$patterns[$needle] = '#^' . preg_replace('#\\\\\{[a-z]+\\\\\}#', '[^/]+', preg_quote($needle, '#')) . '#';
+            }
+
+            return (bool) preg_match(self::$patterns[$needle], $hostpath);
+        }
+
+        if (strncmp($hostpath, $needle, strlen($needle)) === 0) {
             return true;
         }
 
         // A bare domain (like vip-themes.com/) also matches its subdomains: cdn.vip-themes.com/...
-        if (substr($needle, -1) === '/' && substr_count($needle, '/') === 1) {
-            $host = rtrim($needle, '/');
+        $slash = strpos($needle, '/');
 
-            return (bool) preg_match('#^([a-z0-9-]+\.)*' . preg_quote($host, '#') . '/#i', $hostpath);
+        return $slash === strlen($needle) - 1 && self::on_domain((string) strstr($hostpath, '/', true), substr($needle, 0, $slash));
+    }
+
+    /** Is the host this domain or one of its subdomains? */
+    public static function on_domain(string $host, string $domain): bool {
+        return $domain !== '' && ($host === $domain || substr($host, -strlen($domain) - 1) === '.' . $domain);
+    }
+
+    /** Payment, SMS and e-mail services: by name, or (for gateways that are not in the list) by the words in the address. */
+    public static function vital(string $hostpath): bool {
+        static $memo = [];
+
+        if (isset($memo[$hostpath])) {
+            return $memo[$hostpath];
         }
 
-        return false;
+        $address = self::norm($hostpath);
+        $host = (string) strstr($address, '/', true);
+
+        /** Domains the circuit breaker must never skip. */
+        foreach ((array) apply_filters('nivawpg_vital_hosts', self::VITAL) as $domain) {
+            if (self::on_domain($host, strtolower((string) $domain))) {
+                return $memo[$hostpath] = true;
+            }
+        }
+
+        return $memo[$hostpath] = (
+            preg_match('/(?:^|[.-])(?:e?pay(?:ments?)?|ipg|gateway|checkout|otp|sms[a-z0-9]*|[a-z0-9]*sms|[a-z0-9]*payamak[a-z0-9]*)[.-]/', $host)
+            || preg_match('/[^a-z](?:e?pay|payments?|gateway|checkout|ipg|sms|sendsms|otp)(?:[^a-z]|$)/', (string) strstr($address, '/'))
+        ) && !preg_match('/(?:^|[^a-z])(?:ads?|adverts?|banners?|promotions?|incentives|suggestions|news|feeds?|notif(?:ication)?s?|notices?)(?:[^a-z]|$)/', $address);
     }
 
     /** Guess the type of a discovered connection from its address. */
     public static function guess_type(string $hostpath): string {
-        if (preg_match('/licen|verif|validat|activat|authoriz|token|serial/i', $hostpath)) {
+        if (self::vital($hostpath)) {
+            return 'pay';
+        }
+
+        if (preg_match('/licen[sc]|verif|validat|activat|authoriz|token|serial/i', $hostpath)) {
             return 'license';
         }
 
-        if (preg_match('/sms|otp|payamak|kavenegar|pay(ment)?\b|gateway|order/i', $hostpath)) {
+        if (preg_match('/orders?(?:[^a-z]|$)/i', $hostpath)) {
             return 'service';
         }
 
@@ -298,5 +396,85 @@ class NIVAWPG_Rules {
         }
 
         return 'service';
+    }
+
+    /**
+     * The path as it is stored and shown: keys, tokens and changing numbers are replaced by a placeholder, so no secret reaches the report or the
+     * log file, and addresses that differ only by a number (orders/18401, orders/18402 …) share one row.
+     */
+    public static function mask(string $path): string {
+        if (strlen($path) < 4) {
+            return $path;
+        }
+
+        $parts = explode('/', (string) preg_replace('/[\x00-\x20|\x7F]+/', '', $path));
+
+        foreach ($parts as $i => $part) {
+            if (strlen($part) > 2) {
+                $parts[$i] = self::mask_part($part);
+            }
+        }
+
+        return substr(implode('/', $parts), 0, 400);
+    }
+
+    private static function mask_part(string $part): string {
+        $p = rawurldecode($part);
+
+        if (preg_match('/^bot\d+:/i', $p)) {
+            return 'bot{key}'; // Telegram bots
+        }
+
+        // E-mail, UUID, IPv4, IPv6
+        if (preg_match('/^[^@]+@[^@]+\.[^@]+$|^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$|^\d{1,3}(?:\.\d{1,3}){3}$|^[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}$/i', $p)) {
+            return '{id}';
+        }
+
+        $ext = preg_match('/\.(?:json|xml|php|html?|txt|js|css|zip|pdf|csv|svg|png|jpe?g|gif|webp)$/i', $p, $m) ? $m[0] : '';
+        $name = $ext !== '' ? substr($p, 0, -strlen($ext)) : $p;
+
+        if (preg_match('/^-?\d{3,}$/', $name)) {
+            return '{id}' . $ext;
+        }
+
+        if (self::looks_secret($name)) {
+            return '{key}' . $ext;
+        }
+
+        // order-18401, item_732, T00012345
+        if (preg_match('/^([a-z]{1,20}[-_])\d{3,}$|^([a-z]{1,20})\d{5,}$/i', $name, $m)) {
+            return end($m) . '{id}' . $ext;
+        }
+
+        return $part;
+    }
+
+    /** API keys, tokens, hashes and serial numbers (not ordinary words joined by dashes). */
+    private static function looks_secret(string $s): bool {
+        $digits = strlen((string) preg_replace('/\D+/', '', $s));
+
+        if ($digits < 2) {
+            return strlen($s) >= 20 && preg_match_all('/[a-z][A-Z]/', $s) >= 3 && preg_match_all('/[A-Z]{2}/', $s) >= 2; // Random letters without digits (not camelCase words)
+        }
+
+        return (bool) preg_match('/^[0-9a-f]{16,}$/i', $s)                                                  // hash
+            || preg_match('/^(?:[A-Z0-9]{4,8}-){2,}[A-Z0-9]{4,12}$|^(?:[0-9a-f]{4,8}-){2,}[0-9a-f]{4,12}$/', $s)   // serial number
+            || (preg_match('/[A-Za-z0-9]{16,}/', $s, $m) && preg_match('/[A-Za-z]/', $m[0]) && preg_match('/\d/', $m[0]))   // long run of letters and digits
+            || (strlen($s) >= 24 && $digits >= 3 && preg_match('/^[\w.~+=:-]+$/', $s) && preg_match_all('/[a-z][A-Z]|[A-Z][a-z]|[A-Za-z]\d|\d[A-Za-z]/', $s) >= 8); // url-safe token
+    }
+
+    /** Makes an address more general when one host produces too many different ones: its last part becomes {id}. */
+    public static function widen(string $path): string {
+        $parts = explode('/', rtrim($path, '/'));
+
+        for ($i = count($parts) - 1; $i > 0; $i--) {
+            if ($parts[$i] !== '{id}') {
+                $parts[$i] = '{id}';
+
+                return implode('/', $parts);
+            }
+        }
+
+        return $path;
     }
 }

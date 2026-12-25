@@ -10,10 +10,13 @@ if (!defined('ABSPATH')) {
  */
 class NIVAWPG_Ui {
 
+    /** @var array<string,string> Items of the admin menu on this page, collected before any of them is hidden: slug => title. */
+    private static array $menu = [];
+
     public static function boot(): void {
         add_action('wp_dashboard_setup', [self::class, 'dashboard'], 9999);
         add_action('admin_menu', [self::class, 'menus'], PHP_INT_MAX);
-        add_action('admin_head', [self::class, 'menus'], 0); // Plugins such as WP-Parsidate add their menu at PHP_INT_MAX, after our first pass
+        add_action('admin_head', [self::class, 'late_menus'], 0); // Plugins such as WP-Parsidate add their menu at PHP_INT_MAX, after our first pass
         add_action('admin_enqueue_scripts', [self::class, 'notice_script']);
         add_action('admin_enqueue_scripts', [self::class, 'yoast_feed_script']);
         self::pwsms_ads();
@@ -31,6 +34,52 @@ class NIVAWPG_Ui {
     }
 
     /**
+     * Adds what this page shows to a stored list. The list is written only when something new appeared, and only for an administrator who
+     * uses the language of the site (two users with different languages would otherwise keep rewriting the titles).
+     *
+     * @param array<string,mixed> $found
+     */
+    private static function remember(string $option, array $found): void {
+        $hash = md5((string) wp_json_encode($found));
+
+        if (!$found || !current_user_can('manage_options') || NIVAWPG_Settings::state($option) === $hash) {
+            return; // Nothing new; the stored list was not even read
+        }
+
+        $list = $old = (array) get_option($option, []);
+        $same_language = get_user_locale() === get_locale();
+
+        foreach ($found as $k => $v) {
+            if (!isset($list[$k]) || $same_language) {
+                $list[$k] = $v;
+            }
+        }
+
+        $new = $list != $old; // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- on purpose: the order of the items does not matter
+
+        if ($new) {
+            update_option($option, $list, false);
+        }
+
+        // After an update the stored list is complete already; noting that once saves reading it on every admin page
+        if ($new || NIVAWPG_Settings::state($option) === null) {
+            NIVAWPG_Settings::set_state([$option => $hash]);
+        }
+    }
+
+    /** @return array<string,string> Admin menu items to choose from: the ones on this page, and ticked ones that are not there at the moment. */
+    public static function menu_list(array $ticked): array {
+        $list = self::$menu + array_intersect_key(NIVAWPG_Settings::menus(), array_flip($ticked));
+
+        return array_diff_key($list, array_flip(NIVAWPG_Settings::PROTECTED_MENUS));
+    }
+
+    public static function late_menus(): void {
+        self::menus();
+        self::remember(NIVAWPG_Settings::MENUS, self::$menu);
+    }
+
+    /**
      * Admin menu: records every top-level item and only hides the ticked ones.
      * Nothing is really removed: the plugin stays active and its page still opens with a direct link.
      */
@@ -41,8 +90,6 @@ class NIVAWPG_Ui {
             return;
         }
 
-        $found = [];
-
         foreach ($menu as $item) {
             if (empty($item[2]) || (isset($item[4]) && strpos((string) $item[4], 'wp-menu-separator') !== false)) {
                 continue;
@@ -50,14 +97,7 @@ class NIVAWPG_Ui {
 
             $label = (string) preg_replace('#<span[^>]*class="[^"]*(?:awaiting-mod|update-plugins)[^"]*".*$#is', '', (string) $item[0]);
             $title = trim(preg_replace(['/\s*\d+\s*(اطلاعیه|اعلان|notifications?|updates?|به‌روزرسانی).*$/ui', '/\s*\d+\s*$/u'], '', wp_strip_all_tags($label)));
-            $found[(string) $item[2]] = $title !== '' ? $title : (string) $item[2];
-        }
-
-        $old = NIVAWPG_Settings::menus();
-        $merged = $found + $old;
-
-        if ($merged !== $old) {
-            update_option(NIVAWPG_Settings::MENUS, $merged, false);
+            self::$menu[(string) $item[2]] = $title !== '' ? $title : (string) $item[2];
         }
 
         $s = NIVAWPG_Settings::get();
@@ -88,7 +128,7 @@ class NIVAWPG_Ui {
                     $file = self::callback_file($box['callback']);
                     $source = 'WordPress core';
 
-                    if (preg_match('#/(?:mu-)?plugins/([^/]+)/#', $file, $m)) {
+                    if (preg_match('#/(?:mu-)?plugins/([^/]+?)(?:/|\.php$)#', $file, $m)) {
                         $source = $m[1];
                     } elseif (preg_match('#/themes/([^/]+)/#', $file, $m)) {
                         $source = 'Theme: ' . $m[1];
@@ -99,12 +139,7 @@ class NIVAWPG_Ui {
             }
         }
 
-        $old = NIVAWPG_Settings::widgets();
-        $merged = $found + $old; // Widgets seen before (even if removed now) stay in the list
-
-        if ($merged !== $old) {
-            update_option(NIVAWPG_Settings::WIDGETS, $merged, false);
-        }
+        self::remember(NIVAWPG_Settings::WIDGETS, $found); // Widgets seen before stay in the list
     }
 
     public static function dashboard(): void {
@@ -161,7 +196,7 @@ class NIVAWPG_Ui {
                     $file = self::callback_file($box['callback']);
 
                     foreach ($dirs as $slug) {
-                        if ($file !== '' && strpos($file, '/plugins/' . $slug . '/') !== false) {
+                        if ($file !== '' && (strpos($file, '/plugins/' . $slug . '/') !== false || strpos($file, '/plugins/' . $slug . '.php') !== false)) {
                             remove_meta_box($id, 'dashboard', $context);
                         }
                     }
@@ -196,7 +231,11 @@ class NIVAWPG_Ui {
         wp_add_inline_script('nivawpg-ui', $js);
     }
 
-    /** Hides promotional admin notices by keyword (error and "new version" notices are left alone). */
+    /**
+     * Hides promotional admin notices by keyword (error and "new version" notices are left alone). Only what a person can read counts: the text
+     * and the descriptions of images. The address of a link says nothing (a security warning may link to the settings of any plugin); addresses
+     * are compared only when the keyword itself is an address, or when the notice has no text at all.
+     */
     public static function notice_script(): void {
         if (!self::on('ui_notices')) {
             return;
@@ -211,20 +250,21 @@ class NIVAWPG_Ui {
 
         self::inline_js(
             "document.addEventListener('DOMContentLoaded', function () {\n"
-            . '    var hide = ' . wp_json_encode($words, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ", keep = ['نسخه جدید', 'new version'];\n"
+            . '    var hide = ' . wp_json_encode($words, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ", keep = ['نسخه جدید', 'نسخهٔ جدید', 'new version'];\n"
             . <<<'JS'
     // Spaces, zero-width joiners and letter case are ignored so a keyword still matches when the notice uses a double space or a half-space
     var norm = function (v) { return String(v).replace(/[\u200c\u200d\u200b]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); };
+    var has = function (text) { return function (word) { return word !== '' && text.indexOf(word) !== -1; }; };
     var hideN = hide.map(norm), keepN = keep.map(norm);
     document.querySelectorAll('.notice, .updated, .update-nag, div.error, .is-dismissible').forEach(function (el) {
-        // Error notices always stay visible (by class, not by text: the dismiss button of every notice says "اخطار")
-        if (el.classList.contains('notice-error') || el.classList.contains('error')) { return; }
+        // Errors and WordPress's own update message always stay visible (by class, not by text: the dismiss button of every notice says "اخطار")
+        if (el.classList.contains('notice-error') || el.classList.contains('error') || el.classList.contains('nivawpg-alert') || el.querySelector('a[href*="update-core.php"]')) { return; }
         var body = el.cloneNode(true);
-        body.querySelectorAll('.notice-dismiss, button').forEach(function (b) { b.remove(); });
-        var t = norm(el.textContent + ' ' + el.innerHTML), plain = norm(body.textContent);
-        var h = hideN.some(function (k) { return k !== '' && t.indexOf(k) !== -1; });
-        var k = keepN.some(function (k2) { return plain.indexOf(k2) !== -1; });
-        if (h && !k) { el.style.display = 'none'; }
+        body.querySelectorAll('.notice-dismiss, .screen-reader-text, script, style, template').forEach(function (b) { b.remove(); });
+        var attr = function (name) { return Array.prototype.map.call(body.querySelectorAll('[' + name + ']'), function (n) { return n.getAttribute(name); }).join(' '); };
+        var text = norm(body.textContent + ' ' + attr('alt') + ' ' + attr('title') + ' ' + attr('aria-label')), links = norm(attr('href') + ' ' + attr('src'));
+        var hit = hideN.some(has(text)) || (text ? hideN.filter(function (word) { return /[.\/]/.test(word); }) : hideN).some(has(links));
+        if (hit && !keepN.some(has(text))) { el.style.display = 'none'; }
     });
 });
 JS

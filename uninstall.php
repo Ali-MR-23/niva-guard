@@ -1,93 +1,77 @@
 <?php
 /**
- * Full clean-up on delete: loader and server-tool files, log files and options.
+ * Full clean-up on delete: generated files, log files, the report tables, stored answers and options (on a network: of every site).
  */
 if (!defined('WP_UNINSTALL_PLUGIN')) {
     exit;
 }
 
-function nivawpg_uninstall_cleanup(): void
+function nivawpg_uninstall_site(): void
 {
-    require_once plugin_dir_path(__FILE__) . 'includes/class-nhg-fs.php';
+    NIVAWPG_Report::drop();
+    NIVAWPG_Engine::delete_cached();
 
-    $mu_dir = rtrim(WPMU_PLUGIN_DIR, '/\\');
-
-    // mu-plugin files (current and earlier names)
-    foreach (['niva-guard-', 'niva-wp-guard-'] as $prefix) {
-        foreach (['loader', 'heartbeat', 'fast-404', 'shortlink'] as $name) {
-            $file = $mu_dir . '/' . $prefix . $name . '.php';
-
-            if (is_file($file)) {
-                wp_delete_file($file);
-            }
-        }
-    }
-
-    // Log folder in uploads
+    // Log folder in uploads (current and earlier names)
     $up = wp_upload_dir(null, false);
+    $base = rtrim((string) ($up['basedir'] ?? ''), '/\\');
 
-    foreach (['niva-guard', 'niva-wp-guard', 'niva-http-guard'] as $folder) {
-        $basedir = rtrim((string) $up['basedir'], '/\\');
-        $dir = $basedir . '/' . $folder;
-
-        if ($basedir === '' || !is_dir($dir)) {
-            continue;
-        }
-
-        foreach ((array) glob($dir . '/{,.}*', GLOB_BRACE) as $file) {
-            if (is_file($file)) {
-                wp_delete_file($file);
-            }
-        }
-
-        global $wp_filesystem;
-
-        if (!($wp_filesystem instanceof WP_Filesystem_Base)) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            WP_Filesystem();
-        }
-
-        if ($wp_filesystem instanceof WP_Filesystem_Base) {
-            $wp_filesystem->rmdir($dir);
-        }
-    }
-
-    if (!function_exists('get_home_path')) {
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-    }
-
-    $root = trailingslashit(get_home_path());
-
-    // 404.html (only if this plugin created it)
-    $html = $root . '404.html';
-
-    if (is_file($html)) {
-        $head = NIVAWPG_Fs::head($html, 400);
-
-        if (strpos($head, 'nivawpg-404') !== false || strpos($head, 'nwg-404') !== false) {
-            wp_delete_file($html);
-        }
-    }
-
-    // .htaccess block
-    $ht = $root . '.htaccess';
-
-    if (is_file($ht) && NIVAWPG_Fs::writable($ht)) {
-        $cur = NIVAWPG_Fs::get($ht);
-        $new = preg_replace('/# BEGIN NIVA WP Guard.*?# END NIVA WP Guard\n\n?/s', '', str_replace("\r\n", "\n", $cur), 1);
-
-        if (is_string($new) && $new !== str_replace("\r\n", "\n", $cur)) {
-            NIVAWPG_Fs::put($ht, $new);
+    if ($base !== '') {
+        foreach (['niva-guard', 'niva-wp-guard', 'niva-http-guard'] as $folder) {
+            NIVAWPG_Fs::remove_dir($base . '/' . $folder);
         }
     }
 
     // Options (current and earlier prefixes)
     foreach (['nivawpg_', 'nwg_', 'nhg_'] as $prefix) {
-        foreach (['settings', 'seen', 'widgets', 'menus', 'breaker', 'scan', 'cron_last'] as $key) {
+        foreach (['settings', 'state', 'seen', 'widgets', 'menus', 'breaker', 'scan', 'scan_job', 'cron_last'] as $key) {
             delete_option($prefix . $key);
         }
 
         delete_transient($prefix . 'heal');
+    }
+}
+
+function nivawpg_uninstall_cleanup(): void
+{
+    $dir = plugin_dir_path(__FILE__);
+
+    // Another copy of the plugin is running (for example in the older folder "niva-wp-guard"): it still needs the shared settings and files
+    if (defined('NIVAWPG_DIR') && wp_normalize_path(NIVAWPG_DIR) !== wp_normalize_path($dir)) {
+        return;
+    }
+
+    if (!defined('NIVAWPG_VERSION')) {
+        define('NIVAWPG_VERSION', '');
+        define('NIVAWPG_FILE', $dir . 'niva-guard.php');
+        define('NIVAWPG_DIR', $dir);
+    }
+
+    foreach (['settings', 'rules', 'fs', 'report', 'setup', 'server', 'engine'] as $name) {
+        require_once $dir . 'includes/class-nhg-' . $name . '.php';
+    }
+
+    // Files outside the plugin folder: mu-plugins (current and earlier names), 404.html, .htaccess and wp-config.php blocks, .htaccess backups
+    NIVAWPG_Setup::remove_loader();
+
+    foreach (['niva-http-guard-loader', 'niva-wp-guard-loader'] as $name) {
+        if (is_file(NIVAWPG_Server::mu_dir() . '/' . $name . '.php')) {
+            wp_delete_file(NIVAWPG_Server::mu_dir() . '/' . $name . '.php');
+        }
+    }
+
+    NIVAWPG_Server::remove_all();
+    NIVAWPG_Server::remove_backups();
+
+    if (!is_multisite()) {
+        nivawpg_uninstall_site();
+
+        return;
+    }
+
+    foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $id) {
+        switch_to_blog((int) $id);
+        nivawpg_uninstall_site();
+        restore_current_blog();
     }
 }
 

@@ -1,160 +1,356 @@
-/* NIVA Guard — admin page script */
-        (function () {
-            var I18N = window.NIVAWPG_I18N || {};
-            var form = document.getElementById('nhg-form');
-            var $ = function (s, r) { return (r || document).querySelector(s); };
-            var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+/* NIVA Guard: settings page */
+(() => {
+    const I18N = window.NIVAWPG_I18N || {};
+    const form = document.getElementById('nhg-form');
 
-            /* Tabs (the open tab is kept in the URL hash) */
-            var scope = 'rel';
-            function openTab(name) {
-                $$('.nhg-tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === name); });
-                $$('.nhg-panel').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === name); });
-                try { history.replaceState(null, '', '#tab=' + name); } catch (e) {}
+    if (!form) {
+        return;
+    }
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const num = (n) => (I18N.digits ? String(n).replace(/\d/g, (d) => I18N.digits[d]) : String(n));
+    const fill = (text, ...values) => {
+        let next = 0;
+
+        return text.replace(/%(?:(\d)\$)?s/g, (all, at) => values[at ? at - 1 : next++]);
+    };
+    const press = (buttons, active) => buttons.forEach((b) => {
+        b.classList.toggle('on', b === active);
+        b.setAttribute('aria-pressed', b === active);
+    });
+
+    /* Tabs. The open one is kept in the address, and is sent along when saving. */
+    const tabs = $$('.nhg-tab');
+    const earlier = {known: 'links', seen: 'links', offline: 'links', manual: 'links', brk: 'more', deep: 'more'}; // Tabs of 2.6.5 and older, in saved links
+
+    function openTab(name, focus) {
+        const tab = tabs.find((b) => b.dataset.tab === (earlier[name] || name));
+
+        if (!tab) {
+            return;
+        }
+
+        tabs.forEach((b) => {
+            b.classList.toggle('on', b === tab);
+            b.setAttribute('aria-selected', b === tab);
+            b.tabIndex = b === tab ? 0 : -1;
+            document.getElementById(b.getAttribute('aria-controls')).classList.toggle('on', b === tab);
+        });
+        $('#nhg-tab-field').value = tab.dataset.tab;
+        tab.parentNode.scrollLeft += tab.getBoundingClientRect().left + tab.offsetWidth / 2 - window.innerWidth / 2;
+        history.replaceState(null, '', '#tab=' + tab.dataset.tab);
+
+        if (focus) {
+            tab.focus({preventScroll: true});
+        }
+    }
+
+    tabs.forEach((b, i) => {
+        b.addEventListener('click', () => openTab(b.dataset.tab));
+        b.addEventListener('keydown', (e) => {
+            const forward = getComputedStyle(form).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+            const to = {Home: 0, End: tabs.length - 1, ArrowLeft: i - 1, ArrowRight: i - 1, [forward]: i + 1}[e.key];
+
+            if (to !== undefined) {
+                e.preventDefault();
+                openTab(tabs[(to + tabs.length) % tabs.length].dataset.tab, true);
             }
-            $$('.nhg-tab').forEach(function (b) { b.addEventListener('click', function () { openTab(b.getAttribute('data-tab')); }); });
-            var m = location.hash.match(/tab=(\w+)/);
-            if (m && $('.nhg-panel[data-panel="' + m[1] + '"]')) { openTab(m[1]); }
-            $$('#nhg-scope .nhg-stab').forEach(function (b) {
-                b.addEventListener('click', function () {
-                    scope = b.getAttribute('data-scope');
-                    $$('#nhg-scope .nhg-stab').forEach(function (x) { x.classList.toggle('on', x === b); });
-                    filterKnown();
-                });
-            });
+        });
+    });
 
-            /* Known-connections table: filter and search */
-            var q = $('#nhg-q'), activeType = '';
-            function filterKnown() {
-                var term = (q.value || '').toLowerCase().trim(), shown = 0;
-                var rows = $$('#nhg-known tr[data-row]');
-                rows.forEach(function (tr) {
-                    var ok = (!term || tr.getAttribute('data-q').indexOf(term) > -1) &&
-                             (scope === 'all' || tr.getAttribute('data-rel') === '1') &&
-                             (!activeType || (activeType === '__seen' ? tr.getAttribute('data-seen') === '1' : tr.getAttribute('data-type') === activeType));
-                    tr.classList.toggle('nhg-hid', !ok);
-                    if (ok) { shown++; }
-                });
-                // A group heading is shown only while at least one row below it is visible
-                $$('#nhg-known tr[data-src]').forEach(function (h) {
-                    var n = h.nextElementSibling, any = false;
-                    while (n && !n.hasAttribute('data-src')) { if (!n.classList.contains('nhg-hid')) { any = true; } n = n.nextElementSibling; }
-                    h.classList.toggle('nhg-hid', !any);
-                });
-                $('#nhg-qcount').textContent = I18N.items.replace('%s', shown);
+    const fromAddress = () => {
+        const m = location.hash.match(/^#tab=(\w+)/);
+
+        if (m) {
+            openTab(m[1]);
+        }
+    };
+
+    fromAddress();
+    window.addEventListener('hashchange', fromAddress);
+
+    /* Connections: scope, type, who waited, search, and 50 rows at a time */
+    const rows = $$('#nhg-links tbody tr');
+    const search = $('#nhg-q');
+    const who = $('#nhg-who');
+    const scopes = $$('.nhg-seg [data-scope]');
+    const types = $$('.nhg-filters [data-type]');
+    const PAGE = 50;
+    let limit = PAGE;
+
+    const matching = () => {
+        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+        const all = $('.nhg-seg [data-scope].on').dataset.scope === 'all';
+        const type = $('.nhg-filters [data-type].on').dataset.type;
+
+        return rows.filter((tr) => (all || tr.dataset.rel === '1')
+            && (!who.value || tr.dataset[who.value] !== undefined)
+            && words.every((w) => tr.dataset.q.includes(w))
+            && (!type || (type === '__seen' && tr.dataset.seen === '1') || (type === '__on' && $('input:checked', tr)) || tr.dataset.type === type));
+    };
+
+    function filter() {
+        const found = matching();
+        const shown = new Set(found.slice(0, limit));
+
+        rows.forEach((tr) => tr.classList.toggle('nhg-hid', !shown.has(tr)));
+        $('#nhg-count').textContent = fill(I18N.items, num(found.length));
+        $('#nhg-nothing').hidden = found.length > 0;
+        $('#nhg-morebar').hidden = found.length <= limit;
+        $('#nhg-more').textContent = fill(I18N.more, num(Math.max(0, found.length - limit)));
+    }
+
+    function refilter() {
+        limit = PAGE;
+        filter();
+    }
+
+    const order = rows.slice();
+    who.addEventListener('change', () => { // The addresses this group waited for longest come first
+        const time = (tr) => +(tr.dataset[who.value] || -1);
+        rows.splice(0, rows.length, ...(who.value ? order.slice().sort((a, b) => time(b) - time(a)) : order));
+        $('#nhg-links tbody').append(...rows);
+        refilter();
+    });
+    search.addEventListener('input', refilter);
+    [scopes, types].forEach((group) => group.forEach((b) => b.addEventListener('click', () => {
+        press(group, b);
+        refilter();
+    })));
+    $('#nhg-more').addEventListener('click', () => {
+        const next = matching()[limit];
+        limit += PAGE;
+        filter();
+
+        if (next) { // The keyboard continues at the first new row
+            $('input', next).focus({preventScroll: true});
+        }
+    });
+    filter();
+
+    $$('[data-open]').forEach((b) => b.addEventListener('click', () => {
+        openTab(b.dataset.open, true);
+        window.scrollTo(0, 0);
+    }));
+    $$('[data-find]').forEach((b) => b.addEventListener('click', () => {
+        press(scopes, scopes.find((s) => s.dataset.scope === 'all'));
+        press(types, types[0]);
+        search.value = b.dataset.find;
+        who.value = b.closest('[data-group]').dataset.group;
+        who.dispatchEvent(new Event('change'));
+        openTab('links');
+        search.focus();
+    }));
+
+    /* Overview: the report of everyone or of one group */
+    const groups = $$('.nhg-whoseg [data-who]');
+    groups.forEach((b) => b.addEventListener('click', () => {
+        press(groups, b);
+        $$('[data-group]').forEach((part) => {
+            part.hidden = part.dataset.group !== b.dataset.who;
+        });
+    }));
+
+    /* Overview: the numbers of one day, above its column */
+    const plot = $('.nhg-plot');
+
+    if (plot) {
+        const tip = document.createElement('div');
+        tip.className = 'nhg-tip';
+        tip.hidden = true;
+        plot.append(tip);
+        plot.addEventListener('pointerover', (e) => {
+            const day = e.target.closest('li');
+            tip.hidden = !day;
+
+            if (day) {
+                tip.textContent = day.dataset.tip;
+                tip.style.left = Math.max(0, Math.min(plot.offsetWidth - tip.offsetWidth, day.offsetLeft + (day.offsetWidth - tip.offsetWidth) / 2)) + 'px';
             }
-            if (q) {
-                q.addEventListener('input', filterKnown);
-                $$('#nhg-types .nhg-fchip').forEach(function (c) {
-                    c.addEventListener('click', function () {
-                        $$('#nhg-types .nhg-fchip').forEach(function (x) { x.classList.remove('on'); });
-                        c.classList.add('on'); activeType = c.getAttribute('data-type'); filterKnown();
-                    });
-                });
-                filterKnown();
+        });
+        plot.addEventListener('pointerleave', () => {
+            tip.hidden = true;
+        });
+    }
+
+    const chips = $$('#nhg-offline .nhg-chip');
+    $('#nhg-q2').addEventListener('input', (e) => chips.forEach((c) => c.classList.toggle('nhg-hid', !c.dataset.q.includes(e.target.value.trim().toLowerCase()))));
+    $$('input[type=search]').forEach((i) => i.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault(); // Searching never saves the settings
+        }
+    }));
+
+    /* Unsaved changes */
+    const trial = $('#nhg-try');
+    const fields = Array.from(form.elements).filter((el) => el.name && !trial.contains(el) && !['hidden', 'submit', 'button'].includes(el.type));
+    const value = (el) => (el.type === 'checkbox' ? el.checked : el.value);
+    const initial = fields.map(value);
+    let changes = 0;
+    let saving = false;
+
+    function track() {
+        const note = $('#nhg-dirty');
+        changes = fields.filter((el, i) => value(el) !== initial[i]).length;
+        note.textContent = changes ? fill(I18N.unsaved, num(changes)) : I18N.noChange;
+        note.classList.toggle('on', changes > 0);
+        trial.hidden = !fields.some((el, i) => (el.id === 'nhg-custom' ? el.value.trim() && el.value !== initial[i] : el.matches('.nhg-block, .nhg-off') && el.checked && !initial[i])); // Only new blocks can be on trial
+    }
+
+    form.addEventListener('input', track);
+    form.addEventListener('submit', () => {
+        saving = true;
+    });
+    window.addEventListener('beforeunload', (e) => {
+        if (changes && !saving) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    /* Ask before something is closed that a shop, a login or a license may need */
+    const risks = {license: I18N.riskLicense, service: I18N.riskService, pay: I18N.riskPay};
+    form.addEventListener('change', (e) => {
+        const el = e.target;
+        let question = '';
+
+        if (el.checked && el.classList.contains('nhg-block')) {
+            question = risks[el.dataset.type];
+        } else if (el.checked && el.classList.contains('nhg-off') && el.dataset.risk) {
+            question = fill(el.dataset.risk === 'pay' ? I18N.offPay : I18N.offLicense, el.dataset.name);
+        }
+
+        if (question && !window.confirm(question)) {
+            el.checked = false;
+        }
+
+        track();
+    });
+    $$('[data-confirm]').forEach((b) => b.addEventListener('click', (e) => {
+        if (!window.confirm(b.dataset.confirm)) {
+            e.preventDefault();
+        }
+    }));
+
+    const tick = (selector, on) => {
+        const boxes = matching().map((tr) => $(selector, tr)).filter((el) => el && el.checked !== on);
+        boxes.forEach((el) => {
+            el.checked = on;
+        });
+        track();
+
+        return boxes.length;
+    };
+
+    $('#nhg-recommend').addEventListener('click', () => {
+        const n = tick('.nhg-block[data-rec="1"]', true);
+        $('#nhg-count').textContent = fill(I18N.recommended, num(n));
+    });
+    $('#nhg-none').addEventListener('click', () => {
+        tick('.nhg-block', false);
+        filter();
+    });
+
+    /* Copy buttons */
+    $$('.nhg-copy').forEach((b) => {
+        const label = b.textContent;
+
+        b.addEventListener('click', async () => {
+            const box = document.getElementById(b.dataset.target);
+            const text = b.dataset.part === 'cmd' ? box.dataset.cmd : box.value;
+
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (e) { // Not available on http://
+                const helper = document.createElement('textarea');
+                helper.value = text;
+                document.body.appendChild(helper);
+                helper.select();
+                document.execCommand('copy');
+                helper.remove();
+                b.focus();
             }
 
-            function simpleFilter(inputId, selector, attrOwner) {
-                var inp = $(inputId); if (!inp) { return; }
-                inp.addEventListener('input', function () {
-                    var t = inp.value.toLowerCase().trim();
-                    $$(selector).forEach(function (el) {
-                        var hit = !t || (el.getAttribute('data-q') || '').indexOf(t) > -1;
-                        (attrOwner === 'label' ? el : el).classList.toggle(attrOwner === 'label' ? 'hid' : 'nhg-hid', !hit);
-                    });
-                });
-            }
-            simpleFilter('#nhg-q2', '#nhg-disc tr[data-row]', 'row');
-            simpleFilter('#nhg-q3', '#nhg-offline label[data-q]', 'label');
+            b.textContent = I18N.copied;
+            setTimeout(() => {
+                b.textContent = label;
+            }, 2500);
+        });
+    });
 
-            /* Select recommended / clear all */
-            var rec = $('#nhg-recommend'), none = $('#nhg-none');
-            if (rec) { rec.addEventListener('click', function () { $$('#nhg-known tr:not(.nhg-hid) .nhg-block[data-rec="1"]').forEach(function (c) { c.checked = true; }); track(); }); }
-            if (none) { none.addEventListener('click', function () { $$('#nhg-known tr:not(.nhg-hid) .nhg-block').forEach(function (c) { c.checked = false; }); track(); }); }
+    /* Cron line: the schedule follows the chosen interval */
+    const every = $('#nhg-cron-every');
 
-            /* Warning before blocking sensitive items */
-            var risky = {license: I18N.riskLicense, service: I18N.riskService};
-            form.addEventListener('change', function (e) {
-                var el = e.target;
-                if (el.classList && el.classList.contains('nhg-block') && el.checked) {
-                    var msg = risky[el.getAttribute('data-type')];
-                    if (msg && !confirm(msg)) { el.checked = false; }
+    if (every) {
+        every.addEventListener('change', () => $$('.nhg-cronline').forEach((t) => {
+            t.value = every.selectedOptions[0].dataset.sched + ' ' + t.dataset.cmd;
+        }));
+    }
+
+    /* Number with plus, minus and presets */
+    $$('.nhg-stepper').forEach((box) => {
+        const input = $('input', box);
+        const presets = $$('[data-val]', box);
+        const show = () => press(presets, presets.find((p) => p.dataset.val === input.value));
+        const set = (v) => {
+            input.value = Math.max(+box.dataset.min, Math.min(+box.dataset.max, parseInt(v, 10) || +box.dataset.min));
+            show();
+            track();
+        };
+
+        $$('[data-step]', box).forEach((b) => b.addEventListener('click', () => set(+input.value + +b.dataset.step)));
+        presets.forEach((p) => p.addEventListener('click', () => set(p.dataset.val)));
+        input.addEventListener('change', () => set(input.value));
+        show();
+    });
+
+    /* Code scan: short steps, so a large site does not run into the time limit of the server */
+    const scan = $('#nhg-scan');
+    let running = false;
+
+    $('#nhg-do-scan').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = $('#nhg-scantext');
+        scan.disabled = true;
+        $('#nhg-scanbar').hidden = false;
+        text.textContent = fill(I18N.scanning, num(0), num(0), '…');
+
+        try {
+            for (let done = false; !done;) {
+                const body = new URLSearchParams({action: 'nivawpg_scan', _ajax_nonce: I18N.nonce});
+
+                if (!running) {
+                    body.set('start', '1');
                 }
-                track();
-            });
 
-            /* Unsaved-changes counter */
-            var initial = {};
-            function key(el, i) { return (el.name || 'x') + '#' + (el.type === 'checkbox' || el.type === 'radio' ? el.value : i); }
-            var controls = $$('#nhg-form input[name], #nhg-form textarea[name], #nhg-form select[name]').filter(function (el) { return el.type !== 'hidden'; });
-            controls.forEach(function (el, i) { initial[key(el, i)] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value; });
-            var dirty = $('#nhg-dirty'), dirtyN = 0;
-            function track() {
-                dirtyN = 0;
-                controls.forEach(function (el, i) { var v = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value; if (initial[key(el, i)] !== v) { dirtyN++; } });
-                dirty.textContent = dirtyN ? I18N.unsaved.replace('%s', dirtyN) : I18N.noChange;
-                dirty.classList.toggle('on', dirtyN > 0);
-            }
-            form.addEventListener('input', track);
-            window.addEventListener('beforeunload', function (e) { if (dirtyN > 0 && !form.__saving) { e.preventDefault(); e.returnValue = ''; } });
-            form.addEventListener('submit', function () { form.__saving = true; });
+                const answer = await (await fetch(I18N.ajax, {method: 'POST', credentials: 'same-origin', body})).json();
 
-            /* Copy buttons */
-            var ce = document.getElementById('nhg-cron-every'), cs = document.getElementById('nhg-cron-sch');
-            if (ce && cs) {
-                ce.addEventListener('change', function () {
-                    cs.value = ce.options[ce.selectedIndex].getAttribute('data-sched') || cs.value;
-                    $$('.nhg-cronline').forEach(function (t) { t.value = cs.value + ' ' + t.getAttribute('data-cmd'); });
-                    var sp = cs.value.split(' ');
-                    $$('.nhg-cronpart').forEach(function (p) { p.value = sp[parseInt(p.getAttribute('data-i'), 10)] || ''; });
-                });
-            }
-
-            $$('.nhg-copycmd').forEach(function (b) {
-                b.addEventListener('click', function () {
-                    var src = document.getElementById(b.getAttribute('data-target')), tmp = document.createElement('textarea');
-                    if (!src) { return; }
-                    tmp.value = src.getAttribute('data-cmd'); document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp);
-                    b.textContent = I18N.copied;
-                });
-            });
-
-            $$('.nhg-copy').forEach(function (b) {
-                b.addEventListener('click', function () {
-                    var t = document.getElementById(b.getAttribute('data-target'));
-                    if (t) { t.select(); document.execCommand('copy'); b.textContent = I18N.copied; }
-                });
-            });
-
-            /* Code-scan accordion */
-            $$('tr.nhg-acc').forEach(function (tr) {
-                function tg() { var b = tr.nextElementSibling, o = b.hasAttribute('hidden'); if (o) { b.removeAttribute('hidden'); } else { b.setAttribute('hidden', ''); } tr.classList.toggle('open', o); tr.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-                tr.addEventListener('click', tg);
-                tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } });
-            });
-
-            /* Number field (plus/minus and presets) */
-            $$('.nhg-stepper').forEach(function (box) {
-                var inp = $('input', box), min = +box.getAttribute('data-min'), max = +box.getAttribute('data-max');
-                var presets = $$('.nhg-preset');
-                function set(v) {
-                    v = Math.max(min, Math.min(max, parseInt(v, 10) || min));
-                    inp.value = v;
-                    presets.forEach(function (p) { p.classList.toggle('on', +p.getAttribute('data-val') === v); });
-                    inp.dispatchEvent(new Event('input', {bubbles: true}));
+                if (!answer.success) {
+                    throw new Error('scan');
                 }
-                $$('.nhg-st-btn', box).forEach(function (b) { b.addEventListener('click', function () { set((parseInt(inp.value, 10) || min) + (+b.getAttribute('data-step'))); }); });
-                presets.forEach(function (p) { p.addEventListener('click', function () { set(p.getAttribute('data-val')); }); });
-                inp.addEventListener('change', function () { set(inp.value); });
-                presets.forEach(function (p) { p.classList.toggle('on', +p.getAttribute('data-val') === (parseInt(inp.value, 10) || 0)); });
-            });
 
-            /* Copy report, clear log, fade out the notice */
-            var cp = $('#nhg-copy');
-            if (cp) { cp.addEventListener('click', function () { var t = $('#nhg-report'); t.select(); document.execCommand('copy'); cp.textContent = I18N.copied; }); }
-            var cl = $('#nhg-clearlink');
-            if (cl) { cl.addEventListener('click', function (e) { e.preventDefault(); if (confirm(I18N.confirmClear)) { form.__saving = true; $('#nhg-clearform').submit(); } }); }
-            var fl = $('#nhg-flash');
-            if (fl) { setTimeout(function () { fl.style.transition = 'opacity .4s'; fl.style.opacity = '0'; setTimeout(function () { fl.remove(); }, 400); }, 5000); }
-            try { var u = new URL(location.href); ['saved', 'cleared', 'loader', 'scanned', 'brk', 'cron'].forEach(function (k) { u.searchParams.delete(k); }); history.replaceState(null, '', u.toString()); } catch (e) {}
-        })();
+                const p = answer.data;
+                running = true;
+                done = p.done;
+                $('#nhg-scanbar progress').value = p.total ? 100 * p.checked / p.total : 100;
+                text.textContent = fill(I18N.scanning, num(p.files), num(p.checked), num(p.total));
+            }
+
+            location.href = I18N.done;
+        } catch (err) {
+            text.textContent = I18N.scanFailed;
+            scan.disabled = false;
+        }
+    });
+
+    /* Messages: good news fades out, problems stay. A reload does not show them again. */
+    setTimeout(() => $$('.nhg-flash.good').forEach((el) => {
+        el.style.opacity = 0;
+        setTimeout(() => el.remove(), 400);
+    }), 6000);
+
+    const address = new URL(location.href);
+    ['saved', 'cleared', 'purged', 'loader', 'scanned', 'brk', 'cron', 'srv', 'trial', 'limit'].forEach((k) => address.searchParams.delete(k));
+    history.replaceState(null, '', address);
+})();

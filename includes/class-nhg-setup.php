@@ -5,11 +5,11 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Setup: the optional early loader (mu-plugin), the text log file and the report built from it.
+ * Setup: the optional early loader (mu-plugin), the text log file and the one-time work after an update.
  */
 class NIVAWPG_Setup {
 
-    public const LOADER_VERSION = '3';
+    public const LOADER_VERSION = '4';
     public const MAX_LOG = 2097152; // 2 MB
 
     /* ───────────── mu-plugin loader ───────────── */
@@ -28,9 +28,10 @@ class NIVAWPG_Setup {
             . " * Removed automatically when the plugin is deactivated or deleted.\n */\n"
             . "if (!defined('ABSPATH')) { exit; }\n"
             . "if (!defined('NIVAWPG_VERSION')) {\n"
-            . "    \$nivawpg_active = (array) get_option('active_plugins', []);\n"
             . "    \$nivawpg_main = '" . $main . "';\n"
-            . "    if (in_array('" . $base . "', \$nivawpg_active, true) && file_exists(\$nivawpg_main)) {\n"
+            . "    \$nivawpg_active = in_array('" . $base . "', (array) get_option('active_plugins', []), true)\n"
+            . "        || (is_multisite() && array_key_exists('" . $base . "', (array) get_site_option('active_sitewide_plugins', [])));\n"
+            . "    if (\$nivawpg_active && file_exists(\$nivawpg_main)) {\n"
             . "        require_once \$nivawpg_main;\n"
             . "    }\n"
             . "}\n";
@@ -75,11 +76,11 @@ class NIVAWPG_Setup {
             return ['ok' => false, 'message' => sprintf(/* translators: %s: folder path */ __('The mu-plugins folder could not be created: %s', 'niva-guard'), $dir)];
         }
 
-        if (!NIVAWPG_Fs::writable($dir)) {
+        if (!NIVAWPG_Fs::can_put($path)) {
             return ['ok' => false, 'message' => __('The mu-plugins folder is not writable; the plugin works normally but loads later than the others.', 'niva-guard')];
         }
 
-        if (!NIVAWPG_Fs::put($path, self::loader_code())) {
+        if (NIVAWPG_Fs::get($path) !== self::loader_code() && !NIVAWPG_Fs::put($path, self::loader_code())) {
             return ['ok' => false, 'message' => __('Writing the loader file failed.', 'niva-guard')];
         }
 
@@ -113,6 +114,88 @@ class NIVAWPG_Setup {
 
         if (in_array(self::loader_status(), ['missing', 'outdated'], true)) {
             self::install_loader();
+        }
+    }
+
+    /* ───────────── Maintenance ───────────── */
+
+    /**
+     * Runs in the admin: once after an update or when the site moved to another folder or address, and then a silent repair every 12 hours.
+     * The time, version and place are kept in one autoloaded option, so an ordinary admin page needs no extra query for this.
+     */
+    public static function maintain(): void {
+        $place = md5(ABSPATH . '|' . get_option('home') . '|' . get_option('siteurl'));
+        $new = NIVAWPG_Settings::state('ver', '') !== NIVAWPG_VERSION;
+        $moved = NIVAWPG_Settings::state('place', '') !== $place;
+
+        if (!$new && !$moved && time() - (int) NIVAWPG_Settings::state('heal', 0) < 12 * HOUR_IN_SECONDS) {
+            return;
+        }
+
+        // Written first: if a step below fails, it is not repeated on every page
+        NIVAWPG_Settings::set_state(['heal' => time(), 'ver' => NIVAWPG_VERSION, 'place' => $place]);
+
+        if ($new) {
+            self::upgrade();
+        }
+
+        self::ensure_log_dir();
+
+        // Files shared by the whole installation are only maintained from the main site
+        if (is_main_site()) {
+            self::self_heal();
+            NIVAWPG_Server::heal($new || $moved);
+        }
+    }
+
+    /** Once after an update. */
+    private static function upgrade(): void {
+        delete_transient('nivawpg_heal');
+        NIVAWPG_Engine::purge_cache(); // Earlier versions also kept "invalid license" answers
+        NIVAWPG_Report::install(); // Adds what is new in the tables and moves a report of 2.6.5 or older into them, with the keys in its addresses hidden
+
+        if (NIVAWPG_Settings::state('masked')) {
+            return;
+        }
+
+        NIVAWPG_Settings::set_state(['masked' => 1]);
+        self::mask_logs();
+
+        // Payment, SMS and e-mail services are no longer skipped by the circuit breaker
+        $old = NIVAWPG_Settings::breaker();
+        $keep = array_filter($old, static fn($host) => !NIVAWPG_Rules::vital((string) $host), ARRAY_FILTER_USE_KEY);
+
+        if (count($keep) !== count($old)) {
+            update_option(NIVAWPG_Settings::BREAKER, $keep);
+        }
+    }
+
+    /** Log files written before 2.6.6 can contain keys and tokens that are part of an address; they are hidden here once. */
+    private static function mask_logs(): void {
+        foreach ([self::log_path(), self::log_path() . '.old'] as $path) {
+            $raw = $path !== '.old' ? NIVAWPG_Fs::get($path) : '';
+
+            if ($raw === '') {
+                continue;
+            }
+
+            $lines = explode("\n", $raw);
+
+            foreach ($lines as $i => $line) {
+                $cols = explode(' | ', $line);
+
+                foreach ($cols as $c => $col) {
+                    $slash = strpos($col, '/');
+
+                    if ($c > 1 && $slash > 3 && strpos(substr($col, 0, $slash), '.') !== false) {
+                        $cols[$c] = substr($col, 0, $slash) . NIVAWPG_Rules::mask(substr($col, $slash));
+                    }
+                }
+
+                $lines[$i] = implode(' | ', $cols);
+            }
+
+            NIVAWPG_Fs::put($path, implode("\n", $lines));
         }
     }
 
@@ -187,6 +270,10 @@ class NIVAWPG_Setup {
 
         $path = self::log_path();
 
+        if (is_file($path) && !NIVAWPG_Fs::writable($path)) {
+            return;
+        }
+
         if (is_file($path) && filesize($path) > self::MAX_LOG) {
             NIVAWPG_Fs::move($path, $path . '.old'); // Log rotation; only one previous copy is kept
         }
@@ -201,89 +288,5 @@ class NIVAWPG_Setup {
                 wp_delete_file($f);
             }
         }
-    }
-
-    /* ───────────── Report from the text file ───────────── */
-
-    /**
-     * Reads the log file and builds a summary.
-     * @return array{exists:bool,size:int,starts:int,slow:int,wait:float,errors:int,rows:array,plugins:array}
-     */
-    public static function report(): array {
-        $path = self::log_path();
-        $out = ['exists' => is_file($path), 'size' => 0, 'starts' => 0, 'slow' => 0, 'wait' => 0.0, 'errors' => 0, 'rows' => [], 'plugins' => []];
-
-        if (!$out['exists']) {
-            return $out;
-        }
-
-        $out['size'] = (int) filesize($path);
-        $raw = NIVAWPG_Fs::get($path);
-        $map = []; // host/path ⇒ plugin
-        $agg = [];
-
-        foreach (preg_split('/\R/u', $raw) as $line) {
-            if (preg_match('/^[\d-]+ [\d:]+ \| (?!SLOW)([^|]+?) \| (\w+) \| (\w+) \| (.+?) \| start$/', $line, $m)) {
-                $out['starts']++;
-                $map[$m[4]] = trim($m[1]);
-            } elseif (preg_match('/^[\d-]+ [\d:]+ \| SLOW ([\d.]+)s \| ([^|]*?) \| (.+)$/', $line, $m)) {
-                $sec = (float) $m[1];
-                $hp = trim($m[3]);
-                $a = $agg[$hp] ?? ['hp' => $hp, 'n' => 0, 'total' => 0.0, 'max' => 0.0, 'err' => 0];
-                $a['n']++;
-                $a['total'] += $sec;
-                $a['max'] = max($a['max'], $sec);
-                if (in_array(trim($m[2]), ['ERROR', ''], true)) {
-                    $a['err']++;
-                    $out['errors']++;
-                }
-
-                $agg[$hp] = $a;
-                $out['slow']++;
-                $out['wait'] += $sec;
-            }
-        }
-
-        foreach ($agg as $hp => $a) {
-            $a['plugin'] = $map[$hp] ?? '—';
-            $out['rows'][] = $a;
-            $out['plugins'][$a['plugin']] = ($out['plugins'][$a['plugin']] ?? 0.0) + $a['total'];
-        }
-
-        usort($out['rows'], static fn($x, $y) => $y['total'] <=> $x['total']);
-        arsort($out['plugins']);
-
-        return $out;
-    }
-
-    /** Plain-text summary report to copy and send. */
-    public static function report_text(): string {
-        $r = self::report();
-        $lines = [];
-        $lines[] = __('NIVA Guard — connection report', 'niva-guard');
-        $lines[] = sprintf(/* translators: 1: site URL, 2: date and time, 3: plugin version */ __('Site: %1$s | Date: %2$s UTC | Version: %3$s', 'niva-guard'), home_url(), gmdate('Y-m-d H:i'), NIVAWPG_VERSION);
-
-        if (!$r['exists']) {
-            $lines[] = __('The log file has not been created yet.', 'niva-guard');
-
-            return implode("\n", $lines);
-        }
-
-        $lines[] = sprintf(/* translators: 1: unique connections, 2: slow connections, 3: total wait in seconds, 4: errors */ __('Unique connections: %1$d | Slow connections (over 0.5 s): %2$d | Total wait: %3$.1f s | Errors / no response: %4$d', 'niva-guard'), $r['starts'], $r['slow'], $r['wait'], $r['errors']);
-        $lines[] = '';
-        $lines[] = __('— By plugin (total wait time):', 'niva-guard');
-
-        foreach (array_slice($r['plugins'], 0, 12, true) as $p => $t) {
-            $lines[] = sprintf('  %-34s %.1f s', $p, $t);
-        }
-
-        $lines[] = '';
-        $lines[] = __('— Slowest addresses:', 'niva-guard');
-
-        foreach (array_slice($r['rows'], 0, 20) as $row) {
-            $lines[] = sprintf(/* translators: 1: address, 2: number of requests, 3: total seconds, 4: longest seconds, 5: errors, 6: plugin */ __('  %1$-60s  %2$d times  total %3$.1fs  max %4$.1fs  errors:%5$d  [%6$s]', 'niva-guard'), $row['hp'], $row['n'], $row['total'], $row['max'], $row['err'], $row['plugin']);
-        }
-
-        return implode("\n", $lines);
     }
 }
